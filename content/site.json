@@ -1,0 +1,221 @@
+{
+ "name": "Hsiu Wei Wu",
+ "role": "3D Art Director",
+ "base": "Tokyo / Taipei",
+ "email": "ethan85327@gmail.com",
+ "bio": [
+  "Freelance since 2018, I build images where photography and digital space become one frame.",
+  "My work spans seasonal campaigns for fashion labels such as Professor.E and Nilmance, magazine covers for VOGUE, ELLE and GQ, concert and album visuals, ceremony films for Taiwan's Golden Melody and Golden Bell Awards, and title sequences for Netflix. From 2022 to 2023 I was art director at D.A.M.N (Digital Asset Management Network Co., Ltd.)."
+ ],
+ "education": [
+  {
+   "year": "2021",
+   "text": "BA, Visual Communication Design, Kun Shan University"
+  },
+  {
+   "year": "2015",
+   "text": "BA, International Trade, Hsing Wu University"
+  }
+ ],
+ "services": [
+  "3D art direction",
+  "Seasonal campaigns & key visuals",
+  "CGI & CG photography",
+  "Magazine covers & editorial 3D",
+  "Album, music video & title design"
+ ],
+ "tools": [
+  "Cinema 4D",
+  "Octane Render",
+  "Arnold Render",
+  "ZBrush",
+  "Photoshop",
+  "CLO3D",
+  "VUE xStream",
+  "KeyShot",
+  "DAZ Studio",
+  "Marvelous Designer",
+  "World Creator",
+  "TouchDesigner"
+ ],
+ "clients": [
+  "Netflix",
+  "VOGUE Taiwan",
+  "Harper's BAZAAR HK",
+  "BAZAAR MAN China",
+  "ELLE Taiwan",
+  "GQ",
+  "MilkX Taiwan",
+  "Professor.E",
+  "Nilmance",
+  "Levi's®",
+  "shu uemura",
+  "Samsung",
+  "MSI",
+  "ASUS",
+  "VIETTI",
+  "AWW TOKYO",
+  "AES",
+  "JuksyPlus",
+  "OVDS",
+  "Golden Melody Awards",
+  "Golden Bell Awards",
+  "Golden Indie Music Awards",
+  "A-Mei",
+  "Sunset Rollercoaster",
+  "F.I.R.",
+  "Shi Shi",
+  "Enno Cheng",
+  "Chang Yee",
+  "MJ116",
+  "TRASH",
+  "黃宣",
+  "The Crane",
+  "許含光",
+  "胡家誠",
+  "PONY5IBE",
+  "MAI",
+  "zani",
+  "Jamie Wei Huang",
+  "植不起來實驗室"
+ ],
+ "experience": [
+  {
+   "year": "2025",
+   "items": [
+    "Netflix, Had I Not Seen the Sun Part 2: title sequence",
+    "CG Magic Dispatcher"
+   ]
+  },
+  {
+   "year": "2024",
+   "items": [
+    "JuksyPlus × YOASOBI: CG photography",
+    "OVDS 思念俱焚 2024",
+    "Kathor, Take Me Down MV: script & concept"
+   ]
+  },
+  {
+   "year": "2023",
+   "items": [
+    "PONY5IBE, ON THE ROAD: album cover CG",
+    "Enno Cheng 金黃色三部曲 final tour: poster",
+    "Chang Yee × shu uemura: co-branded campaign"
+   ]
+  },
+  {
+   "year": "2022",
+   "items": [
+    "The Crane, TALENT: album promotion",
+    "黃宣 BEANSTALK: vinyl back cover",
+    "VIETTI Switzerland: store campaign",
+    "Professor.E × Levi's® REDefined: key visual",
+    "AWW TOKYO × Studio Chizu: co-branded campaign"
+   ]
+  },
+  {
+   "year": "2021",
+   "items": [
+    "Samsung × MJ116: key visual",
+    "32nd Golden Melody Awards: teaser key visual",
+    "TRASH, Holy Trip!: album cover & layout",
+    "胡家誠 朗冬: album art",
+    "MSI GE76 RAIDER: 3D promotional visuals",
+    "F.I.R., 鑽石之心: album art",
+    "Harper's BAZAAR HK, Sep 2021",
+    "VOGUE, Jan 2021: 3D interior pages",
+    "Professor.E FW21: seasonal visual identity",
+    "MAI, HER MV: 3D stage visuals",
+    "ELLE Taiwan, Nov 2021: cover & layout 3D identity"
+   ]
+  },
+  {
+   "year": "2020",
+   "items": [
+    "Professor.E SS20 & FW20: seasonal visual identity",
+    "VOGUE Taiwan 284, May 2020: cover & microcinema",
+    "BAZAAR MAN China, Jun 2020: cover",
+    "MilkX Taiwan, Jun 2020: GUCCI, LOUIS VUITTON, Yves Saint Laurent visuals",
+    "Jamie Wei Huang, London Fashion Week: microcinema",
+    "Sunset Rollercoaster, 白馬騎士 concert: key visual",
+    "A-Mei concert: key visual",
+    "Shi Shi, 出沒地帶: album visuals",
+    "許含光 LCL MV: CG design",
+    "AES × WISDOM: co-branded campaign",
+    "GQ C357 A$AP: CG cover"
+   ]
+  },
+  {
+   "year": "2019",
+   "items": [
+    "54th Golden Bell Awards, A-Flight (tie): city art direction, CG, camera design",
+    "Professor.E × Tokyo Jesus: visual",
+    "Black Out Exhibition: main titles, city planning",
+    "Yves Saint Laurent, Nov 2019: magazine visual",
+    "zani, PORTAL: 3D key visual",
+    "Golden Indie Music Awards × Chang Yee: online campaign"
+   ]
+  },
+  {
+   "year": "2018",
+   "items": [
+    "Professor.E SS18, AW18, SS19: seasonal visual identity",
+    "Nilmance FW19: seasonal visual identity",
+    "植不起來實驗室 S3: main titles",
+    "ASUS Zenfone Max Pro M2: 3D artist",
+    "MilkX Taiwan, Metallic Chinese New Year 2.0"
+   ]
+  }
+ ],
+ "home": {
+  "ratio": "3/4",
+  "pinned": [],
+  "look": {
+   "bgAbout": "#efefed",
+   "bgPersonal": "#080808",
+   "bgWork": "#efefed",
+   "blur": 2,
+   "cols": 5,
+   "fitAll": true,
+   "fontBody": "Inter Tight",
+   "fontHead": "Inter Tight",
+   "gDim": 45,
+   "gFade": 58,
+   "gHue": -109,
+   "gShift": 5,
+   "gSoft": 14,
+   "gapx": 43,
+   "gapy": 70,
+   "ghosts": 3,
+   "glowA": 70,
+   "glowPersonal": "#93d7d3",
+   "glowS": 160,
+   "glowWork": "#c34524",
+   "gray": 29,
+   "spine": "under",
+   "sweepY": 100,
+   "veil": 29,
+   "bgIndex": "#0a0a0a"
+  },
+  "about": {
+   "selected": false,
+   "services": false,
+   "experience": false,
+   "clients": false,
+   "education": false,
+   "tools": false
+  }
+ },
+ "instagram": "https://www.instagram.com/wei_k3/",
+ "selectedClients": [
+  "Netflix",
+  "VOGUE Taiwan",
+  "Harper's BAZAAR",
+  "ELLE Taiwan",
+  "GQ",
+  "Professor.E",
+  "Golden Melody Awards",
+  "Golden Bell Awards"
+ ],
+ "headline": "3D art direction and CGI, between Tokyo and Taipei."
+}

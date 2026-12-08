@@ -1,0 +1,227 @@
+# Pages CMS 設定：登入 https://app.pagescms.org 後，就能用表單編輯這個網站。
+media:
+  - name: images
+    label: 圖片
+    input: img
+    output: img
+    categories: [image]
+    rename: safe
+  - name: videos
+    label: 影片
+    input: vid
+    output: vid
+    extensions: [mp4, jpg, png, webp]
+    rename: safe
+
+content:
+  - name: works
+    label: 作品
+    type: file
+    path: content/works.json
+    list: true
+    fields:
+      - name: title
+        label: 標題
+        type: string
+        required: true
+      - name: slug
+        label: 網址代號
+        type: string
+        required: true
+        description: 只用英文小寫、數字和 -，例如 vogue-2024。每個作品都要不一樣，建立後盡量不要改。
+      - name: tier
+        label: 放在哪一邊
+        type: select
+        options:
+          values:
+            - { value: index, label: Work（商業） }
+            - { value: personal, label: Personal（個人） }
+      - name: client
+        label: 客戶
+        type: string
+      - name: year
+        label: 年份
+        type: string
+        description: 用來排序，新的在前。網站上不會顯示。
+      - name: cat
+        label: 分類
+        type: string
+        description: 例如 Editorial、Music、Fashion、Campaign
+      - name: role
+        label: 你負責的內容
+        type: string
+      - name: desc
+        label: 說明
+        type: text
+      - name: pin
+        label: 置頂順序
+        type: number
+        description: 0 = 不置頂。1 排最前面，2 排第二，依此類推。
+        default: 0
+      - name: cover
+        label: 封面
+        type: image
+        description: 留空就用第一張圖。
+      - name: media
+        label: 作品圖片／影片
+        type: object
+        list: true
+        fields:
+          - name: src
+            label: 圖片
+            type: image
+          - name: v
+            label: 影片檔（mp4）
+            type: file
+            options:
+              media: videos
+          - name: poster
+            label: 影片封面圖
+            type: image
+            description: 影片或 YouTube 才需要。
+          - name: yt
+            label: YouTube 影片 ID
+            type: string
+            description: 網址 youtu.be/ 後面那串，例如 3olvcbE7awI
+      - name: process
+        label: 製作過程圖
+        type: object
+        list: true
+        fields:
+          - name: src
+            label: 圖片
+            type: image
+      - name: tile
+        label: 首頁縮圖取景
+        type: object
+        fields:
+          - name: fit
+            label: 顯示方式
+            type: select
+            options:
+              values:
+                - { value: cover, label: 填滿裁切 }
+                - { value: contain, label: 完整縮小 }
+          - name: size
+            label: 完整縮小時的大小（%）
+            type: number
+            default: 100
+            options: { min: 40, max: 100 }
+          - name: zoom
+            label: 填滿裁切時的放大（%）
+            type: number
+            default: 100
+            options: { min: 100, max: 300 }
+          - name: pos
+            label: 取景位置
+            type: string
+            default: 50% 50%
+            description: 左右% 上下%。50% 50% 是正中間，0% 0% 是左上，100% 100% 是右下。
+
+  - name: site
+    label: 網站資料與外觀
+    type: file
+    path: content/site.json
+    fields:
+      - { name: name, label: 名字, type: string }
+      - { name: role, label: 職稱, type: string }
+      - { name: base, label: 所在地, type: string }
+      - { name: email, label: Email, type: string }
+      - { name: instagram, label: Instagram 網址, type: string }
+      - { name: headline, label: About 大標題, type: string }
+      - { name: bio, label: About 自我介紹（一段一格）, type: text, list: true }
+      - { name: selectedClients, label: 精選客戶, type: string, list: true }
+      - { name: services, label: What I do, type: string, list: true }
+      - name: experience
+        label: Experience
+        type: object
+        list: true
+        fields:
+          - { name: year, label: 年份, type: string }
+          - { name: items, label: 項目, type: string, list: true }
+      - { name: clients, label: Clients（完整清單）, type: string, list: true }
+      - name: education
+        label: Education
+        type: object
+        list: true
+        fields:
+          - { name: year, label: 年份, type: string }
+          - { name: text, label: 內容, type: string }
+      - { name: tools, label: Tools, type: string, list: true }
+      - name: home
+        label: 外觀設定
+        type: object
+        fields:
+          - name: ratio
+            label: 格子比例
+            type: select
+            options:
+              values:
+                - { value: "4/5", label: "4:5 直" }
+                - { value: "3/4", label: "3:4 直" }
+                - { value: "2/3", label: "2:3 直" }
+                - { value: "1/1", label: "1:1 正方" }
+                - { value: "5/4", label: "5:4 橫" }
+                - { value: orig, label: 原圖比例 }
+          - name: pinned
+            label: 置頂（進階，通常留空）
+            type: string
+            list: true
+            hidden: true
+          - name: about
+            label: About 要顯示的區塊
+            type: object
+            fields:
+              - { name: selected, label: 精選客戶, type: boolean }
+              - { name: services, label: What I do, type: boolean }
+              - { name: experience, label: Experience, type: boolean }
+              - { name: clients, label: Clients, type: boolean }
+              - { name: education, label: Education, type: boolean }
+              - { name: tools, label: Tools, type: boolean }
+          - name: look
+            label: 顏色、字體與效果
+            type: object
+            fields:
+              - { name: bgWork, label: 商業背景色, type: string, description: "色碼，例如 #efefed" }
+              - { name: glowWork, label: 商業光暈色, type: string }
+              - { name: bgPersonal, label: 個人背景色, type: string }
+              - { name: glowPersonal, label: 個人光暈色, type: string }
+              - { name: bgIndex, label: Index 背景色, type: string }
+              - { name: bgAbout, label: About 背景色, type: string }
+              - name: fontHead
+                label: 標題字體
+                type: select
+                options:
+                  values: [Geist, Inter Tight, Instrument Sans, Space Grotesk, Instrument Serif, Fraunces]
+              - name: fontBody
+                label: 內文字體
+                type: select
+                options:
+                  values: [Geist, Inter Tight, Instrument Sans, IBM Plex Sans]
+              - name: spine
+                label: 收起那邊的線條
+                type: select
+                options:
+                  values:
+                    - { value: hook, label: 彎鉤 }
+                    - { value: sweep, label: 長弧線 }
+                    - { value: divider, label: 直線分隔 }
+                    - { value: dots, label: 點線 }
+                    - { value: under, label: 只有底線 }
+                    - { value: rotated, label: 直排標題 }
+              - { name: fitAll, label: 全部縮圖完整縮小, type: boolean }
+              - { name: cols, label: 一排幾格, type: number, options: { min: 2, max: 10 } }
+              - { name: gapx, label: 左右間距（px）, type: number }
+              - { name: gapy, label: 上下間距（px）, type: number }
+              - { name: blur, label: 縮圖模糊度（px）, type: number, options: { min: 0, max: 40 } }
+              - { name: gray, label: 縮圖黑白（%）, type: number, options: { min: 0, max: 100 } }
+              - { name: veil, label: 縮圖霧白（%）, type: number, options: { min: 0, max: 70 } }
+              - { name: glowA, label: 光暈強度（%）, type: number }
+              - { name: glowS, label: 光暈大小（%）, type: number }
+              - { name: ghosts, label: 鬼影數量, type: number, options: { min: 0, max: 3 } }
+              - { name: gShift, label: 鬼影距離, type: number }
+              - { name: gDim, label: 鬼影亮度（%）, type: number }
+              - { name: gFade, label: 鬼影每層遞減（%）, type: number }
+              - { name: gHue, label: 鬼影色偏（度）, type: number }
+              - { name: gSoft, label: 鬼影柔邊, type: number }
+              - { name: sweepY, label: 光往下刷到（%）, type: number }

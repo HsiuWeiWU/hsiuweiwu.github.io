@@ -1,0 +1,2172 @@
+[
+ {
+  "slug": "ovds-2024",
+  "title": "思念俱焚 2024",
+  "client": "OVDS",
+  "year": "2024",
+  "cat": "Campaign",
+  "role": "3D film",
+  "desc": "",
+  "media": [
+   {
+    "v": "vid/OVDS.mp4",
+    "poster": "vid/OVDS.jpg",
+    "w": 720,
+    "h": 1280
+   },
+   {
+    "src": "img/OVDSF_01.jpg",
+    "w": 720,
+    "h": 1280
+   },
+   {
+    "src": "img/OVDSF_02.jpg",
+    "w": 720,
+    "h": 1280
+   },
+   {
+    "src": "img/OVDSF_03.jpg",
+    "w": 720,
+    "h": 1280
+   },
+   {
+    "src": "img/OVDSF_04.jpg",
+    "w": 720,
+    "h": 1280
+   }
+  ],
+  "process": [],
+  "tier": "index",
+  "pin": 0
+ },
+ {
+  "slug": "pony5ibe-on-the-road",
+  "title": "ON THE ROAD",
+  "client": "PONY5IBE",
+  "year": "2023",
+  "cat": "Music",
+  "role": "Album cover CG",
+  "desc": "",
+  "media": [
+   {
+    "src": "img/PONY_01.jpg",
+    "w": 1440,
+    "h": 1440
+   },
+   {
+    "src": "img/PONY_02.jpg",
+    "w": 1440,
+    "h": 1440
+   },
+   {
+    "src": "img/PONY_03.jpg",
+    "w": 1440,
+    "h": 1440
+   },
+   {
+    "src": "img/PONY_04.jpg",
+    "w": 1440,
+    "h": 1440
+   }
+  ],
+  "process": [],
+  "tier": "index",
+  "cover": "img/PONY_02.jpg",
+  "tile": {
+   "fit": "contain",
+   "size": 100,
+   "zoom": 100,
+   "pos": "50% 50%"
+  },
+  "pin": 0
+ },
+ {
+  "slug": "vietti-switzerland",
+  "title": "VIETTI Switzerland",
+  "client": "VIETTI",
+  "year": "2022",
+  "cat": "Campaign",
+  "role": "Store campaign film",
+  "desc": "",
+  "media": [
+   {
+    "v": "vid/VIETTI.mp4",
+    "poster": "vid/VIETTI.jpg",
+    "w": 720,
+    "h": 1280
+   },
+   {
+    "src": "img/VIETTIF_01.jpg",
+    "w": 720,
+    "h": 1280
+   },
+   {
+    "src": "img/VIETTIF_02.jpg",
+    "w": 720,
+    "h": 1280
+   },
+   {
+    "src": "img/VIETTIF_03.jpg",
+    "w": 720,
+    "h": 1280
+   },
+   {
+    "src": "img/VIETTIF_04.jpg",
+    "w": 720,
+    "h": 1280
+   }
+  ],
+  "process": [],
+  "tier": "index",
+  "cover": "img/VIETTIF_03.jpg",
+  "tile": {
+   "fit": "contain",
+   "size": 100,
+   "zoom": 100,
+   "pos": "50% 50%"
+  },
+  "pin": 0
+ },
+ {
+  "slug": "yellow-beanstalk",
+  "title": "BEANSTALK",
+  "client": "Yellow 黃宣",
+  "year": "2022",
+  "cat": "Music",
+  "role": "Vinyl back cover",
+  "desc": "",
+  "media": [
+   {
+    "src": "img/YELLOW_01.jpg",
+    "w": 1440,
+    "h": 1440
+   },
+   {
+    "src": "img/YELLOW_02.jpg",
+    "w": 1440,
+    "h": 1440
+   },
+   {
+    "src": "img/YELLOW_03.jpg",
+    "w": 1440,
+    "h": 1440
+   },
+   {
+    "src": "img/YELLOW_04.jpg",
+    "w": 1440,
+    "h": 1440
+   },
+   {
+    "src": "img/YELLOW_05.jpg",
+    "w": 1440,
+    "h": 1440
+   }
+  ],
+  "process": [],
+  "tier": "index",
+  "tile": {
+   "fit": "cover",
+   "size": 100,
+   "zoom": 100,
+   "pos": "50% 50%"
+  },
+  "pin": 0
+ },
+ {
+  "slug": "the-crane-talent",
+  "title": "TALENT",
+  "client": "The Crane",
+  "year": "2022",
+  "cat": "Music",
+  "role": "Album promotional design",
+  "desc": "",
+  "media": [
+   {
+    "src": "img/CRANE_01.jpg",
+    "w": 1440,
+    "h": 1440
+   },
+   {
+    "src": "img/CRANE_02.jpg",
+    "w": 1440,
+    "h": 1440
+   }
+  ],
+  "process": [],
+  "tier": "index",
+  "cover": "img/CRANE_02.jpg",
+  "pin": 0
+ },
+ {
+  "slug": "professor-e-levis",
+  "title": "REDefined",
+  "client": "Professor.E × Levi's®",
+  "year": "2022",
+  "cat": "Fashion",
+  "role": "Key visual",
+  "desc": "",
+  "media": [
+   {
+    "src": "img/LEVIS_01.jpg",
+    "w": 1440,
+    "h": 1440
+   },
+   {
+    "src": "img/LEVIS_02.jpg",
+    "w": 1440,
+    "h": 1440
+   }
+  ],
+  "process": [],
+  "tier": "index",
+  "cover": "img/LEVIS_02.jpg",
+  "tile": {
+   "fit": "cover",
+   "size": 100,
+   "zoom": 100,
+   "pos": "50% 50%"
+  },
+  "pin": 0
+ },
+ {
+  "slug": "professor-e-fw21",
+  "title": "Professor.E FW21",
+  "client": "Professor.E",
+  "year": "2021",
+  "cat": "Fashion",
+  "role": "Seasonal visual identity",
+  "desc": "",
+  "media": [
+   {
+    "src": "img/PE21FW_01.jpg",
+    "w": 2400,
+    "h": 2400
+   },
+   {
+    "src": "img/PE21FW_02.jpg",
+    "w": 2400,
+    "h": 2400
+   },
+   {
+    "src": "img/PE21FW_03.jpg",
+    "w": 2400,
+    "h": 2400
+   }
+  ],
+  "process": [
+   {
+    "src": "img/PE21FWP_01.jpg",
+    "w": 1920,
+    "h": 1080
+   }
+  ],
+  "tier": "index",
+  "cover": "img/PE21FW_03.jpg",
+  "tile": {
+   "fit": "cover",
+   "size": 100,
+   "zoom": 103,
+   "pos": "50% 50%"
+  },
+  "pin": 0
+ },
+ {
+  "slug": "golden-melody-32",
+  "title": "32nd Golden Melody Awards",
+  "client": "Golden Melody Awards",
+  "year": "2021",
+  "cat": "Broadcast",
+  "role": "Teaser key visual",
+  "desc": "",
+  "media": [
+   {
+    "src": "img/GMA32_01.jpg",
+    "w": 1697,
+    "h": 2400
+   },
+   {
+    "src": "img/GMA32_02.jpg",
+    "w": 1697,
+    "h": 2400
+   },
+   {
+    "src": "img/GMA32_03.jpg",
+    "w": 1697,
+    "h": 2400
+   }
+  ],
+  "process": [
+   {
+    "src": "img/GMA32P_01.jpg",
+    "w": 1414,
+    "h": 2000
+   },
+   {
+    "src": "img/GMA32P_02.jpg",
+    "w": 681,
+    "h": 788
+   },
+   {
+    "src": "img/GMA32P_03.jpg",
+    "w": 1414,
+    "h": 2000
+   },
+   {
+    "src": "img/GMA32P_04.jpg",
+    "w": 1414,
+    "h": 2000
+   },
+   {
+    "src": "img/GMA32P_05.jpg",
+    "w": 1414,
+    "h": 2000
+   },
+   {
+    "src": "img/GMA32P_06.jpg",
+    "w": 1697,
+    "h": 2400
+   },
+   {
+    "src": "img/GMA32P_07.jpg",
+    "w": 1060,
+    "h": 1500
+   },
+   {
+    "src": "img/GMA32P_08.jpg",
+    "w": 1060,
+    "h": 1500
+   },
+   {
+    "src": "img/GMA32P_09.jpg",
+    "w": 1697,
+    "h": 2400
+   },
+   {
+    "src": "img/GMA32P_10.jpg",
+    "w": 1697,
+    "h": 2400
+   },
+   {
+    "src": "img/GMA32P_11.jpg",
+    "w": 1697,
+    "h": 2400
+   },
+   {
+    "src": "img/GMA32P_12.jpg",
+    "w": 1060,
+    "h": 1500
+   },
+   {
+    "src": "img/GMA32P_13.jpg",
+    "w": 1414,
+    "h": 2000
+   },
+   {
+    "src": "img/GMA32P_14.jpg",
+    "w": 2037,
+    "h": 894
+   },
+   {
+    "src": "img/GMA32P_15.jpg",
+    "w": 2037,
+    "h": 894
+   },
+   {
+    "src": "img/GMA32P_16.jpg",
+    "w": 1414,
+    "h": 2000
+   },
+   {
+    "src": "img/GMA32P_17.jpg",
+    "w": 1414,
+    "h": 2000
+   },
+   {
+    "src": "img/GMA32P_18.jpg",
+    "w": 1697,
+    "h": 2400
+   },
+   {
+    "src": "img/GMA32P_19.jpg",
+    "w": 1697,
+    "h": 2400
+   },
+   {
+    "src": "img/GMA32P_20.jpg",
+    "w": 1712,
+    "h": 862
+   }
+  ],
+  "tier": "index",
+  "cover": "img/GMA32_02.jpg",
+  "pin": 5
+ },
+ {
+  "slug": "elle-taiwan-2021-11",
+  "title": "ELLE Taiwan, Nov 2021",
+  "client": "ELLE Taiwan",
+  "year": "2021",
+  "cat": "Editorial",
+  "role": "3D visual identity for cover and layout",
+  "desc": "",
+  "media": [
+   {
+    "src": "img/ELLE_01.jpg",
+    "w": 1440,
+    "h": 1800
+   },
+   {
+    "src": "img/ELLE_02.jpg",
+    "w": 1440,
+    "h": 1800
+   },
+   {
+    "src": "img/ELLE_03.jpg",
+    "w": 1440,
+    "h": 1800
+   }
+  ],
+  "process": [],
+  "tier": "index",
+  "cover": "img/ELLE_02.jpg",
+  "pin": 0
+ },
+ {
+  "slug": "bazaar-hk-2021-09",
+  "title": "Harper's BAZAAR HK, Sep 2021",
+  "client": "Harper's BAZAAR HK",
+  "year": "2021",
+  "cat": "Editorial",
+  "role": "3D environments",
+  "desc": "",
+  "media": [
+   {
+    "src": "img/HBZ_01.jpg",
+    "w": 1440,
+    "h": 996
+   },
+   {
+    "src": "img/HBZ_02.jpg",
+    "w": 1440,
+    "h": 996
+   },
+   {
+    "src": "img/HBZ_03.jpg",
+    "w": 1440,
+    "h": 996
+   },
+   {
+    "src": "img/HBZ_04.jpg",
+    "w": 1440,
+    "h": 996
+   },
+   {
+    "src": "img/HBZ_05.jpg",
+    "w": 1440,
+    "h": 996
+   }
+  ],
+  "process": [],
+  "tier": "index",
+  "cover": "img/HBZ_05.jpg",
+  "pin": 0
+ },
+ {
+  "slug": "vogue-taiwan-2021-01",
+  "title": "VOGUE Taiwan, Jan 2021",
+  "client": "VOGUE Taiwan",
+  "year": "2021",
+  "cat": "Editorial",
+  "role": "3D interior pages, 25th anniversary",
+  "desc": "",
+  "media": [
+   {
+    "src": "img/VO2101_01.jpg",
+    "w": 1943,
+    "h": 2400
+   },
+   {
+    "src": "img/VO2101_02.jpg",
+    "w": 1440,
+    "h": 1800
+   }
+  ],
+  "process": [],
+  "tier": "index",
+  "cover": "img/VO2101_02.jpg",
+  "pin": 0
+ },
+ {
+  "slug": "trash-holy-trip",
+  "title": "Holy Trip!",
+  "client": "TRASH",
+  "year": "2021",
+  "cat": "Music",
+  "role": "Album cover and layout",
+  "desc": "",
+  "media": [
+   {
+    "src": "img/TRASH_01.jpg",
+    "w": 800,
+    "h": 888
+   }
+  ],
+  "process": [],
+  "tier": "index",
+  "pin": 0
+ },
+ {
+  "slug": "langdong",
+  "title": "朗冬",
+  "client": "胡家誠",
+  "year": "2021",
+  "cat": "Music",
+  "role": "Album art",
+  "desc": "",
+  "media": [
+   {
+    "src": "img/LANGDONG_05.jpg",
+    "w": 2400,
+    "h": 2400
+   },
+   {
+    "src": "img/LANGDONG_01.jpg",
+    "w": 2000,
+    "h": 2000
+   },
+   {
+    "src": "img/LANGDONG_02.jpg",
+    "w": 2000,
+    "h": 2000
+   },
+   {
+    "src": "img/LANGDONG_03.jpg",
+    "w": 2000,
+    "h": 2000
+   },
+   {
+    "src": "img/LANGDONG_04.jpg",
+    "w": 2400,
+    "h": 800
+   }
+  ],
+  "process": [],
+  "tier": "index",
+  "pin": 0
+ },
+ {
+  "slug": "fir-diamond-heart",
+  "title": "鑽石之心",
+  "client": "F.I.R.",
+  "year": "2021",
+  "cat": "Music",
+  "role": "Album art",
+  "desc": "",
+  "media": [
+   {
+    "src": "img/FIR_01.jpg",
+    "w": 900,
+    "h": 900
+   }
+  ],
+  "process": [],
+  "tier": "index",
+  "pin": 0
+ },
+ {
+  "slug": "mai-her",
+  "title": "HER",
+  "client": "MAI",
+  "year": "2021",
+  "cat": "Music",
+  "role": "3D stage visuals for the music video",
+  "desc": "",
+  "media": [
+   {
+    "src": "img/MAI_01.jpg",
+    "w": 1906,
+    "h": 1070
+   },
+   {
+    "src": "img/MAI_02.jpg",
+    "w": 1907,
+    "h": 1075
+   }
+  ],
+  "process": [],
+  "tier": "index",
+  "cover": "img/MAI_02.jpg",
+  "pin": 0
+ },
+ {
+  "slug": "jj-lin-cover",
+  "title": "Cover story",
+  "client": "JJ Lin",
+  "year": "",
+  "cat": "Editorial",
+  "role": "3D cover visual",
+  "desc": "",
+  "media": [
+   {
+    "src": "img/JJ_01.jpg",
+    "w": 1440,
+    "h": 1800
+   }
+  ],
+  "process": [],
+  "tier": "index",
+  "pin": 0
+ },
+ {
+  "slug": "professor-e-fw20",
+  "title": "Professor.E FW20",
+  "client": "Professor.E",
+  "year": "2020",
+  "cat": "Fashion",
+  "role": "Seasonal visual identity",
+  "desc": "",
+  "media": [
+   {
+    "src": "img/PE20FW_01.jpg",
+    "w": 2400,
+    "h": 901
+   }
+  ],
+  "process": [],
+  "tier": "index",
+  "pin": 0
+ },
+ {
+  "slug": "professor-e-ss20",
+  "title": "Professor.E SS20",
+  "client": "Professor.E",
+  "year": "2020",
+  "cat": "Fashion",
+  "role": "Seasonal visual identity",
+  "desc": "",
+  "media": [
+   {
+    "src": "img/PE_20SS.jpg",
+    "w": 1650,
+    "h": 1643
+   }
+  ],
+  "process": [],
+  "tier": "index",
+  "pin": 0
+ },
+ {
+  "slug": "hold-the-future",
+  "title": "Hold the Future",
+  "client": "VOGUE Taiwan",
+  "year": "2020",
+  "cat": "Editorial",
+  "role": "Magazine covers, issue 284",
+  "desc": "",
+  "media": [
+   {
+    "src": "img/VO284C_01.jpg",
+    "w": 2048,
+    "h": 1268
+   },
+   {
+    "src": "img/VO284C_02.jpg",
+    "w": 1652,
+    "h": 2048
+   },
+   {
+    "src": "img/VO284C_03.jpg",
+    "w": 2048,
+    "h": 1268
+   },
+   {
+    "src": "img/VO284C_04.jpg",
+    "w": 1652,
+    "h": 2048
+   },
+   {
+    "src": "img/VO284C_05.jpg",
+    "w": 1082,
+    "h": 1238
+   }
+  ],
+  "process": [],
+  "tier": "index",
+  "cover": "img/VO284C_04.jpg",
+  "pin": 2
+ },
+ {
+  "slug": "future-in-transit",
+  "title": "Future in Transit",
+  "client": "VOGUE Taiwan",
+  "year": "2020",
+  "cat": "Editorial",
+  "role": "Microcinema, issue 284",
+  "desc": "",
+  "media": [
+   {
+    "src": "img/VO284F_01.jpg",
+    "w": 1920,
+    "h": 1080
+   },
+   {
+    "src": "img/VO284F_02.jpg",
+    "w": 1920,
+    "h": 1080
+   },
+   {
+    "src": "img/VO284F_03.jpg",
+    "w": 1920,
+    "h": 1080
+   },
+   {
+    "src": "img/VO284F_04.jpg",
+    "w": 1920,
+    "h": 1080
+   },
+   {
+    "src": "img/VO284F_05.jpg",
+    "w": 1920,
+    "h": 1080
+   },
+   {
+    "src": "img/VO284F_06.jpg",
+    "w": 1920,
+    "h": 1080
+   },
+   {
+    "src": "img/VO284F_07.jpg",
+    "w": 1920,
+    "h": 1080
+   },
+   {
+    "src": "img/VO284F_08.jpg",
+    "w": 1920,
+    "h": 1080
+   },
+   {
+    "src": "img/VO284F_09.jpg",
+    "w": 1920,
+    "h": 1080
+   },
+   {
+    "src": "img/VO284F_10.jpg",
+    "w": 1920,
+    "h": 1080
+   },
+   {
+    "src": "img/VO284F_11.jpg",
+    "w": 1920,
+    "h": 1080
+   },
+   {
+    "src": "img/VO284F_12.jpg",
+    "w": 1920,
+    "h": 1080
+   },
+   {
+    "src": "img/VO284F_13.jpg",
+    "w": 1920,
+    "h": 1080
+   },
+   {
+    "src": "img/VO284F_14.jpg",
+    "w": 1920,
+    "h": 1080
+   },
+   {
+    "src": "img/VO284F_15.jpg",
+    "w": 1920,
+    "h": 1080
+   },
+   {
+    "src": "img/VO284F_16.jpg",
+    "w": 1920,
+    "h": 1080
+   }
+  ],
+  "process": [],
+  "tier": "index",
+  "cover": "img/VO284F_03.jpg",
+  "tile": {
+   "fit": "cover",
+   "size": 100,
+   "zoom": 100,
+   "pos": "50% 50%"
+  },
+  "pin": 3
+ },
+ {
+  "slug": "milkx-2020-06",
+  "title": "MilkX, Jun 2020",
+  "client": "MilkX Taiwan",
+  "year": "2020",
+  "cat": "Editorial",
+  "role": "GUCCI, LOUIS VUITTON and Yves Saint Laurent visuals",
+  "desc": "",
+  "media": [
+   {
+    "src": "img/MILKX_01.jpg",
+    "w": 1440,
+    "h": 1440
+   },
+   {
+    "src": "img/MILKX_02.jpg",
+    "w": 1440,
+    "h": 1440
+   },
+   {
+    "src": "img/MILKX_03.jpg",
+    "w": 1440,
+    "h": 1440
+   },
+   {
+    "src": "img/MILKX_04.jpg",
+    "w": 1440,
+    "h": 1440
+   },
+   {
+    "src": "img/MILKX_05.jpg",
+    "w": 1440,
+    "h": 1440
+   },
+   {
+    "src": "img/MILKX_06.jpg",
+    "w": 1440,
+    "h": 1440
+   }
+  ],
+  "process": [],
+  "tier": "index",
+  "cover": "img/MILKX_05.jpg",
+  "pin": 0
+ },
+ {
+  "slug": "jamie-wei-huang-lfw",
+  "title": "London Fashion Week",
+  "client": "Jamie Wei Huang",
+  "year": "2020",
+  "cat": "Fashion",
+  "role": "Microcinema",
+  "desc": "",
+  "media": [
+   {
+    "yt": "obwcBFV_ums",
+    "w": 1920,
+    "h": 1080,
+    "poster": "https://i.ytimg.com/vi/obwcBFV_ums/hqdefault.jpg"
+   }
+  ],
+  "process": [],
+  "tier": "index",
+  "pin": 0
+ },
+ {
+  "slug": "sunset-rollercoaster",
+  "title": "颱風騎士 Concert",
+  "client": "Sunset Rollercoaster",
+  "year": "2020",
+  "cat": "Music",
+  "role": "Concert key visual",
+  "desc": "",
+  "media": [
+   {
+    "src": "img/SUNSET_01.jpg",
+    "w": 1280,
+    "h": 720
+   }
+  ],
+  "process": [],
+  "tier": "index",
+  "pin": 0
+ },
+ {
+  "slug": "a-mei-concert",
+  "title": "UTOPIA Concert",
+  "client": "A-Mei",
+  "year": "2020",
+  "cat": "Music",
+  "role": "Concert key visual",
+  "desc": "",
+  "media": [
+   {
+    "src": "img/AMEI_01.jpg",
+    "w": 420,
+    "h": 600
+   }
+  ],
+  "process": [],
+  "tier": "index",
+  "pin": 0
+ },
+ {
+  "slug": "shi-shi",
+  "title": "出沒地帶",
+  "client": "Shi Shi",
+  "year": "2020",
+  "cat": "Music",
+  "role": "Album visuals",
+  "desc": "",
+  "media": [
+   {
+    "src": "img/SHISHI_01.jpg",
+    "w": 900,
+    "h": 900
+   },
+   {
+    "src": "img/SHISHI_02.jpg",
+    "w": 1080,
+    "h": 607
+   },
+   {
+    "src": "img/SHISHI_03.jpg",
+    "w": 1080,
+    "h": 694
+   },
+   {
+    "src": "img/SHISHI_04.jpg",
+    "w": 1440,
+    "h": 1464
+   },
+   {
+    "src": "img/SHISHI_05.jpg",
+    "w": 1440,
+    "h": 1142
+   },
+   {
+    "src": "img/SHISHI_06.jpg",
+    "w": 1804,
+    "h": 934
+   }
+  ],
+  "process": [],
+  "tier": "index",
+  "pin": 0
+ },
+ {
+  "slug": "lcl-music-video",
+  "title": "LCL",
+  "client": "許含光",
+  "year": "2020",
+  "cat": "Music",
+  "role": "CG design for the music video",
+  "desc": "",
+  "media": [
+   {
+    "yt": "3olvcbE7awI",
+    "w": 1920,
+    "h": 1080,
+    "poster": "https://i.ytimg.com/vi/3olvcbE7awI/hqdefault.jpg"
+   }
+  ],
+  "process": [],
+  "tier": "index",
+  "pin": 0
+ },
+ {
+  "slug": "aes-wisdom",
+  "title": "AES × WISDOM",
+  "client": "AES",
+  "year": "2020",
+  "cat": "Campaign",
+  "role": "Co-branded campaign",
+  "desc": "",
+  "media": [
+   {
+    "src": "img/AES_01.jpg",
+    "w": 1280,
+    "h": 427
+   },
+   {
+    "src": "img/AES_02.jpg",
+    "w": 1280,
+    "h": 854
+   },
+   {
+    "src": "img/AES_03.jpg",
+    "w": 854,
+    "h": 1280
+   },
+   {
+    "src": "img/AES_04.jpg",
+    "w": 854,
+    "h": 1280
+   },
+   {
+    "src": "img/AES_05.jpg",
+    "w": 854,
+    "h": 1280
+   },
+   {
+    "src": "img/AES_06.jpg",
+    "w": 1280,
+    "h": 854
+   },
+   {
+    "src": "img/AES_07.jpg",
+    "w": 1280,
+    "h": 536
+   },
+   {
+    "src": "img/AES_08.jpg",
+    "w": 854,
+    "h": 1280
+   }
+  ],
+  "process": [],
+  "tier": "index",
+  "cover": "img/AES_07.jpg",
+  "pin": 0
+ },
+ {
+  "slug": "gq-asap-lou",
+  "title": "A$AP Lou",
+  "client": "GQ",
+  "year": "2020",
+  "cat": "Editorial",
+  "role": "CG cover",
+  "desc": "",
+  "media": [
+   {
+    "src": "img/GQ_01.jpg",
+    "w": 1600,
+    "h": 2000
+   }
+  ],
+  "process": [],
+  "tier": "index",
+  "pin": 0
+ },
+ {
+  "slug": "a-flight-tie",
+  "title": "A-Flight (tie)",
+  "client": "54th Golden Bell Awards",
+  "year": "2019",
+  "cat": "Broadcast",
+  "role": "City art direction, CG, camera design",
+  "desc": "",
+  "media": [
+   {
+    "yt": "3w8tpMhZcSU",
+    "w": 1920,
+    "h": 1080,
+    "poster": "https://i.ytimg.com/vi/3w8tpMhZcSU/hqdefault.jpg"
+   },
+   {
+    "src": "img/GB54_01.jpg",
+    "w": 1920,
+    "h": 1080
+   },
+   {
+    "src": "img/GB54_02.jpg",
+    "w": 1920,
+    "h": 1080
+   },
+   {
+    "src": "img/GB54_03.jpg",
+    "w": 1920,
+    "h": 1080
+   },
+   {
+    "src": "img/GB54_04.jpg",
+    "w": 1920,
+    "h": 1080
+   },
+   {
+    "src": "img/GB54_05.jpg",
+    "w": 1920,
+    "h": 1080
+   },
+   {
+    "src": "img/GB54_06.jpg",
+    "w": 1920,
+    "h": 1080
+   }
+  ],
+  "process": [
+   {
+    "src": "img/GB54_07.jpg",
+    "w": 2400,
+    "h": 1202
+   },
+   {
+    "src": "img/GB54_08.jpg",
+    "w": 2400,
+    "h": 1043
+   },
+   {
+    "src": "img/GB54_09.jpg",
+    "w": 2400,
+    "h": 1042
+   },
+   {
+    "src": "img/GB54_10.jpg",
+    "w": 2210,
+    "h": 1125
+   },
+   {
+    "src": "img/GB54_11.jpg",
+    "w": 2400,
+    "h": 1052
+   },
+   {
+    "src": "img/GB54_12.jpg",
+    "w": 1559,
+    "h": 900
+   }
+  ],
+  "tier": "index",
+  "cover": "https://i.ytimg.com/vi/3w8tpMhZcSU/hqdefault.jpg",
+  "pin": 0
+ },
+ {
+  "slug": "black-out",
+  "title": "Black Out",
+  "client": "Black Out Exhibition",
+  "year": "2019",
+  "cat": "Exhibition",
+  "role": "Main titles, city planning",
+  "desc": "",
+  "media": [
+   {
+    "src": "img/BLACKOUT_01.jpg",
+    "w": 1697,
+    "h": 2400
+   },
+   {
+    "v": "vid/BLACKOUT_1.mp4",
+    "poster": "vid/BLACKOUT_1.jpg",
+    "w": 1920,
+    "h": 768
+   },
+   {
+    "v": "vid/BLACKOUT_2.mp4",
+    "poster": "vid/BLACKOUT_2.jpg",
+    "w": 1920,
+    "h": 1080
+   }
+  ],
+  "process": [],
+  "tier": "index",
+  "pin": 0
+ },
+ {
+  "slug": "portal",
+  "title": "PORTAL",
+  "client": "zani",
+  "year": "2019",
+  "cat": "Music",
+  "role": "3D key visual",
+  "desc": "",
+  "media": [
+   {
+    "src": "img/ZANI_01.jpg",
+    "w": 1000,
+    "h": 1000
+   }
+  ],
+  "process": [],
+  "tier": "index",
+  "pin": 0
+ },
+ {
+  "slug": "golden-indie-chang-yee",
+  "title": "Golden Indie Music Awards",
+  "client": "Golden Indie Music Awards × Chang Yee",
+  "year": "2019",
+  "cat": "Campaign",
+  "role": "Online campaign film",
+  "desc": "",
+  "media": [
+   {
+    "v": "vid/GIMA_1.mp4",
+    "poster": "vid/GIMA_1.jpg",
+    "w": 1920,
+    "h": 1080
+   },
+   {
+    "v": "vid/GIMA_2.mp4",
+    "poster": "vid/GIMA_2.jpg",
+    "w": 1920,
+    "h": 1080
+   },
+   {
+    "v": "vid/GIMA_3.mp4",
+    "poster": "vid/GIMA_3.jpg",
+    "w": 1920,
+    "h": 1080
+   },
+   {
+    "src": "img/GIMA_E4NF_01.jpg",
+    "w": 1920,
+    "h": 1080
+   },
+   {
+    "src": "img/GIMA_E4NF_02.jpg",
+    "w": 1920,
+    "h": 1080
+   },
+   {
+    "src": "img/GIMA_E4NF_03.jpg",
+    "w": 1920,
+    "h": 1080
+   },
+   {
+    "src": "img/GIMA_E4NF_04.jpg",
+    "w": 1920,
+    "h": 1080
+   }
+  ],
+  "process": [],
+  "tier": "index",
+  "cover": "img/GIMA_E4NF_03.jpg",
+  "pin": 0
+ },
+ {
+  "slug": "nilmance-fw19",
+  "title": "Nilmance FW19",
+  "client": "Nilmance",
+  "year": "2018",
+  "cat": "Fashion",
+  "role": "Seasonal visual identity",
+  "desc": "",
+  "media": [
+   {
+    "src": "img/NIL_01.jpg",
+    "w": 1920,
+    "h": 2400
+   },
+   {
+    "src": "img/NIL_02.jpg",
+    "w": 1920,
+    "h": 2400
+   },
+   {
+    "src": "img/NIL_03.jpg",
+    "w": 1920,
+    "h": 2400
+   },
+   {
+    "src": "img/NIL_04.jpg",
+    "w": 1920,
+    "h": 2400
+   },
+   {
+    "src": "img/NIL_05.jpg",
+    "w": 1920,
+    "h": 2400
+   },
+   {
+    "src": "img/NIL_06.jpg",
+    "w": 1920,
+    "h": 2400
+   },
+   {
+    "src": "img/NIL_07.jpg",
+    "w": 1920,
+    "h": 2400
+   },
+   {
+    "src": "img/NIL_08.jpg",
+    "w": 1920,
+    "h": 2400
+   },
+   {
+    "src": "img/NIL_09.jpg",
+    "w": 1920,
+    "h": 2400
+   }
+  ],
+  "process": [
+   {
+    "src": "img/NILP_01.jpg",
+    "w": 1600,
+    "h": 2400
+   },
+   {
+    "src": "img/NILP_02.jpg",
+    "w": 1600,
+    "h": 2400
+   },
+   {
+    "src": "img/NILP_03.jpg",
+    "w": 2000,
+    "h": 837
+   },
+   {
+    "src": "img/NILP_04.jpg",
+    "w": 2000,
+    "h": 837
+   },
+   {
+    "src": "img/NILP_05.jpg",
+    "w": 1600,
+    "h": 2400
+   },
+   {
+    "src": "img/NILP_06.jpg",
+    "w": 2000,
+    "h": 837
+   },
+   {
+    "src": "img/NILP_07.jpg",
+    "w": 2000,
+    "h": 837
+   },
+   {
+    "src": "img/NILP_08.jpg",
+    "w": 1600,
+    "h": 2400
+   },
+   {
+    "src": "img/NILP_09.jpg",
+    "w": 1600,
+    "h": 2400
+   },
+   {
+    "src": "img/NILP_10.jpg",
+    "w": 1600,
+    "h": 2400
+   },
+   {
+    "src": "img/NILP_11.jpg",
+    "w": 1920,
+    "h": 803
+   },
+   {
+    "src": "img/NILP_12.jpg",
+    "w": 1920,
+    "h": 803
+   },
+   {
+    "src": "img/NILP_13.jpg",
+    "w": 2000,
+    "h": 837
+   },
+   {
+    "src": "img/NILP_14.jpg",
+    "w": 2000,
+    "h": 837
+   },
+   {
+    "src": "img/NILP_15.jpg",
+    "w": 2000,
+    "h": 837
+   },
+   {
+    "src": "img/NILP_16.jpg",
+    "w": 2400,
+    "h": 1004
+   },
+   {
+    "src": "img/NILP_17.jpg",
+    "w": 2400,
+    "h": 1004
+   },
+   {
+    "src": "img/NILP_18.jpg",
+    "w": 2400,
+    "h": 1004
+   },
+   {
+    "src": "img/NILP_19.jpg",
+    "w": 2400,
+    "h": 1004
+   },
+   {
+    "src": "img/NILP_20.jpg",
+    "w": 2400,
+    "h": 1004
+   },
+   {
+    "src": "img/NILP_21.jpg",
+    "w": 2400,
+    "h": 1004
+   },
+   {
+    "src": "img/NILP_22.jpg",
+    "w": 2400,
+    "h": 1004
+   },
+   {
+    "src": "img/NILP_23.jpg",
+    "w": 2400,
+    "h": 1004
+   },
+   {
+    "src": "img/NILP_24.jpg",
+    "w": 2400,
+    "h": 1004
+   },
+   {
+    "src": "img/NILP_25.jpg",
+    "w": 2400,
+    "h": 1004
+   },
+   {
+    "src": "img/NILP_26.jpg",
+    "w": 2400,
+    "h": 1004
+   },
+   {
+    "src": "img/NILP_27.jpg",
+    "w": 2400,
+    "h": 1004
+   },
+   {
+    "src": "img/NILP_28.jpg",
+    "w": 2400,
+    "h": 1004
+   }
+  ],
+  "tier": "index",
+  "pin": 4
+ },
+ {
+  "slug": "professor-e-ss18",
+  "title": "18SS Wire",
+  "client": "Professor.E",
+  "year": "2018",
+  "cat": "Fashion",
+  "role": "Seasonal visual identity",
+  "desc": "",
+  "media": [
+   {
+    "src": "img/P18SS_1.jpg",
+    "w": 2400,
+    "h": 1601
+   },
+   {
+    "src": "img/P18SS_2.jpg",
+    "w": 2400,
+    "h": 1601
+   },
+   {
+    "src": "img/P18SS_3.jpg",
+    "w": 2400,
+    "h": 1601
+   },
+   {
+    "src": "img/P18SS_4.jpg",
+    "w": 2400,
+    "h": 1601
+   }
+  ],
+  "process": [
+   {
+    "src": "img/PE18SSP_01.jpg",
+    "w": 2000,
+    "h": 837
+   },
+   {
+    "src": "img/PE18SSP_02.jpg",
+    "w": 709,
+    "h": 894
+   },
+   {
+    "src": "img/PE18SSP_03.jpg",
+    "w": 707,
+    "h": 905
+   },
+   {
+    "src": "img/PE18SSP_04.jpg",
+    "w": 1500,
+    "h": 2000
+   },
+   {
+    "src": "img/PE18SSP_05.jpg",
+    "w": 1800,
+    "h": 2400
+   },
+   {
+    "src": "img/PE18SSP_06.jpg",
+    "w": 1800,
+    "h": 2400
+   },
+   {
+    "src": "img/PE18SSP_07.jpg",
+    "w": 1500,
+    "h": 627
+   },
+   {
+    "src": "img/PE18SSP_08.jpg",
+    "w": 1800,
+    "h": 2400
+   },
+   {
+    "src": "img/PE18SSP_09.jpg",
+    "w": 1500,
+    "h": 627
+   },
+   {
+    "src": "img/PE18SSP_10.jpg",
+    "w": 1800,
+    "h": 2400
+   },
+   {
+    "src": "img/PE18SSP_11.jpg",
+    "w": 1800,
+    "h": 2400
+   },
+   {
+    "src": "img/PE18SSP_12.jpg",
+    "w": 1920,
+    "h": 1080
+   }
+  ],
+  "tier": "index",
+  "tile": {
+   "fit": "cover",
+   "size": 100,
+   "zoom": 100,
+   "pos": "7.4% 50%"
+  },
+  "pin": 1
+ },
+ {
+  "slug": "professor-e-aw18",
+  "title": "Professor.E AW18",
+  "client": "Professor.E",
+  "year": "2018",
+  "cat": "Fashion",
+  "role": "Seasonal visual identity",
+  "desc": "",
+  "media": [
+   {
+    "src": "img/PE18AW_01.jpg",
+    "w": 2400,
+    "h": 1200
+   },
+   {
+    "src": "img/PE18AW_02.jpg",
+    "w": 2400,
+    "h": 1200
+   },
+   {
+    "src": "img/PE18AW_03.jpg",
+    "w": 2400,
+    "h": 1200
+   },
+   {
+    "src": "img/PE18AW_04.jpg",
+    "w": 2400,
+    "h": 1200
+   },
+   {
+    "src": "img/PE18AW_05.jpg",
+    "w": 2400,
+    "h": 1200
+   },
+   {
+    "src": "img/PE18AW_06.jpg",
+    "w": 2400,
+    "h": 1200
+   },
+   {
+    "src": "img/PE18AW_07.jpg",
+    "w": 2400,
+    "h": 1200
+   },
+   {
+    "src": "img/PE18AW_08.jpg",
+    "w": 2400,
+    "h": 1200
+   },
+   {
+    "src": "img/PE18AW_09.jpg",
+    "w": 2400,
+    "h": 1200
+   },
+   {
+    "src": "img/PE18AW_10.jpg",
+    "w": 2400,
+    "h": 1200
+   }
+  ],
+  "process": [
+   {
+    "src": "img/PE18AWP_01.jpg",
+    "w": 2000,
+    "h": 837
+   },
+   {
+    "src": "img/PE18AWP_02.jpg",
+    "w": 2000,
+    "h": 837
+   },
+   {
+    "src": "img/PE18AWP_03.jpg",
+    "w": 2000,
+    "h": 837
+   },
+   {
+    "src": "img/PE18AWP_04.jpg",
+    "w": 2000,
+    "h": 837
+   },
+   {
+    "src": "img/PE18AWP_05.jpg",
+    "w": 2000,
+    "h": 837
+   },
+   {
+    "src": "img/PE18AWP_06.jpg",
+    "w": 2000,
+    "h": 837
+   },
+   {
+    "src": "img/PE18AWP_07.jpg",
+    "w": 2000,
+    "h": 837
+   },
+   {
+    "src": "img/PE18AWP_08.jpg",
+    "w": 2000,
+    "h": 837
+   },
+   {
+    "src": "img/PE18AWP_09.jpg",
+    "w": 2000,
+    "h": 837
+   },
+   {
+    "src": "img/PE18AWP_10.jpg",
+    "w": 2000,
+    "h": 837
+   },
+   {
+    "src": "img/PE18AWP_11.jpg",
+    "w": 2000,
+    "h": 837
+   },
+   {
+    "src": "img/PE18AWP_12.jpg",
+    "w": 2000,
+    "h": 837
+   },
+   {
+    "src": "img/PE18AWP_13.jpg",
+    "w": 2000,
+    "h": 837
+   },
+   {
+    "src": "img/PE18AWP_14.jpg",
+    "w": 2000,
+    "h": 837
+   },
+   {
+    "src": "img/PE18AWP_15.jpg",
+    "w": 2000,
+    "h": 837
+   },
+   {
+    "src": "img/PE18AWP_16.jpg",
+    "w": 1918,
+    "h": 815
+   },
+   {
+    "src": "img/PE18AWP_17.jpg",
+    "w": 1918,
+    "h": 844
+   },
+   {
+    "src": "img/PE18AWP_18.jpg",
+    "w": 1913,
+    "h": 943
+   },
+   {
+    "src": "img/PE18AWP_19.jpg",
+    "w": 2000,
+    "h": 837
+   }
+  ],
+  "tier": "index",
+  "pin": 0
+ },
+ {
+  "slug": "professor-e-ss19",
+  "title": "Professor.E SS19",
+  "client": "Professor.E",
+  "year": "2018",
+  "cat": "Fashion",
+  "role": "Seasonal visual identity",
+  "desc": "",
+  "media": [
+   {
+    "src": "img/PE19SS_01.jpg",
+    "w": 2160,
+    "h": 2160
+   }
+  ],
+  "process": [],
+  "tier": "index",
+  "pin": 0
+ },
+ {
+  "slug": "plant-lab-s3",
+  "title": "植不起來實驗室 S3",
+  "client": "植不起來實驗室",
+  "year": "2018",
+  "cat": "Broadcast",
+  "role": "Main titles",
+  "desc": "",
+  "media": [
+   {
+    "v": "vid/PLANT3.mp4",
+    "poster": "vid/PLANT3.jpg",
+    "w": 1920,
+    "h": 1080
+   },
+   {
+    "src": "img/PLANT3_01.jpg",
+    "w": 1920,
+    "h": 1080
+   },
+   {
+    "src": "img/PLANT3_02.jpg",
+    "w": 1920,
+    "h": 1080
+   },
+   {
+    "src": "img/PLANT3_03.jpg",
+    "w": 1920,
+    "h": 1080
+   },
+   {
+    "src": "img/PLANT3_04.jpg",
+    "w": 1920,
+    "h": 1080
+   },
+   {
+    "src": "img/PLANT3_05.jpg",
+    "w": 1920,
+    "h": 1080
+   }
+  ],
+  "process": [],
+  "tier": "index",
+  "cover": "img/PLANT3_05.jpg",
+  "pin": 0
+ },
+ {
+  "slug": "no-545",
+  "title": "545",
+  "client": "Personal",
+  "year": "2026",
+  "cat": "Personal",
+  "role": "Personal work",
+  "desc": "",
+  "media": [
+   {
+    "src": "img/P545_01.jpg",
+    "w": 1920,
+    "h": 1036
+   }
+  ],
+  "process": [],
+  "tier": "personal",
+  "pin": 0
+ },
+ {
+  "slug": "no-537",
+  "title": "537",
+  "client": "Personal",
+  "year": "2026",
+  "cat": "Personal",
+  "role": "Personal work",
+  "desc": "",
+  "media": [
+   {
+    "src": "img/P537_01.jpg",
+    "w": 2048,
+    "h": 1432
+   },
+   {
+    "src": "img/P537_02.jpg",
+    "w": 2048,
+    "h": 1432
+   },
+   {
+    "src": "img/P537_03.jpg",
+    "w": 2048,
+    "h": 1432
+   },
+   {
+    "src": "img/P537_04.jpg",
+    "w": 2048,
+    "h": 1432
+   },
+   {
+    "src": "img/P537_05.jpg",
+    "w": 2048,
+    "h": 1432
+   },
+   {
+    "src": "img/P537_06.jpg",
+    "w": 2048,
+    "h": 1432
+   }
+  ],
+  "process": [],
+  "tier": "personal",
+  "pin": 0
+ },
+ {
+  "slug": "no-527",
+  "title": "527",
+  "client": "Personal",
+  "year": "2026",
+  "cat": "Personal",
+  "role": "Personal work",
+  "desc": "",
+  "media": [
+   {
+    "src": "img/P527_01.jpg",
+    "w": 2048,
+    "h": 1077
+   },
+   {
+    "src": "img/P527_02.jpg",
+    "w": 2048,
+    "h": 1077
+   },
+   {
+    "src": "img/P527_03.jpg",
+    "w": 2048,
+    "h": 1077
+   }
+  ],
+  "process": [],
+  "tier": "personal",
+  "cover": "img/P527_02.jpg",
+  "pin": 0
+ },
+ {
+  "slug": "no-524",
+  "title": "524",
+  "client": "Personal",
+  "year": "2026",
+  "cat": "Personal",
+  "role": "Personal work",
+  "desc": "",
+  "media": [
+   {
+    "src": "img/P524_01.jpg",
+    "w": 1920,
+    "h": 1080
+   },
+   {
+    "src": "img/P524_02.jpg",
+    "w": 1920,
+    "h": 1080
+   },
+   {
+    "src": "img/P524_03.jpg",
+    "w": 1920,
+    "h": 1080
+   },
+   {
+    "src": "img/P524_04.jpg",
+    "w": 1920,
+    "h": 1080
+   },
+   {
+    "src": "img/P524_05.jpg",
+    "w": 1920,
+    "h": 1080
+   },
+   {
+    "src": "img/P524_06.jpg",
+    "w": 1920,
+    "h": 1080
+   },
+   {
+    "src": "img/P524_07.jpg",
+    "w": 2400,
+    "h": 1296
+   }
+  ],
+  "process": [],
+  "tier": "personal",
+  "pin": 0
+ },
+ {
+  "slug": "no-523",
+  "title": "523",
+  "client": "Personal",
+  "year": "2026",
+  "cat": "Personal",
+  "role": "Personal work",
+  "desc": "",
+  "media": [
+   {
+    "src": "img/P523_01.jpg",
+    "w": 1920,
+    "h": 1080
+   }
+  ],
+  "process": [],
+  "tier": "personal",
+  "pin": 0
+ },
+ {
+  "slug": "no-521",
+  "title": "521",
+  "client": "Personal",
+  "year": "2026",
+  "cat": "Personal",
+  "role": "Personal work",
+  "desc": "",
+  "media": [
+   {
+    "src": "img/P521_01.jpg",
+    "w": 2400,
+    "h": 1004
+   }
+  ],
+  "process": [],
+  "tier": "personal",
+  "pin": 0
+ },
+ {
+  "slug": "no-516",
+  "title": "516",
+  "client": "Personal",
+  "year": "2025",
+  "cat": "Personal",
+  "role": "Personal work",
+  "desc": "",
+  "media": [
+   {
+    "src": "img/P516_01.jpg",
+    "w": 1920,
+    "h": 1080
+   },
+   {
+    "src": "img/P516_02.jpg",
+    "w": 1920,
+    "h": 1080
+   },
+   {
+    "src": "img/P516_03.jpg",
+    "w": 1920,
+    "h": 1080
+   }
+  ],
+  "process": [],
+  "tier": "personal",
+  "cover": "img/P516_02.jpg",
+  "pin": 0
+ },
+ {
+  "slug": "no-507",
+  "title": "507",
+  "client": "Personal",
+  "year": "2025",
+  "cat": "Personal",
+  "role": "Personal work",
+  "desc": "",
+  "media": [
+   {
+    "src": "img/P507_01.jpg",
+    "w": 1920,
+    "h": 1080
+   },
+   {
+    "src": "img/P507_02.jpg",
+    "w": 1920,
+    "h": 1080
+   },
+   {
+    "src": "img/P507_03.jpg",
+    "w": 1920,
+    "h": 1080
+   },
+   {
+    "src": "img/P507_04.jpg",
+    "w": 1920,
+    "h": 1080
+   },
+   {
+    "src": "img/P507_05.jpg",
+    "w": 1920,
+    "h": 1080
+   },
+   {
+    "src": "img/P507_06.jpg",
+    "w": 1080,
+    "h": 1920
+   }
+  ],
+  "process": [],
+  "tier": "personal",
+  "pin": 0
+ },
+ {
+  "slug": "no-481",
+  "title": "481",
+  "client": "Personal",
+  "year": "2023",
+  "cat": "Personal",
+  "role": "Personal work",
+  "desc": "",
+  "media": [
+   {
+    "src": "img/P481_01.jpg",
+    "w": 2000,
+    "h": 1285
+   }
+  ],
+  "process": [],
+  "tier": "personal",
+  "pin": 0
+ },
+ {
+  "slug": "no-429",
+  "title": "429",
+  "client": "Personal",
+  "year": "2023",
+  "cat": "Personal",
+  "role": "Personal work",
+  "desc": "",
+  "media": [
+   {
+    "src": "img/P429_01.jpg",
+    "w": 812,
+    "h": 1170
+   }
+  ],
+  "process": [],
+  "tier": "personal",
+  "pin": 0
+ },
+ {
+  "slug": "no-439",
+  "title": "439",
+  "client": "Personal",
+  "year": "2022",
+  "cat": "Personal",
+  "role": "Personal work",
+  "desc": "",
+  "media": [
+   {
+    "v": "vid/P439.mp4",
+    "poster": "vid/P439.jpg",
+    "w": 1920,
+    "h": 1080
+   },
+   {
+    "src": "img/P439_01.jpg",
+    "w": 1920,
+    "h": 1080
+   },
+   {
+    "src": "img/P439_02.jpg",
+    "w": 1920,
+    "h": 1080
+   },
+   {
+    "src": "img/P439_03.jpg",
+    "w": 1920,
+    "h": 1080
+   },
+   {
+    "src": "img/P439_04.jpg",
+    "w": 1920,
+    "h": 1080
+   }
+  ],
+  "process": [],
+  "tier": "personal",
+  "cover": "img/P439_04.jpg",
+  "pin": 0
+ },
+ {
+  "slug": "no-433",
+  "title": "433",
+  "client": "Personal",
+  "year": "2022",
+  "cat": "Personal",
+  "role": "Personal work",
+  "desc": "",
+  "media": [
+   {
+    "src": "img/P433_01.jpg",
+    "w": 1357,
+    "h": 1920
+   }
+  ],
+  "process": [],
+  "tier": "personal",
+  "pin": 0
+ },
+ {
+  "slug": "no-378",
+  "title": "378",
+  "client": "Personal",
+  "year": "2021",
+  "cat": "Personal",
+  "role": "Personal work",
+  "desc": "",
+  "media": [
+   {
+    "src": "img/P378_01.jpg",
+    "w": 1920,
+    "h": 1080
+   }
+  ],
+  "process": [],
+  "tier": "personal",
+  "pin": 0
+ },
+ {
+  "slug": "no-296",
+  "title": "296",
+  "client": "Personal",
+  "year": "2019",
+  "cat": "Personal",
+  "role": "Personal work",
+  "desc": "",
+  "media": [
+   {
+    "src": "img/X296_01.jpg",
+    "w": 1920,
+    "h": 1080
+   },
+   {
+    "src": "img/X296_02.jpg",
+    "w": 1920,
+    "h": 1080
+   },
+   {
+    "src": "img/X296_03.jpg",
+    "w": 1920,
+    "h": 1080
+   },
+   {
+    "src": "img/X296_04.jpg",
+    "w": 1920,
+    "h": 1080
+   },
+   {
+    "src": "img/X296_05.jpg",
+    "w": 2000,
+    "h": 666
+   },
+   {
+    "src": "img/X296_06.jpg",
+    "w": 2000,
+    "h": 666
+   },
+   {
+    "src": "img/X296_07.jpg",
+    "w": 1080,
+    "h": 1920
+   }
+  ],
+  "process": [],
+  "tier": "personal",
+  "cover": "img/X296_02.jpg",
+  "pin": 0
+ }
+]

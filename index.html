@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hsiu Wei Wu, 3D Art Director</title>
+<meta name="description" content="Hsiu Wei Wu is a 3D art director working between Tokyo and Taipei.">
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+<body data-view="work">
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <a class="b-name" href="#work">Hsiu Wei Wu</a>
+  <nav class="b-nav" aria-label="Main">
+    <a href="#work" data-r="work">Home</a>
+    <a href="#index" data-r="index">Index</a>
+    <a href="#about" data-r="about">About</a>
+  </nav>
+</header>
+
+<main id="main">
+  <!-- HOME: personal work on the left, commissioned work on the right; the side in focus is wide -->
+  <section class="v v-work" id="v-work" aria-label="Work">
+    <div class="tabs" role="tablist" aria-label="Choose a collection">
+      <button type="button" role="tab" data-mode="work">Work</button>
+      <button type="button" role="tab" data-mode="personal">Personal</button>
+    </div>
+    <div class="sides" id="sides" data-focus="work">
+      <section class="side" data-side="work" aria-labelledby="hWork">
+        <div class="s-head"><h2><button type="button" class="s-title" id="hWork" data-mode="work">Work<sup id="nWork"></sup></button></h2><p class="s-desc">Commissioned work for fashion labels, magazines, musicians and broadcasters.</p></div>
+        <ol class="grid" id="gridWork"></ol>
+      </section>
+      <section class="side" data-side="personal" aria-labelledby="hPersonal">
+        <div class="s-head"><h2><button type="button" class="s-title" id="hPersonal" data-mode="personal">Personal<sup id="nPersonal"></sup></button></h2><p class="s-desc">Self-initiated renders, numbered in the order they were made.</p></div>
+        <ol class="grid" id="gridPersonal"></ol>
+      </section>
+    </div>
+  </section>
+
+  <!-- INDEX -->
+  <section class="v v-index" id="v-index" hidden>
+    <div class="ix">
+      <ol class="list" id="list"></ol>
+      <aside class="ix-prev" id="ixPrev" aria-label="Preview">
+        <figure class="ix-main"><img id="ixImg" alt=""></figure>
+        <p class="ix-cap" id="ixCap"></p>
+        <ol class="ix-strip" id="ixStrip"></ol>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="v v-about" id="v-about" hidden>
+    <div class="a-left">
+      <h1 class="a-head" id="aHead"></h1>
+      <div class="bio" id="bio"></div>
+      <p class="sel-clients" data-sec="selected"><span class="lbl-in">Selected clients</span><span id="selClients"></span></p>
+      <div class="contact">
+        <p class="c-line">For commissions, visual projects or exhibitions, please write to me directly.</p>
+        <p class="c-links">
+          <button type="button" class="js-mail" title="Copy email address"></button>
+          <span class="c-copied" id="copied" role="status" aria-live="polite"></span>
+          <a class="c-ig" id="insta" href="#" target="_blank" rel="noopener">Instagram ↗</a>
+        </p>
+      </div>
+    </div>
+    <div class="a-right">
+      <section data-sec="services"><h2 class="lbl">What I do</h2><ul class="services" id="services"></ul></section>
+      <section data-sec="experience"><h2 class="lbl">Experience</h2><div class="exp" id="exp"></div></section>
+      <section data-sec="clients"><h2 class="lbl">Clients</h2><p class="clients" id="clients"></p></section>
+      <section class="two">
+        <div data-sec="education"><h2 class="lbl">Education</h2><dl id="edu"></dl></div>
+        <div data-sec="tools"><h2 class="lbl">Tools</h2><p id="tools"></p></div>
+      </section>
+    </div>
+  </section>
+</main>
+
+<!-- SERIES: one large image, every photo of the series on a strip below -->
+<div class="series" id="series" hidden role="dialog" aria-modal="true" aria-labelledby="srTitle">
+  <div class="sr-head">
+    <p class="sr-no mono" id="srNo"></p>
+    <h2 class="sr-title" id="srTitle"></h2>
+    <dl class="sr-meta" id="srMeta"></dl>
+    <div class="sr-acts"><a class="sr-next" id="srNext" href="#"></a><button type="button" class="sr-close" id="srClose">Close</button></div>
+  </div>
+  <div class="sr-mid" style="position:relative;min-height:0;display:grid">
+    <div class="sr-stage" id="srStage"></div>
+    <button type="button" class="sr-arrow prev" id="srPrev" aria-label="Previous image"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 7 12l8 8"/></svg></button>
+    <button type="button" class="sr-arrow next" id="srNextImg" aria-label="Next image"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4l8 8-8 8"/></svg></button>
+  </div>
+  <div class="sr-foot">
+    <span class="sr-count mono" id="srCount"></span>
+    <div class="sr-strip-wrap"><ol class="sr-strip" id="srStrip"></ol></div>
+  </div>
+</div>
+<div class="bgfade" id="bgfade" aria-hidden="true"></div>
+<canvas class="optic" id="optic" aria-hidden="true"></canvas>
+</body>
+</html>
