@@ -2215,19 +2215,6 @@
   "pin": 0
  },
  {
-  "slug": "cg-magic-dispatcher",
-  "title": "CG Magic Dispatcher",
-  "client": "CG Magic Dispatcher",
-  "year": "2025",
-  "cat": "Campaign",
-  "role": "",
-  "desc": "",
-  "media": [],
-  "process": [],
-  "tier": "index",
-  "pin": 0
- },
- {
   "slug": "juksyplus-yoasobi",
   "title": "YOASOBI",
   "client": "JuksyPlus",
@@ -2248,7 +2235,14 @@
   "cat": "Music",
   "role": "Script and concept for the music video",
   "desc": "",
-  "media": [],
+  "media": [
+   {
+    "yt": "XlYEDOBACwY",
+    "poster": "https://i.ytimg.com/vi/XlYEDOBACwY/hqdefault.jpg",
+    "w": 1280,
+    "h": 720
+   }
+  ],
   "process": [],
   "tier": "index",
   "pin": 0
@@ -2274,7 +2268,53 @@
   "cat": "Campaign",
   "role": "Co-branded campaign",
   "desc": "",
-  "media": [],
+  "media": [
+   {
+    "src": "img/SHU_01.jpg",
+    "w": 1440,
+    "h": 1800
+   },
+   {
+    "src": "img/SHU_02.jpg",
+    "w": 1440,
+    "h": 1800
+   },
+   {
+    "src": "img/SHU_03.jpg",
+    "w": 1440,
+    "h": 1800
+   },
+   {
+    "src": "img/SHU_04.jpg",
+    "w": 1440,
+    "h": 1800
+   },
+   {
+    "src": "img/SHU_05.jpg",
+    "w": 1440,
+    "h": 1800
+   },
+   {
+    "src": "img/SHU_06.jpg",
+    "w": 1440,
+    "h": 1800
+   },
+   {
+    "src": "img/SHU_07.jpg",
+    "w": 1440,
+    "h": 1800
+   },
+   {
+    "src": "img/SHU_08.jpg",
+    "w": 1440,
+    "h": 1800
+   },
+   {
+    "src": "img/SHU_09.jpg",
+    "w": 1440,
+    "h": 1800
+   }
+  ],
   "process": [],
   "tier": "index",
   "pin": 0
@@ -2286,19 +2326,6 @@
   "year": "2022",
   "cat": "Campaign",
   "role": "Co-branded campaign",
-  "desc": "",
-  "media": [],
-  "process": [],
-  "tier": "index",
-  "pin": 0
- },
- {
-  "slug": "samsung-mj116",
-  "title": "Samsung × MJ116",
-  "client": "Samsung",
-  "year": "2021",
-  "cat": "Campaign",
-  "role": "Key visual",
   "desc": "",
   "media": [],
   "process": [],
