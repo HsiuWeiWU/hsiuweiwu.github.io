@@ -58,6 +58,11 @@ content:
         type: number
         description: 0 = 不置頂。1 排最前面，2 排第二，依此類推。
         default: 0
+      - name: order
+        label: 排序
+        type: number
+        description: 置頂以外的順序，數字小的在前。0 = 還沒排，會照時間排在最前面。
+        default: 0
       - name: cover
         label: 封面
         type: image

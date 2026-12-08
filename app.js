@@ -11,7 +11,7 @@
     return n;
   };
   const pad = n => String(n).padStart(2, "0");
-  const st = { all: [], site: {}, covers: {}, pinned: [], tiles: {}, about: { selected: false, services: false, experience: false, clients: false, education: false, tools: false }, ratio: "4/5", look: { blur: 16, gray: 100, veil: 34, cols: 7, gapx: 26, gapy: 64, bgWork: "#efefed", bgPersonal: "#1d1a17", glowWork: "#9cc4f2", glowPersonal: "#c8763c", glowA: 70, glowS: 70, ghosts: 2, gShift: 6, gHue: -108, gDim: 45, gFade: 40, gSoft: 14, sweepY: 100 }, mode: "work", book: null };
+  const st = { all: [], site: {}, covers: {}, pinned: [], order: [], tiles: {}, about: { selected: false, services: false, experience: false, clients: false, education: false, tools: false }, ratio: "4/5", look: { blur: 16, gray: 100, veil: 34, cols: 7, gapx: 26, gapy: 64, bgWork: "#efefed", bgPersonal: "#1d1a17", glowWork: "#9cc4f2", glowPersonal: "#c8763c", glowA: 70, glowS: 70, ghosts: 2, gShift: 6, gHue: -108, gDim: 45, gFade: 40, gSoft: 14, sweepY: 100 }, mode: "work", book: null };
 
   // ---------- covers & order ----------
   const thumbOf = m => m.poster || m.src;
@@ -36,9 +36,15 @@
     byTime = { src: st.all, list: keyed.map(k => k.p) };
     return byTime.list;
   }
+  // after the pinned ones: your own order if you have dragged things around; works not yet placed come first, newest first
   function ordered() {
     const pins = st.pinned.map(s => st.all.find(p => p.slug === s)).filter(Boolean);
-    return [...pins, ...chrono().filter(p => !st.pinned.includes(p.slug))];
+    let rest = chrono().filter(p => !st.pinned.includes(p.slug));
+    if (st.order && st.order.length) {
+      const idx = new Map(st.order.map((s, i) => [s, i]));
+      rest = [...rest.filter(p => !idx.has(p.slug)), ...rest.filter(p => idx.has(p.slug)).sort((a, b) => idx.get(a.slug) - idx.get(b.slug))];
+    }
+    return [...pins, ...rest];
   }
   // ---------- colour per collection ----------
   function hexRgb(h) { const m = /^#?([0-9a-f]{6})$/i.exec(h || ""); if (!m) return [239, 239, 237]; const n = parseInt(m[1], 16); return [n >> 16 & 255, n >> 8 & 255, n & 255]; }
@@ -671,7 +677,9 @@
       w.forEach(p => { if (p.cover) st.covers[p.slug] = p.cover; if (p.tile) st.tiles[p.slug] = p.tile; });
       if (s.home) { st.ratio = s.home.ratio || st.ratio; st.pinned = s.home.pinned || [];
         // pinned series can also be set on each work as a number (1 = first); used when the site settings list none
-        if (!st.pinned.length) st.pinned = w.filter(p => +p.pin > 0).sort((a, b) => a.pin - b.pin).map(p => p.slug); if (s.home.about) Object.assign(st.about, s.home.about); if (s.home.look) Object.assign(st.look, s.home.look); }
+        if (!st.pinned.length) st.pinned = w.filter(p => +p.pin > 0).sort((a, b) => a.pin - b.pin).map(p => p.slug);
+        st.order = s.home.order || [];
+        if (!st.order.length) st.order = w.filter(p => +p.order > 0).sort((a, b) => a.order - b.order).map(p => p.slug); if (s.home.about) Object.assign(st.about, s.home.about); if (s.home.look) Object.assign(st.look, s.home.look); }
       applyRatio(); renderGrid(); renderIndex(); renderAbout();
       addEventListener("hashchange", () => route()); route();
       document.dispatchEvent(new Event("portfolio:ready"));
