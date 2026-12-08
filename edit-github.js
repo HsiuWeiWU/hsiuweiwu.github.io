@@ -2,6 +2,14 @@
 // Your changes are kept in this browser until you press 發布 (Publish); then they are saved to GitHub as one update
 // and the site refreshes about a minute later. Visitors never load any of this.
 (() => {
+  // hidden way in: click the name at the top left five times quickly
+  let taps = 0, tapT = 0;
+  document.addEventListener("click", e => {
+    if (!e.target.closest(".b-name")) return;
+    taps++; clearTimeout(tapT); tapT = setTimeout(() => (taps = 0), 1500);
+    if (taps >= 5) { e.preventDefault(); taps = 0; sessionStorage.setItem("pf-edit", "1"); location.href = location.pathname + "?edit" + location.hash; }
+  });
+
   const q = new URLSearchParams(location.search);
   if (q.has("edit")) sessionStorage.setItem("pf-edit", "1");
   if (q.has("noedit")) sessionStorage.removeItem("pf-edit");
