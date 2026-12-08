@@ -14,7 +14,7 @@
   const st = { all: [], site: {}, covers: {}, pinned: [], order: [], tiles: {}, about: { selected: false, services: false, experience: false, clients: false, education: false, tools: false }, ratio: "4/5", look: { blur: 16, gray: 100, veil: 34, cols: 7, gapx: 26, gapy: 64, bgWork: "#efefed", bgPersonal: "#1d1a17", glowWork: "#9cc4f2", glowPersonal: "#c8763c", glowA: 70, glowS: 70, ghosts: 2, gShift: 6, gHue: -108, gDim: 45, gFade: 40, gSoft: 14, sweepY: 100 }, mode: "work", book: null };
 
   // ---------- covers & order ----------
-  const thumbOf = m => m.poster || m.src;
+  const thumbOf = m => (m && (m.poster || m.src)) || "";
   const items = p => [...p.media, ...p.process];
   function coverItem(p) {
     const c = st.covers[p.slug];
@@ -29,11 +29,11 @@
   // Pinned series fill the first row; everything else follows newest first.
   let byTime = null;
   function chrono() {
-    if (byTime && byTime.src === st.all) return byTime.list;
+    if (byTime && byTime.src === st.all && byTime.n === st.all.length && byTime.k === st.all.map(p => p.slug + p.year).join()) return byTime.list;
     let last = 9999;
     const keyed = st.all.map((p, i) => { const y = parseInt(p.year, 10); if (y) last = y; return { p, y: y || last, i }; });
     keyed.sort((a, b) => b.y - a.y || a.i - b.i);
-    byTime = { src: st.all, list: keyed.map(k => k.p) };
+    byTime = { src: st.all, n: st.all.length, k: st.all.map(p => p.slug + p.year).join(), list: keyed.map(k => k.p) };
     return byTime.list;
   }
   // after the pinned ones: your own order if you have dragged things around; works not yet placed come first, newest first
@@ -586,6 +586,7 @@
     const S = st.site;
     $("#aHead").textContent = S.headline || ""; $("#aHead").hidden = !S.headline;
     $("#bio").replaceChildren(...S.bio.map(t => el("p", { text: t })));
+    if (S.contactLine) $(".c-line").textContent = S.contactLine;
     const mail = $(".js-mail"); mail.textContent = S.email;
     // one click copies the address and says so; no mail app pops up
     mail.onclick = async () => {
@@ -658,7 +659,7 @@
   if ("ResizeObserver" in window) new ResizeObserver(() => drawSpines()).observe(document.getElementById("sides"));
   addEventListener("scroll", () => document.body.classList.toggle("scrolled", scrollY > 8), { passive: true });
   function rerender() { applyRatio(); renderGrid(); renderIndex(); }
-  window.Portfolio = { st, applyFonts, applyAbout, tileLook, previewSwitch, drawSpines, applyRatio, applyTheme, layoutSides, playOptic, coverItem, coverThumb, thumbOf, items, ordered, rerender, el };
+  window.Portfolio = { st, rerenderAbout: () => renderAbout(), applyFonts, applyAbout, tileLook, previewSwitch, drawSpines, applyRatio, applyTheme, layoutSides, playOptic, coverItem, coverThumb, thumbOf, items, ordered, rerender, el };
 
   Promise.all([fetch("content/works.json?v=" + Date.now()).then(r => r.json()), fetch("content/site.json?v=" + Date.now()).then(r => r.json())])
     .then(([w, s]) => {
