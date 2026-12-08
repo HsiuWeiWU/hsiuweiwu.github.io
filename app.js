@@ -23,7 +23,8 @@
   const coverThumb = p => {
     const c = st.covers[p.slug];
     if (c && c.startsWith("https://i.ytimg.com/")) return c;
-    return thumbOf(coverItem(p));
+    const it = coverItem(p);
+    return it ? thumbOf(it) : "";
   };
   // Pinned series fill the first row; everything else follows newest first.
   let byTime = null;
@@ -162,7 +163,8 @@
 
   // ---------- WORK grid ----------
   let io = null;
-  const group = tier => ordered().filter(p => (p.tier === "personal") === (tier === "personal"));
+  // home grid: works with pictures first, works still without pictures at the end (the Index keeps everything in time order)
+  const group = tier => { const l = ordered().filter(p => (p.tier === "personal") === (tier === "personal")); return [...l.filter(p => !p.empty), ...l.filter(p => p.empty)]; };
   // per-thumbnail framing: fill the cell (cropped, with a focal point) or fit the whole picture inside it, smaller
   function tileLook(slug) {
     const t = st.tiles[slug] || {}, fit = t.fit ? t.fit === "contain" : !!st.look.fitAll;
@@ -171,8 +173,11 @@
   function tiles(list) {
     return list.map((p, i) => el("li", {},
       el("a", { class: "tile", href: `#s-${p.slug}-1`, "aria-label": `${p.title}, ${p.client}` },
-        el("div", { class: tileLook(p.slug).cls, style: tileLook(p.slug).style },
-          el("img", { src: coverThumb(p), alt: "", loading: i < 12 ? "eager" : "lazy", decoding: "async" })),
+        p.empty
+          // a series with no pictures yet: a quiet text block in place of the image
+          ? el("div", { class: "t-img t-empty" }, el("span", { text: p.client || p.title }))
+          : el("div", { class: tileLook(p.slug).cls, style: tileLook(p.slug).style },
+            el("img", { src: coverThumb(p), alt: "", loading: i < 12 ? "eager" : "lazy", decoding: "async" })),
         el("div", { class: "t-cap cat-lbl" }, p.tier === "personal" ? "No. " + p.title : p.title))));
   }
   function renderGrid() {
@@ -467,7 +472,12 @@
       $("#srStrip").replaceChildren(...strip);
       $(".sr-strip-wrap").scrollLeft = 0;
     }
-    const x = list[n - 1], m = x.m, stage = $("#srStage");
+    const stage = $("#srStage");
+    if (!total) {   // no pictures yet: the stage shows what the work was
+      stage.replaceChildren(el("div", { class: "sr-empty in" }, el("p", { class: "sr-e-t", text: p.title }), el("p", { class: "sr-e-r", text: [p.client, p.role].filter(Boolean).join(" — ") })));
+      $("#srPrev").disabled = true; $("#srCount").textContent = ""; return;
+    }
+    const x = list[n - 1], m = x.m;
     let node;
     if (m.yt) node = el("div", { class: "yt" }, el("iframe", { src: `https://www.youtube-nocookie.com/embed/${m.yt}?rel=0`, title: `${p.title} video`, allow: "autoplay; encrypted-media; picture-in-picture; fullscreen", allowfullscreen: true }));
     else if (m.v) { node = el("video", { src: m.v, poster: m.poster, muted: true, autoplay: true, loop: true, playsinline: true, controls: true }); node.muted = true; }
@@ -527,7 +537,8 @@
   let ixCur = null, ixTok = 0;
   function showPreview(p) {
     if (!p || ixCur === p) return; ixCur = p;
-    setMain(coverThumb(p));
+    const ct = coverThumb(p);
+    $("#ixImg").hidden = !ct; if (ct) setMain(ct);
     $("#ixCap").replaceChildren(el("b", { text: p.tier === "personal" ? "No. " + p.title : p.title }), " ", el("span", { text: p.tier === "personal" ? "Personal" : p.client }));
     const list = seq(p);
     $("#ixStrip").replaceChildren(...list.map((x, k) => {
@@ -655,7 +666,7 @@
         if (!p.cover) delete p.cover;
         p.title = p.title || p.slug; p.client = p.client || ""; p.role = p.role || ""; p.cat = p.cat || "";
       });
-      w = w.filter(p => p.media.length);
+      w.forEach(p => (p.empty = !p.media.length));
       st.all = w; st.site = s;
       w.forEach(p => { if (p.cover) st.covers[p.slug] = p.cover; if (p.tile) st.tiles[p.slug] = p.tile; });
       if (s.home) { st.ratio = s.home.ratio || st.ratio; st.pinned = s.home.pinned || [];

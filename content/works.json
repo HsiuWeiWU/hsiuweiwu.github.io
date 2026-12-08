@@ -583,6 +583,12 @@
   "desc": "",
   "media": [
    {
+    "yt": "uUBK-D8gdf4",
+    "poster": "https://i.ytimg.com/vi/uUBK-D8gdf4/hqdefault.jpg",
+    "w": 1280,
+    "h": 720
+   },
+   {
     "src": "img/MAI_01.jpg",
     "w": 1906,
     "h": 1070
@@ -649,6 +655,11 @@
     "src": "img/PE_20SS.jpg",
     "w": 1650,
     "h": 1643
+   },
+   {
+    "src": "img/PE_20SS_02.jpg",
+    "w": 2160,
+    "h": 2160
    }
   ],
   "process": [],
@@ -688,6 +699,11 @@
     "src": "img/VO284C_05.jpg",
     "w": 1082,
     "h": 1238
+   },
+   {
+    "src": "img/VO284C_06.jpg",
+    "w": 956,
+    "h": 1200
    }
   ],
   "process": [],
@@ -704,6 +720,12 @@
   "role": "Microcinema, issue 284",
   "desc": "",
   "media": [
+   {
+    "yt": "Ji_STYtDJtM",
+    "poster": "https://i.ytimg.com/vi/Ji_STYtDJtM/hqdefault.jpg",
+    "w": 1280,
+    "h": 720
+   },
    {
     "src": "img/VO284F_01.jpg",
     "w": 1920,
@@ -2177,6 +2199,188 @@
   "process": [],
   "tier": "personal",
   "cover": "img/X296_02.jpg",
+  "pin": 0
+ },
+ {
+  "slug": "netflix-had-i-not-seen-the-sun",
+  "title": "Had I Not Seen the Sun, Part 2",
+  "client": "Netflix",
+  "year": "2025",
+  "cat": "Broadcast",
+  "role": "Title sequence",
+  "desc": "",
+  "media": [],
+  "process": [],
+  "tier": "index",
+  "pin": 0
+ },
+ {
+  "slug": "cg-magic-dispatcher",
+  "title": "CG Magic Dispatcher",
+  "client": "CG Magic Dispatcher",
+  "year": "2025",
+  "cat": "Campaign",
+  "role": "",
+  "desc": "",
+  "media": [],
+  "process": [],
+  "tier": "index",
+  "pin": 0
+ },
+ {
+  "slug": "juksyplus-yoasobi",
+  "title": "YOASOBI",
+  "client": "JuksyPlus",
+  "year": "2024",
+  "cat": "Editorial",
+  "role": "CG photography",
+  "desc": "",
+  "media": [],
+  "process": [],
+  "tier": "index",
+  "pin": 0
+ },
+ {
+  "slug": "kathor-take-me-down",
+  "title": "Take Me Down",
+  "client": "Kathor",
+  "year": "2024",
+  "cat": "Music",
+  "role": "Script and concept for the music video",
+  "desc": "",
+  "media": [],
+  "process": [],
+  "tier": "index",
+  "pin": 0
+ },
+ {
+  "slug": "enno-cheng-tour-poster",
+  "title": "金黃色三部曲 Final Tour",
+  "client": "Enno Cheng",
+  "year": "2023",
+  "cat": "Music",
+  "role": "Tour poster",
+  "desc": "",
+  "media": [],
+  "process": [],
+  "tier": "index",
+  "pin": 0
+ },
+ {
+  "slug": "chang-yee-shu-uemura",
+  "title": "Chang Yee × shu uemura",
+  "client": "shu uemura",
+  "year": "2023",
+  "cat": "Campaign",
+  "role": "Co-branded campaign",
+  "desc": "",
+  "media": [],
+  "process": [],
+  "tier": "index",
+  "pin": 0
+ },
+ {
+  "slug": "aww-tokyo-studio-chizu",
+  "title": "AWW TOKYO × Studio Chizu",
+  "client": "AWW TOKYO",
+  "year": "2022",
+  "cat": "Campaign",
+  "role": "Co-branded campaign",
+  "desc": "",
+  "media": [],
+  "process": [],
+  "tier": "index",
+  "pin": 0
+ },
+ {
+  "slug": "samsung-mj116",
+  "title": "Samsung × MJ116",
+  "client": "Samsung",
+  "year": "2021",
+  "cat": "Campaign",
+  "role": "Key visual",
+  "desc": "",
+  "media": [],
+  "process": [],
+  "tier": "index",
+  "pin": 0
+ },
+ {
+  "slug": "msi-ge76-raider",
+  "title": "GE76 RAIDER",
+  "client": "MSI",
+  "year": "2021",
+  "cat": "Campaign",
+  "role": "3D promotional visuals",
+  "desc": "",
+  "media": [],
+  "process": [],
+  "tier": "index",
+  "pin": 0
+ },
+ {
+  "slug": "bazaar-man-china-2020-06",
+  "title": "BAZAAR MAN China, Jun 2020",
+  "client": "BAZAAR MAN China",
+  "year": "2020",
+  "cat": "Editorial",
+  "role": "Cover",
+  "desc": "",
+  "media": [],
+  "process": [],
+  "tier": "index",
+  "pin": 0
+ },
+ {
+  "slug": "professor-e-tokyo-jesus",
+  "title": "Professor.E × Tokyo Jesus",
+  "client": "Professor.E",
+  "year": "2019",
+  "cat": "Fashion",
+  "role": "Visual",
+  "desc": "",
+  "media": [],
+  "process": [],
+  "tier": "index",
+  "pin": 0
+ },
+ {
+  "slug": "ysl-2019-11",
+  "title": "Yves Saint Laurent, Nov 2019",
+  "client": "Yves Saint Laurent",
+  "year": "2019",
+  "cat": "Editorial",
+  "role": "Magazine visual",
+  "desc": "",
+  "media": [],
+  "process": [],
+  "tier": "index",
+  "pin": 0
+ },
+ {
+  "slug": "asus-zenfone-max-pro-m2",
+  "title": "Zenfone Max Pro M2",
+  "client": "ASUS",
+  "year": "2018",
+  "cat": "Campaign",
+  "role": "3D artist",
+  "desc": "",
+  "media": [],
+  "process": [],
+  "tier": "index",
+  "pin": 0
+ },
+ {
+  "slug": "milkx-metallic-cny",
+  "title": "Metallic Chinese New Year 2.0",
+  "client": "MilkX Taiwan",
+  "year": "2018",
+  "cat": "Editorial",
+  "role": "",
+  "desc": "",
+  "media": [],
+  "process": [],
+  "tier": "index",
   "pin": 0
  }
 ]
