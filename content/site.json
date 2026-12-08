@@ -166,6 +166,7 @@
  "home": {
   "ratio": "3/4",
   "pinned": [],
+  "order": [],
   "look": {
    "bgAbout": "#efefed",
    "bgPersonal": "#080808",
