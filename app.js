@@ -107,9 +107,11 @@
   function layoutSides(animate) {
     const sides = $("#sides"); if (!sides || !sides.clientWidth) return;
     const gx = st.look.gapx, W = sides.clientWidth;
-    const sgap = Math.max(48, gx * 1.4);
+    const phone = innerWidth <= 820;
+    const sgap = phone ? 14 : Math.max(48, gx * 1.4);
     const fs = Math.max(28, Math.min(48, innerWidth * .03));
-    const narrowW = Math.round(fs * 4.3 + 34);
+    // phones: the folded side is a thin strip, its title turned on its side
+    const narrowW = phone ? 34 : Math.round(fs * 4.3 + 34);
     const left = st.mode === "work" ? W - sgap - narrowW : narrowW, right = W - sgap - left;
     sides.style.setProperty("--sgap", sgap + "px");
     sides.style.setProperty("--lw", left + "px");
@@ -148,7 +150,8 @@
       const tx0 = tr.left - sr.left, tx1 = tr.right - sr.left;
       svg.classList.toggle("dotted", sty === "dots");
       let d;
-      if (sty === "divider") d = `M${inner} ${top + 4} V${H - 2}`;                                    // a straight rule between the two sides
+      if (innerWidth <= 820) { const lx = tr.right - sr.left + 5; d = `M${lx} ${top} V${bot}`; }   // phones: the line runs beside the upright title (under it, as read)
+      else if (sty === "divider") d = `M${inner} ${top + 4} V${H - 2}`;                                    // a straight rule between the two sides
       else if (sty === "under") d = `M${tx0} ${bot + 12} H${tx1}`;                                    // only a line under the title
       else if (sty === "rotated") { const cx = (tx0 + tx1) / 2; d = `M${cx} ${bot + 18} V${H - 2}`; } // title turned on its side, the line carries on below it
       else if (sty === "dots") d = `M${outer} ${bot + 18} V${H - 2}`;                                 // a dotted line down the outer edge
@@ -325,14 +328,14 @@
     const vs = "attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}";
     const fs = `precision highp float;
       uniform vec2 uRes;uniform int uN;uniform float uSeed;
-      uniform vec3 uOld;uniform vec4 uArc;uniform vec4 uRim;uniform vec4 uGeo[4];uniform vec3 uCol[4];uniform vec3 uCore[4];uniform float uP[20];uniform float uA[20];
+      uniform vec3 uOld;uniform float uAx;uniform vec4 uArc;uniform vec4 uRim;uniform vec4 uGeo[4];uniform vec3 uCol[4];uniform vec3 uCore[4];uniform float uP[20];uniform float uA[20];
       float h(vec2 q){return fract(sin(dot(q,vec2(12.9898,78.233)))*43758.5453);}
       void main(){
         vec2 px=vec2(gl_FragCoord.x,uRes.y-gl_FragCoord.y);
         vec3 acc=vec3(0.);float aa=0.;
         // the old colour outside a wide half circle that grows from the top centre; a soft rim of light rides its edge
         if(uArc.w>0.){
-          float d=length(vec2((px.x-uArc.x)/1.3,px.y));
+          float d=length(vec2((px.x-uArc.x)/uAx,px.y));
           float oa=smoothstep(uArc.y-uArc.z*.5,uArc.y+uArc.z*.5,d);
           acc=uOld*oa;aa=oa;
           float q=(d-uArc.y)/(uArc.z*.42);float ra=uRim.w*exp(-q*q);
@@ -359,7 +362,7 @@
     c.useProgram(pr);
     const b = c.createBuffer(); c.bindBuffer(c.ARRAY_BUFFER, b); c.bufferData(c.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), c.STATIC_DRAW);
     const loc = c.getAttribLocation(pr, "p"); c.enableVertexAttribArray(loc); c.vertexAttribPointer(loc, 2, c.FLOAT, false, 0, 0);
-    glU = {}; ["uRes", "uN", "uSeed", "uOld", "uArc", "uRim", "uGeo", "uCol", "uCore", "uP", "uA"].forEach(k => (glU[k] = c.getUniformLocation(pr, k)));
+    glU = {}; ["uRes", "uAx", "uN", "uSeed", "uOld", "uArc", "uRim", "uGeo", "uCol", "uCore", "uP", "uA"].forEach(k => (glU[k] = c.getUniformLocation(pr, k)));
     $("#optic").after(glCv); $("#optic").remove();
     glProg = pr; return (gl = c);
   }
@@ -378,16 +381,18 @@
       opticCols = [[h0, 5, 88], ...[1, 2, 3].map(k => [(h0 + dh * k + 720) % 360, 20, 76])];
     }
     const c = gl, L = st.look, W = innerWidth, H = innerHeight, q = Math.min(devicePixelRatio || 1, 1.5) * .75;
+    // tall screens: size the light as if the screen were landscape, and keep the circle round, so a phone sees what a desktop sees
+    const Wg = Math.max(W, H * 1.6), ax = W >= H ? 1.3 : 1;
     glCv.width = Math.round(W * q); glCv.height = Math.round(H * q); c.viewport(0, 0, glCv.width, glCv.height);
     c.uniform2f(glU.uRes, glCv.width, glCv.height);
-    const gw = W * (L.glowS ?? 70) / 100, gh = gw * .55, sh = (L.gShift ?? 6) * W / 100, peak = (L.glowA ?? 70) / 100;
+    const gw = Wg * (L.glowS ?? 70) / 100, gh = gw * .55, sh = (L.gShift ?? 6) * Wg / 100, peak = (L.glowA ?? 70) / 100;
     const ghosts = L.ghosts ?? 2, dim = (L.gDim ?? 45) / 100, fade = (L.gFade ?? 40) / 100, soft = (L.gSoft ?? 14) / 60;
     const dy = H * ((L.sweepY ?? 100) / 100) + gh * .46, cy0 = gh * .04;
     const rgb = opticCols.map(hslRgb), b0 = opticCols[0], coreRgb = hslRgb([b0[0], b0[1], Math.min(92, b0[2] + 22)]);
     // the half circle: wide, centred at the top; it ends past the far corners
-    const E = H * .5, Rend = Math.hypot(W / 2 / 1.3, H) + E * .5, old = oldBg ? hexRgb(oldBg).map(x => x / 255) : null;
+    const E = Math.min(W, H) * .5, Rend = Math.hypot(W / 2 / ax, H) + E * .5, old = oldBg ? hexRgb(oldBg).map(x => x / 255) : null;
     const arcR = k => -E * .5 + (Rend + E * .5) * k;
-    c.uniform3fv(glU.uOld, old || [0, 0, 0]);
+    c.uniform3fv(glU.uOld, old || [0, 0, 0]); c.uniform1f(glU.uAx, ax);
     const bf = $("#bgfade");
     const run = ++opticRun, t0 = performance.now();
     let first = true;
@@ -422,7 +427,7 @@
     };
     requestAnimationFrame(frame);
     if (!old) return null;
-    return (x, y) => wipeAt((Math.hypot((x - W / 2) / 1.3, y) + E * .5) / (Rend + E * .5), T) - 200;
+    return (x, y) => wipeAt((Math.hypot((x - W / 2) / ax, y) + E * .5) / (Rend + E * .5), T) - 200;
   }
   function playOptic2D(T = 2400) {
     const cv = $("#optic"), ctx = cv.getContext("2d"); if (!ctx) return;
