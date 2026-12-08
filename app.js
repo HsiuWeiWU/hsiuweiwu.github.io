@@ -226,6 +226,7 @@
     $("#gridWork").replaceChildren(...tiles(w));
     $("#gridPersonal").replaceChildren(...tiles(pe));
     $("#nWork").textContent = w.length; $("#nPersonal").textContent = pe.length;
+    document.querySelectorAll(".n-work").forEach(x => (x.textContent = w.length)); document.querySelectorAll(".n-personal").forEach(x => (x.textContent = pe.length));
     // decode every cover ahead of time, so switching sides never waits on an image
     const warm = () => document.querySelectorAll(".tile img").forEach(im => { im.loading = "eager"; if (im.decode) im.decode().catch(() => {}); });
     (window.requestIdleCallback || (f => setTimeout(f, 600)))(warm, { timeout: 2000 });
@@ -253,7 +254,8 @@
       const bf = $("#bgfade"); bf.style.transform = ""; bf.style.height = "100vh"; bf.style.background = oldBg; bf.style.opacity = 1;
       const pass = playOptic(2400, oldBg);
       veilFollow(pass, oldVeil);
-      const title = document.querySelector(`.side[data-side="${mode}"] .s-title`);
+      // phones show the two titles side by side at the top; desktops show each side's own title
+      const title = document.querySelector(innerWidth <= 820 ? `.tabs button[data-mode="${mode}"]` : `.side[data-side="${mode}"] .s-title`);
       if (title) { title.classList.remove("sweeping"); void title.offsetWidth; title.classList.add("sweeping"); setTimeout(() => title.classList.remove("sweeping"), 1700); }
     }
     applyThemeColours();
