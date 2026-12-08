@@ -1576,7 +1576,7 @@
  },
  {
   "slug": "professor-e-ss18",
-  "title": "18SS Wire",
+  "title": "Professor.E SS18",
   "client": "Professor.E",
   "year": "2018",
   "cat": "Fashion",
@@ -2475,7 +2475,7 @@
  {
   "slug": "chang-yee-shu-uemura",
   "title": "Chang Yee × shu uemura",
-  "client": "shu uemura",
+  "client": "Chang Yee",
   "year": "2023",
   "cat": "Campaign",
   "role": "Co-branded campaign",
@@ -2533,7 +2533,9 @@
   "role_zh": "聯名廣告",
   "role_ja": "コラボレーションキャンペーン",
   "title_zh": "張藝 × shu uemura",
-  "title_ja": "Chang Yee × シュウ ウエムラ"
+  "title_ja": "Chang Yee × シュウ ウエムラ",
+  "client_zh": "張藝",
+  "client_ja": "Chang Yee（張藝）"
  },
  {
   "slug": "aww-tokyo-studio-chizu",
