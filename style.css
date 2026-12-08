@@ -58,7 +58,10 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .bar::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--bg);opacity:0;transition:opacity .4s ease,background-color 1.2s ease}
 body.scrolled .bar::before{opacity:.94}
 .b-name{font-weight:500}
-.b-nav{display:flex;gap:22px}
+.b-nav{display:flex;gap:22px;margin-left:auto}
+.b-lang{display:flex;gap:2px;margin-left:28px}
+.b-lang button{color:var(--mute);padding:2px 5px;font-size:12px;transition:color .2s}
+.b-lang button:hover,.b-lang button[aria-pressed=true]{color:var(--ink)}
 .b-nav a{color:var(--mute);transition:color .2s}
 .b-nav a:hover,.b-nav a[aria-current]{color:var(--ink)}
 

@@ -121,8 +121,8 @@
     const P = window.Portfolio, st = P.st;
     const pins = st.pinned, order = st.order || [];
     const works = st.all.map(p => {
-      const o = { ...p };
-      delete o.empty;
+      const o = { ...p, ...(p._en || {}) };   // save the English originals, not the words on screen
+      delete o.empty; delete o._en;
       o.media = (p.media || []).map(m => { const c = { ...m }; if (c.src) c.src = realPath(c.src); if (c.v) c.v = realPath(c.v); if (c.poster && !c.poster.startsWith("https://i.ytimg.com/")) c.poster = realPath(c.poster); return c; });
       o.process = (p.process || []).map(m => ({ ...m, src: realPath(m.src) }));
       const cv = st.covers[p.slug]; if (cv) o.cover = realPath(cv); else delete o.cover;

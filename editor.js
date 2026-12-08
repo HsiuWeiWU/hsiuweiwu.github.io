@@ -416,7 +416,8 @@
   };
   function editWork(p, after) {
     const P = window.Portfolio, el = P.el, isNew = !p;
-    const w = isNew ? { slug: "", title: "", client: "", year: String(new Date().getFullYear()), cat: "", role: "", desc: "", tier: "index", media: [], process: [] } : JSON.parse(JSON.stringify(p));
+    // the form always edits the English originals, with the Chinese and Japanese versions beside them
+    const w = isNew ? { slug: "", title: "", client: "", year: String(new Date().getFullYear()), cat: "", role: "", desc: "", tier: "index", media: [], process: [] } : (() => { const c = JSON.parse(JSON.stringify({ ...p, _en: undefined })); Object.assign(c, p._en || {}); delete c._en; return c; })();
     const msg = el("span", { class: "wf-msg" });
     const f = (k, label, type = "input") => { const i = el(type === "textarea" ? "textarea" : "input", { type: "text", value: w[k] || "" }); if (type === "textarea") i.value = w[k] || ""; i.addEventListener("input", () => (w[k] = i.value)); return [el("label", { text: label }), i]; };
     const side = el("select", {}, el("option", { value: "index", text: "Work（商業）" }), el("option", { value: "personal", text: "Personal（個人）" }));
@@ -450,7 +451,8 @@
       const all = P.st.all;
       if (isNew) { w.slug = slugify(w.title, all); w.empty = !w.media.length; all.push(w); }
       else { const i = all.findIndex(x => x.slug === p.slug); w.empty = !w.media.length; all[i] = w; }
-      P.rerender(); window.GHEdit.changed(); close(); after && after();
+      ["title_zh", "title_ja", "role_zh", "role_ja"].forEach(k => { if (!w[k]) delete w[k]; });
+      P.applyLang(P.st.lang); window.GHEdit.changed(); close(); after && after();
     };
     const del = () => {
       if (!window.confirm(`確定刪除「${w.title}」？按「發布」之後才會真的從網站拿掉。`)) return;
@@ -460,7 +462,7 @@
     };
     const m = el("div", { class: "wf" }, el("div", { class: "wf-card", role: "dialog", "aria-modal": "true", "aria-label": isNew ? "新增作品" : "編輯作品" },
       el("h2", { text: isNew ? "新增作品" : "編輯作品" }),
-      el("div", { class: "wf-grid" }, ...f("title", "標題"), el("label", { text: "放在哪一邊" }), side, ...f("client", "客戶"), ...f("year", "年份（排序用）"), ...f("cat", "分類"), ...f("role", "你負責的內容"), ...f("desc", "說明", "textarea")),
+      el("div", { class: "wf-grid" }, ...f("title", "標題（英文）"), ...f("title_zh", "標題（中文，可空）"), ...f("title_ja", "標題（日文，可空）"), el("label", { text: "放在哪一邊" }), side, ...f("client", "客戶"), ...f("year", "年份（排序用）"), ...f("cat", "分類"), ...f("role", "你負責的內容（英文）"), ...f("role_zh", "你負責的內容（中文）"), ...f("role_ja", "你負責的內容（日文）"), ...f("desc", "說明", "textarea")),
       el("h2", { text: "圖片和影片（第一張預設是封面）" }),
       media,
       el("div", { class: "wf-add" }, el("label", { class: "btn" }, "加入圖片／mp4", file), yt, el("button", { type: "button", class: "btn", text: "加入 YouTube", onclick: addYt })),
@@ -473,19 +475,21 @@
   }
   function editSite() {
     const P = window.Portfolio, el = P.el, S = P.st.site;
-    const v = { headline: S.headline || "", bio: (S.bio || []).join("\n\n"), contactLine: S.contactLine || "For commissions, visual projects or exhibitions, please write to me directly.", email: S.email || "", instagram: S.instagram || "", selectedClients: (S.selectedClients || []).join(", "), services: (S.services || []).join("\n") };
+    const v = { headline_zh: S.headline_zh || "", headline_ja: S.headline_ja || "", bio_zh: (S.bio_zh || []).join("\n\n"), bio_ja: (S.bio_ja || []).join("\n\n"), contactLine_zh: S.contactLine_zh || "", contactLine_ja: S.contactLine_ja || "", headline: S.headline || "", bio: (S.bio || []).join("\n\n"), contactLine: S.contactLine || "For commissions, visual projects or exhibitions, please write to me directly.", email: S.email || "", instagram: S.instagram || "", selectedClients: (S.selectedClients || []).join(", "), services: (S.services || []).join("\n") };
     const f = (k, label, ta) => { const i = el(ta ? "textarea" : "input", { type: "text" }); i.value = v[k]; i.addEventListener("input", () => (v[k] = i.value)); return [el("label", { text: label }), i]; };
     const close = () => m.remove();
     const save = () => {
-      S.headline = v.headline.trim(); S.bio = v.bio.split(/\n\s*\n/).map(s => s.trim()).filter(Boolean); S.contactLine = v.contactLine.trim();
+      const paras = x => x.split(/\n\s*\n/).map(s => s.trim()).filter(Boolean);
+      S.headline = v.headline.trim(); S.bio = paras(v.bio); S.contactLine = v.contactLine.trim();
+      ["zh", "ja"].forEach(L => { S["headline_" + L] = v["headline_" + L].trim(); S["bio_" + L] = paras(v["bio_" + L]); S["contactLine_" + L] = v["contactLine_" + L].trim(); });
       S.email = v.email.trim(); S.instagram = v.instagram.trim();
       S.selectedClients = v.selectedClients.split(",").map(s => s.trim()).filter(Boolean); S.services = v.services.split("\n").map(s => s.trim()).filter(Boolean);
       P.rerenderAbout && P.rerenderAbout(); window.GHEdit.changed(); close();
     };
     const m = el("div", { class: "wf" }, el("div", { class: "wf-card", role: "dialog", "aria-modal": "true", "aria-label": "網站文字" },
       el("h2", { text: "網站文字（About 頁）" }),
-      el("div", { class: "wf-grid" }, ...f("headline", "大標題"), ...f("bio", "自我介紹（空一行分段）", true), ...f("contactLine", "聯絡邀請句"), ...f("email", "Email"), ...f("instagram", "Instagram 網址"), ...f("selectedClients", "精選客戶（逗號分隔）"), ...f("services", "What I do（一行一項）", true)),
-      el("p", { class: "wf-msg", text: "Experience、Clients、Education、Tools 比較長，請在 Pages CMS 修改。" }),
+      el("div", { class: "wf-grid" }, ...f("headline", "大標題（英文）"), ...f("headline_zh", "大標題（中文）"), ...f("headline_ja", "大標題（日文）"), ...f("bio", "自我介紹（英文，空一行分段）", true), ...f("bio_zh", "自我介紹（中文）", true), ...f("bio_ja", "自我介紹（日文）", true), ...f("contactLine", "聯絡邀請句（英文）"), ...f("contactLine_zh", "聯絡邀請句（中文）"), ...f("contactLine_ja", "聯絡邀請句（日文）"), ...f("email", "Email"), ...f("instagram", "Instagram 網址"), ...f("selectedClients", "精選客戶（逗號分隔）"), ...f("services", "What I do（一行一項）", true)),
+      el("p", { class: "wf-msg", text: "What I do 只改英文版；Experience、Clients、Education、Tools 和中日文的 What I do 比較長，請在 Pages CMS 修改。" }),
       el("div", { class: "wf-row" }, el("span"), el("div", { class: "wf-add" }, el("button", { type: "button", text: "取消", onclick: close }), el("button", { type: "button", class: "pri", text: "完成", onclick: save })))));
     document.body.append(m);
   }

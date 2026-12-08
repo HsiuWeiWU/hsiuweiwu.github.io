@@ -213,5 +213,223 @@
   "Golden Melody Awards",
   "Golden Bell Awards"
  ],
- "headline": "3D art direction and CGI, between Tokyo and Taipei."
+ "headline": "3D art direction and CGI, between Tokyo and Taipei.",
+ "headline_zh": "3D 藝術指導與 CGI，往返東京與台北。",
+ "headline_ja": "3Dアートディレクションと CGI。東京と台北から。",
+ "bio_zh": [
+  "2018 年起以自由接案的方式，打造攝影與數位空間融為一體的畫面。",
+  "作品涵蓋 Professor.E、Nilmance 等時尚品牌的季度視覺，VOGUE、ELLE、GQ 的雜誌封面，演唱會與專輯視覺，金曲獎與金鐘獎的典禮影像，以及 Netflix 影集片頭。2022 至 2023 年曾任 D.A.M.N（Digital Asset Management Network）藝術總監。"
+ ],
+ "bio_ja": [
+  "2018年からフリーランスとして、写真とデジタル空間がひとつになるイメージをつくっています。",
+  "Professor.E や Nilmance などファッションブランドのシーズンビジュアル、VOGUE・ELLE・GQ の表紙、コンサートやアルバムのビジュアル、台湾の金曲奨・金鐘奨のセレモニー映像、Netflix ドラマのタイトルシークエンスなどを手がけてきました。2022〜2023年は D.A.M.N（Digital Asset Management Network）でアートディレクターを務めました。"
+ ],
+ "contactLine_zh": "商業委託、視覺專案或展覽邀約，歡迎直接來信。",
+ "contactLine_ja": "広告・ビジュアル制作や展示のご依頼は、メールでお気軽にご連絡ください。",
+ "services_zh": [
+  "3D 藝術指導",
+  "季度視覺與主視覺",
+  "CGI 與 CG 攝影",
+  "雜誌封面與內頁 3D",
+  "專輯、MV 與片頭設計"
+ ],
+ "services_ja": [
+  "3Dアートディレクション",
+  "シーズンビジュアル・キービジュアル",
+  "CGI・CGフォト",
+  "雑誌の表紙・誌面の3D",
+  "アルバム・MV・タイトルデザイン"
+ ],
+ "education_zh": [
+  {
+   "year": "2021",
+   "text": "崑山科技大學 視覺傳達設計系"
+  },
+  {
+   "year": "2015",
+   "text": "醒吾科技大學 國際貿易系"
+  }
+ ],
+ "education_ja": [
+  {
+   "year": "2021",
+   "text": "崑山科技大学 視覚伝達デザイン学科"
+  },
+  {
+   "year": "2015",
+   "text": "醒吾科技大学 国際貿易学科"
+  }
+ ],
+ "experience_zh": [
+  {
+   "year": "2025",
+   "items": [
+    "Netflix《如果我不曾見過太陽》第二部 片頭"
+   ]
+  },
+  {
+   "year": "2024",
+   "items": [
+    "JuksyPlus × YOASOBI CG 攝影",
+    "OVDS 思念俱焚 2024",
+    "Kathor《Take Me Down》MV 腳本與概念"
+   ]
+  },
+  {
+   "year": "2023",
+   "items": [
+    "PONY5IBE《ON THE ROAD》專輯封面 CG",
+    "鄭宜農《金黃色三部曲》最終章巡迴演唱會海報",
+    "張藝 × shu uemura 聯名廣告"
+   ]
+  },
+  {
+   "year": "2022",
+   "items": [
+    "鶴 The Crane《TALENT》專輯宣傳",
+    "黃宣《BEANSTALK》黑膠封底",
+    "VIETTI 瑞士分店廣告",
+    "Professor.E × Levi's®《REDefined》主視覺",
+    "AWW TOKYO × スタジオ地図 聯名廣告"
+   ]
+  },
+  {
+   "year": "2021",
+   "items": [
+    "第 32 屆金曲獎 前導主視覺",
+    "TRASH《Holy Trip!》專輯封面與排版",
+    "胡家誠《朗冬》專輯視覺",
+    "MSI GE76 RAIDER 3D 宣傳視覺",
+    "飛兒樂團《鑽石之心》專輯視覺",
+    "Harper's BAZAAR 香港版 2021 年 9 月號",
+    "VOGUE 2021 年 1 月號 3D 內頁",
+    "Professor.E 21 F/W 季度視覺",
+    "MAI《HER》MV 3D 舞台視覺",
+    "ELLE 台灣版 2021 年 11 月號 封面與版面 3D 視覺"
+   ]
+  },
+  {
+   "year": "2020",
+   "items": [
+    "Professor.E 20 S/S、20 F/W 季度視覺",
+    "VOGUE 台灣版 2020 年 5 月號（第 284 期）封面與微電影",
+    "BAZAAR MAN 中國版 2020 年 6 月號 封面",
+    "MilkX 台灣 2020 年 6 月號 GUCCI、LOUIS VUITTON、Yves Saint Laurent 視覺",
+    "Jamie Wei Huang 倫敦時裝週 微電影",
+    "落日飛車《白馬騎士》演唱會主視覺",
+    "張惠妹演唱會主視覺",
+    "孫盛希《出沒地帶》專輯視覺",
+    "許含光《LCL》MV CG 設計",
+    "AES × WISDOM 聯名廣告",
+    "GQ C357 A$AP CG 封面"
+   ]
+  },
+  {
+   "year": "2019",
+   "items": [
+    "第 54 屆金鐘獎《A-Flight (tie)》城市美術指導、CG、運鏡設計",
+    "Professor.E × Tokyo Jesus 視覺",
+    "Black Out 展覽 片頭與城市規劃",
+    "Yves Saint Laurent 2019 年 11 月 雜誌視覺",
+    "渣泥 zani《PORTAL》3D 主視覺",
+    "金音創作獎 × 張藝 線上宣傳"
+   ]
+  },
+  {
+   "year": "2018",
+   "items": [
+    "Professor.E 18 S/S、18 A/W、19 S/S 季度視覺",
+    "Nilmance 19 F/W 季度視覺",
+    "《植不起來實驗室》第三季 片頭",
+    "ASUS Zenfone Max Pro M2 3D 美術",
+    "MilkX 台灣《金屬新年 2.0》"
+   ]
+  }
+ ],
+ "experience_ja": [
+  {
+   "year": "2025",
+   "items": [
+    "Netflix「Had I Not Seen the Sun」Part 2 タイトルシークエンス"
+   ]
+  },
+  {
+   "year": "2024",
+   "items": [
+    "JuksyPlus × YOASOBI CGフォト",
+    "OVDS 思念俱焚 2024",
+    "Kathor「Take Me Down」MV 脚本・コンセプト"
+   ]
+  },
+  {
+   "year": "2023",
+   "items": [
+    "PONY5IBE「ON THE ROAD」アルバムカバーCG",
+    "Enno Cheng「金黃色三部曲」ファイナルツアー ポスター",
+    "Chang Yee × シュウ ウエムラ コラボ広告"
+   ]
+  },
+  {
+   "year": "2022",
+   "items": [
+    "The Crane「TALENT」アルバムプロモーション",
+    "Yellow（黃宣）「BEANSTALK」レコード裏ジャケット",
+    "VIETTI スイス店 キャンペーン",
+    "Professor.E × Levi's®「REDefined」キービジュアル",
+    "AWW TOKYO × スタジオ地図 コラボ広告"
+   ]
+  },
+  {
+   "year": "2021",
+   "items": [
+    "第32回 金曲奨 ティザーキービジュアル",
+    "TRASH「Holy Trip!」アルバムカバー・レイアウト",
+    "胡家誠「朗冬」アルバムアートワーク",
+    "MSI GE76 RAIDER 3Dプロモーションビジュアル",
+    "F.I.R.「鑽石之心」アルバムアートワーク",
+    "Harper's BAZAAR HK 2021年9月号",
+    "VOGUE 2021年1月号 3D中面ページ",
+    "Professor.E 21 F/W シーズンビジュアル",
+    "MAI「HER」MV 3Dステージビジュアル",
+    "ELLE Taiwan 2021年11月号 表紙・レイアウト3Dビジュアル"
+   ]
+  },
+  {
+   "year": "2020",
+   "items": [
+    "Professor.E 20 S/S・20 F/W シーズンビジュアル",
+    "VOGUE Taiwan 2020年5月号（284号）表紙・ショートフィルム",
+    "BAZAAR MAN China 2020年6月号 表紙",
+    "MilkX Taiwan 2020年6月号 GUCCI・LOUIS VUITTON・Yves Saint Laurent ビジュアル",
+    "Jamie Wei Huang ロンドン・ファッションウィーク ショートフィルム",
+    "Sunset Rollercoaster「白馬騎士」コンサート キービジュアル",
+    "A-Mei（張惠妹）コンサート キービジュアル",
+    "Shi Shi（孫盛希）「出沒地帶」アルバムビジュアル",
+    "許含光「LCL」MV CGデザイン",
+    "AES × WISDOM コラボ広告",
+    "GQ C357 A$AP CGカバー"
+   ]
+  },
+  {
+   "year": "2019",
+   "items": [
+    "第54回 金鐘奨「A-Flight (tie)」都市のアートディレクション・CG・カメラワーク",
+    "Professor.E × Tokyo Jesus ビジュアル",
+    "Black Out 展覧会 タイトル・都市プランニング",
+    "Yves Saint Laurent 2019年11月 誌面ビジュアル",
+    "zani「PORTAL」3Dキービジュアル",
+    "金音創作賞 × Chang Yee オンラインキャンペーン"
+   ]
+  },
+  {
+   "year": "2018",
+   "items": [
+    "Professor.E 18 S/S・18 A/W・19 S/S シーズンビジュアル",
+    "Nilmance 19 F/W シーズンビジュアル",
+    "「植不起來實驗室」シーズン3 タイトルデザイン",
+    "ASUS Zenfone Max Pro M2 3Dアーティスト",
+    "MilkX Taiwan「メタリック・チャイニーズ・ニューイヤー 2.0」"
+   ]
+  }
+ ]
 }

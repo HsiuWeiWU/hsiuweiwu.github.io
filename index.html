@@ -11,13 +11,16 @@
 <script src="editor.js" defer></script>
 </head>
 <body data-view="work">
-<a class="skip" href="#main">Skip to content</a>
+<a class="skip" href="#main" data-i18n="skip">Skip to content</a>
 <header class="bar">
   <a class="b-name" href="#work">Hsiu Wei Wu</a>
   <nav class="b-nav" aria-label="Main">
-    <a href="#work" data-r="work">Home</a>
-    <a href="#index" data-r="index">Index</a>
-    <a href="#about" data-r="about">About</a>
+    <a href="#work" data-r="work" data-i18n="home">Home</a>
+    <a href="#index" data-r="index" data-i18n="index">Index</a>
+    <a href="#about" data-r="about" data-i18n="about">About</a>
+  </nav>
+  <div class="b-lang" role="group" aria-label="Language"><button type="button" data-lang="en" lang="en">EN</button><button type="button" data-lang="zh" lang="zh-Hant">中</button><button type="button" data-lang="ja" lang="ja">日</button></div>
+  <nav hidden>
   </nav>
 </header>
 
@@ -30,11 +33,11 @@
     </div>
     <div class="sides" id="sides" data-focus="work">
       <section class="side" data-side="work" aria-labelledby="hWork">
-        <div class="s-head"><h2><button type="button" class="s-title" id="hWork" data-mode="work">Work<sup id="nWork"></sup></button></h2><p class="s-desc">Commissioned work for fashion labels, magazines, musicians and broadcasters.</p></div>
+        <div class="s-head"><h2><button type="button" class="s-title" id="hWork" data-mode="work">Work<sup id="nWork"></sup></button></h2><p class="s-desc" data-i18n="descWork">Commissioned work for fashion labels, magazines, musicians and broadcasters.</p></div>
         <ol class="grid" id="gridWork"></ol>
       </section>
       <section class="side" data-side="personal" aria-labelledby="hPersonal">
-        <div class="s-head"><h2><button type="button" class="s-title" id="hPersonal" data-mode="personal">Personal<sup id="nPersonal"></sup></button></h2><p class="s-desc">Self-initiated renders, numbered in the order they were made.</p></div>
+        <div class="s-head"><h2><button type="button" class="s-title" id="hPersonal" data-mode="personal">Personal<sup id="nPersonal"></sup></button></h2><p class="s-desc" data-i18n="descPersonal">Self-initiated renders, numbered in the order they were made.</p></div>
         <ol class="grid" id="gridPersonal"></ol>
       </section>
     </div>
@@ -57,7 +60,7 @@
     <div class="a-left">
       <h1 class="a-head" id="aHead"></h1>
       <div class="bio" id="bio"></div>
-      <p class="sel-clients" data-sec="selected"><span class="lbl-in">Selected clients</span><span id="selClients"></span></p>
+      <p class="sel-clients" data-sec="selected"><span class="lbl-in" data-i18n="selected">Selected clients</span><span id="selClients"></span></p>
       <div class="contact">
         <p class="c-line">For commissions, visual projects or exhibitions, please write to me directly.</p>
         <p class="c-links">
@@ -68,12 +71,12 @@
       </div>
     </div>
     <div class="a-right">
-      <section data-sec="services"><h2 class="lbl">What I do</h2><ul class="services" id="services"></ul></section>
-      <section data-sec="experience"><h2 class="lbl">Experience</h2><div class="exp" id="exp"></div></section>
-      <section data-sec="clients"><h2 class="lbl">Clients</h2><p class="clients" id="clients"></p></section>
+      <section data-sec="services"><h2 class="lbl" data-i18n="services">What I do</h2><ul class="services" id="services"></ul></section>
+      <section data-sec="experience"><h2 class="lbl" data-i18n="experience">Experience</h2><div class="exp" id="exp"></div></section>
+      <section data-sec="clients"><h2 class="lbl" data-i18n="clients">Clients</h2><p class="clients" id="clients"></p></section>
       <section class="two">
-        <div data-sec="education"><h2 class="lbl">Education</h2><dl id="edu"></dl></div>
-        <div data-sec="tools"><h2 class="lbl">Tools</h2><p id="tools"></p></div>
+        <div data-sec="education"><h2 class="lbl" data-i18n="education">Education</h2><dl id="edu"></dl></div>
+        <div data-sec="tools"><h2 class="lbl" data-i18n="tools">Tools</h2><p id="tools"></p></div>
       </section>
     </div>
   </section>
@@ -85,7 +88,7 @@
     <p class="sr-no mono" id="srNo"></p>
     <h2 class="sr-title" id="srTitle"></h2>
     <dl class="sr-meta" id="srMeta"></dl>
-    <div class="sr-acts"><a class="sr-next" id="srNext" href="#"></a><button type="button" class="sr-close" id="srClose">Close</button></div>
+    <div class="sr-acts"><a class="sr-next" id="srNext" href="#"></a><button type="button" class="sr-close" id="srClose" data-i18n="close">Close</button></div>
   </div>
   <div class="sr-mid" style="position:relative;min-height:0;display:grid">
     <div class="sr-stage" id="srStage"></div>

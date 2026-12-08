@@ -11,7 +11,39 @@
     return n;
   };
   const pad = n => String(n).padStart(2, "0");
-  const st = { all: [], site: {}, covers: {}, pinned: [], order: [], tiles: {}, about: { selected: false, services: false, experience: false, clients: false, education: false, tools: false }, ratio: "4/5", look: { blur: 16, gray: 100, veil: 34, cols: 7, gapx: 26, gapy: 64, bgWork: "#efefed", bgPersonal: "#1d1a17", glowWork: "#9cc4f2", glowPersonal: "#c8763c", glowA: 70, glowS: 70, ghosts: 2, gShift: 6, gHue: -108, gDim: 45, gFade: 40, gSoft: 14, sweepY: 100 }, mode: "work", book: null };
+  const st = { all: [], site: {}, covers: {}, lang: "en", pinned: [], order: [], tiles: {}, about: { selected: false, services: false, experience: false, clients: false, education: false, tools: false }, ratio: "4/5", look: { blur: 16, gray: 100, veil: 34, cols: 7, gapx: 26, gapy: 64, bgWork: "#efefed", bgPersonal: "#1d1a17", glowWork: "#9cc4f2", glowPersonal: "#c8763c", glowA: 70, glowS: 70, ghosts: 2, gShift: 6, gHue: -108, gDim: 45, gFade: 40, gSoft: 14, sweepY: 100 }, mode: "work", book: null };
+
+  // ---------- languages ----------
+  const T = {
+    en: { skip: "Skip to content", home: "Home", index: "Index", about: "About", descWork: "Commissioned work for fashion labels, magazines, musicians and broadcasters.", descPersonal: "Self-initiated renders, numbered in the order they were made.", selected: "Selected clients", services: "What I do", experience: "Experience", clients: "Clients", education: "Education", tools: "Tools", close: "Close", client: "Client", role: "Role", category: "Category", next: "Next series", process: "Process", film: "Film", copied: "Copied", copyHint: "Select and copy: ", contact: "For commissions, visual projects or exhibitions, please write to me directly." },
+    zh: { skip: "跳到內容", home: "首頁", index: "索引", about: "關於", descWork: "為時尚品牌、雜誌、音樂人與電視台打造的委託作品。", descPersonal: "自主創作的渲染作品，依完成順序編號。", selected: "精選客戶", services: "服務項目", experience: "經歷", clients: "合作客戶", education: "學歷", tools: "工具", close: "關閉", client: "客戶", role: "負責", category: "類別", next: "下一個系列", process: "製作過程", film: "影片", copied: "已複製", copyHint: "請選取複製：", contact: "商業委託、視覺專案或展覽邀約，歡迎直接來信。" },
+    ja: { skip: "本文へ移動", home: "ホーム", index: "インデックス", about: "プロフィール", descWork: "ファッションブランド、雑誌、ミュージシャン、放送局のための制作。", descPersonal: "自主制作のレンダリング作品。制作順に番号をふっています。", selected: "主なクライアント", services: "業務内容", experience: "経歴", clients: "クライアント", education: "学歴", tools: "ツール", close: "閉じる", client: "クライアント", role: "担当", category: "カテゴリー", next: "次のシリーズ", process: "制作過程", film: "映像", copied: "コピーしました", copyHint: "選択してコピー：", contact: "広告・ビジュアル制作や展示のご依頼は、メールでお気軽にご連絡ください。" }
+  };
+  const CAT = { zh: { Broadcast: "影視", Campaign: "廣告", Editorial: "雜誌", Exhibition: "展覽", Fashion: "時尚", Music: "音樂", Personal: "個人" }, ja: { Broadcast: "映像", Campaign: "広告", Editorial: "雑誌", Exhibition: "展覧会", Fashion: "ファッション", Music: "音楽", Personal: "パーソナル" } };
+  const t = k => (T[st.lang] && T[st.lang][k]) || T.en[k];
+  // the words on screen follow the chosen language; the English originals are kept so nothing is lost when switching back
+  function localizeWorks() {
+    st.all.forEach(p => {
+      if (!p._en) p._en = { title: p.title, client: p.client, role: p.role, cat: p.cat, desc: p.desc };
+      const L = st.lang, b = p._en;
+      p.title = (L !== "en" && p["title_" + L]) || b.title;
+      p.client = (L !== "en" && p["client_" + L]) || b.client;
+      p.role = (L !== "en" && p["role_" + L]) || b.role;
+      p.desc = (L !== "en" && p["desc_" + L]) || b.desc;
+      p.cat = (CAT[L] && CAT[L][b.cat]) || b.cat;
+    });
+  }
+  const loc = (S, k) => (st.lang !== "en" && S[k + "_" + st.lang] && (Array.isArray(S[k + "_" + st.lang]) ? S[k + "_" + st.lang].length : true)) ? S[k + "_" + st.lang] : S[k];
+  function applyLang(lang, quiet) {
+    st.lang = T[lang] ? lang : "en";
+    try { localStorage.setItem("pf-lang", st.lang); } catch (e) {}
+    document.documentElement.lang = st.lang === "zh" ? "zh-Hant" : st.lang;
+    document.querySelectorAll("[data-i18n]").forEach(n => (n.textContent = t(n.dataset.i18n)));
+    document.querySelectorAll(".b-lang button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.lang === st.lang)));
+    localizeWorks();
+    if (!quiet) { applyFonts(); renderGrid(); renderIndex(); renderAbout(); if (st.book) { const b = st.book; st.book = null; openSeries(b.p.slug, b.n); } }
+  }
+  document.addEventListener("click", e => { const b = e.target.closest(".b-lang button"); if (b) applyLang(b.dataset.lang); });
 
   // ---------- covers & order ----------
   const thumbOf = m => (m && (m.poster || m.src)) || "";
@@ -145,9 +177,9 @@
     opticCols = [base, ...[1, 2, 3].map(k => [(base[0] + (L.gHue ?? -108) * k + 720) % 360, base[1], base[2]])];
   }
   // typefaces: one for the big titles, one for everything else (Chinese falls back to the system's CJK font)
-  const FB = '"Helvetica Neue",Helvetica,Arial,"Noto Sans TC","PingFang TC","Hiragino Sans",sans-serif';
+  const FBS = { en: '"Helvetica Neue",Helvetica,Arial,"Noto Sans TC","PingFang TC","Hiragino Sans",sans-serif', zh: '"Helvetica Neue",Helvetica,Arial,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif', ja: '"Helvetica Neue",Helvetica,Arial,"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic",sans-serif' };
   function applyFonts() {
-    const r = document.documentElement.style, b = st.look.fontBody || "Geist", h = st.look.fontHead || b;
+    const r = document.documentElement.style, b = st.look.fontBody || "Geist", h = st.look.fontHead || b, FB = FBS[st.lang] || FBS.en;
     r.setProperty("--sans", `"${b}",${FB}`);
     r.setProperty("--fhead", `"${h}",${FB}`);
     // tight tracking suits Geist; serifs and wider faces need more air
@@ -463,17 +495,17 @@
       $("#srNo").textContent = `${pad(i + 1)} / ${pad(ord.length)}`;
       $("#srTitle").textContent = p.tier === "personal" ? "No. " + p.title : p.title;
       $("#srMeta").replaceChildren(
-        el("dt", { text: "Client" }), el("dd", { text: p.client }),
-        el("dt", { text: "Role" }), el("dd", { text: p.role }),
-        el("dt", { text: "Category" }), el("dd", { text: p.cat }));
+        el("dt", { text: t("client") }), el("dd", { text: p.client }),
+        el("dt", { text: t("role") }), el("dd", { text: p.role }),
+        el("dt", { text: t("category") }), el("dd", { text: p.cat }));
       const nx = $("#srNext"); nx.href = `#s-${next.slug}-1`;
-      nx.replaceChildren("Next series", el("b", { text: next.tier === "personal" ? "No. " + next.title : next.title }));
+      nx.replaceChildren(t("next"), el("b", { text: next.tier === "personal" ? "No. " + next.title : next.title }));
       const strip = [];
       list.forEach((x, k) => {
-        if (x.proc && (k === 0 || !list[k - 1].proc)) strip.push(el("li", { class: "sep" }, "Process"));
+        if (x.proc && (k === 0 || !list[k - 1].proc)) strip.push(el("li", { class: "sep" }, t("process")));
         strip.push(el("li", {}, el("button", { type: "button", "aria-label": `Image ${k + 1} of ${total}${x.proc ? ", process" : ""}`, onclick: () => go(k + 1) },
           el("img", { src: thumbOf(x.m), alt: "", loading: k < 16 ? "eager" : "lazy" }),
-          x.m.v || x.m.yt ? el("span", { class: "tag", text: "Film" }) : null)));
+          x.m.v || x.m.yt ? el("span", { class: "tag", text: t("film") }) : null)));
       });
       $("#srStrip").replaceChildren(...strip);
       $(".sr-strip-wrap").scrollLeft = 0;
@@ -550,7 +582,7 @@
     $("#ixStrip").replaceChildren(...list.map((x, k) => {
       const link = el("a", { href: `#s-${p.slug}-${k + 1}`, "aria-label": `${p.title}, image ${k + 1}`, class: thumbOf(x.m) === coverThumb(p) ? "on" : "" },
         el("img", { src: thumbOf(x.m), alt: "", loading: "lazy", decoding: "async" }),
-        x.m.v || x.m.yt ? el("span", { class: "tag", text: "Film" }) : null);
+        x.m.v || x.m.yt ? el("span", { class: "tag", text: t("film") }) : null);
       const show = () => { setMain(thumbOf(x.m)); document.querySelectorAll("#ixStrip a.on").forEach(n => n.classList.remove("on")); link.classList.add("on"); };
       link.addEventListener("mouseenter", show); link.addEventListener("focus", show);
       return el("li", {}, link);
@@ -584,9 +616,9 @@
   // ---------- ABOUT ----------
   function renderAbout() {
     const S = st.site;
-    $("#aHead").textContent = S.headline || ""; $("#aHead").hidden = !S.headline;
-    $("#bio").replaceChildren(...S.bio.map(t => el("p", { text: t })));
-    if (S.contactLine) $(".c-line").textContent = S.contactLine;
+    $("#aHead").textContent = loc(S, "headline") || ""; $("#aHead").hidden = !loc(S, "headline");
+    $("#bio").replaceChildren(...loc(S, "bio").map(t => el("p", { text: t })));
+    $(".c-line").textContent = (st.lang !== "en" && S["contactLine_" + st.lang]) || (st.lang === "en" && S.contactLine) || t("contact");
     const mail = $(".js-mail"); mail.textContent = S.email;
     // one click copies the address and says so; no mail app pops up
     mail.onclick = async () => {
@@ -595,18 +627,18 @@
         const t = el("textarea", { text: S.email }); t.value = S.email; t.style.position = "fixed"; t.style.opacity = "0"; document.body.append(t); t.select();
         try { ok = document.execCommand("copy"); } catch (e2) {} t.remove();
       }
-      const c = $("#copied"); c.textContent = ok ? "Copied" : "Select and copy: " + S.email; c.classList.add("on");
+      const c = $("#copied"); c.textContent = ok ? t("copied") : t("copyHint") + S.email; c.classList.add("on");
       clearTimeout(mail._t); mail._t = setTimeout(() => c.classList.remove("on"), 1800);
     };
     const ig = $("#insta"); ig.hidden = !S.instagram; if (S.instagram) ig.href = S.instagram;
     const sc = S.selectedClients || []; $("#selClients").replaceChildren(...sc.flatMap((n, i) => [el("span", { class: "nw", text: n + (i < sc.length - 1 ? "," : "") }), i < sc.length - 1 ? " " : ""]));
-    $("#services").replaceChildren(...(S.services || []).map(t => el("li", { text: t })));
+    $("#services").replaceChildren(...(loc(S, "services") || []).map(t => el("li", { text: t })));
     // experience grouped by year, as in the first preview
-    $("#exp").replaceChildren(...S.experience.map(g => el("div", { class: "exp-year" },
+    $("#exp").replaceChildren(...loc(S, "experience").map(g => el("div", { class: "exp-year" },
       el("p", { class: "mono exp-y", text: g.year || "" }),
       el("ul", {}, ...g.items.map(t => el("li", { text: t }))))));
     $("#clients").textContent = S.clients.join(", ");
-    $("#edu").replaceChildren(...S.education.map(e => el("dd", { text: e.text })));
+    $("#edu").replaceChildren(...loc(S, "education").map(e => el("dd", { text: e.text })));
     $("#tools").textContent = S.tools.join(", ");
     applyAbout();
   }
@@ -659,7 +691,7 @@
   if ("ResizeObserver" in window) new ResizeObserver(() => drawSpines()).observe(document.getElementById("sides"));
   addEventListener("scroll", () => document.body.classList.toggle("scrolled", scrollY > 8), { passive: true });
   function rerender() { applyRatio(); renderGrid(); renderIndex(); }
-  window.Portfolio = { st, rerenderAbout: () => renderAbout(), applyFonts, applyAbout, tileLook, previewSwitch, drawSpines, applyRatio, applyTheme, layoutSides, playOptic, coverItem, coverThumb, thumbOf, items, ordered, rerender, el };
+  window.Portfolio = { st, applyLang, rerenderAbout: () => renderAbout(), applyFonts, applyAbout, tileLook, previewSwitch, drawSpines, applyRatio, applyTheme, layoutSides, playOptic, coverItem, coverThumb, thumbOf, items, ordered, rerender, el };
 
   Promise.all([fetch("content/works.json?v=" + Date.now()).then(r => r.json()), fetch("content/site.json?v=" + Date.now()).then(r => r.json())])
     .then(([w, s]) => {
@@ -681,6 +713,9 @@
         if (!st.pinned.length) st.pinned = w.filter(p => +p.pin > 0).sort((a, b) => a.pin - b.pin).map(p => p.slug);
         st.order = s.home.order || [];
         if (!st.order.length) st.order = w.filter(p => +p.order > 0).sort((a, b) => a.order - b.order).map(p => p.slug); if (s.home.about) Object.assign(st.about, s.home.about); if (s.home.look) Object.assign(st.look, s.home.look); }
+      let L0 = "en"; try { L0 = localStorage.getItem("pf-lang") || ""; } catch (e) {}
+      if (!L0) { const nl = (navigator.language || "en").toLowerCase(); L0 = nl.startsWith("zh") ? "zh" : nl.startsWith("ja") ? "ja" : "en"; }
+      applyLang(L0, true);
       applyRatio(); renderGrid(); renderIndex(); renderAbout();
       addEventListener("hashchange", () => route()); route();
       document.dispatchEvent(new Event("portfolio:ready"));

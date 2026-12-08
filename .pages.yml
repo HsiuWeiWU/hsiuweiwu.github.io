@@ -24,6 +24,8 @@ content:
         label: 標題
         type: string
         required: true
+      - { name: title_zh, label: 標題（中文，可空）, type: string }
+      - { name: title_ja, label: 標題（日文，可空）, type: string }
       - name: slug
         label: 網址代號
         type: string
@@ -39,6 +41,8 @@ content:
       - name: client
         label: 客戶
         type: string
+      - { name: client_zh, label: 客戶（中文，可空）, type: string }
+      - { name: client_ja, label: 客戶（日文，可空）, type: string }
       - name: year
         label: 年份
         type: string
@@ -50,9 +54,13 @@ content:
       - name: role
         label: 你負責的內容
         type: string
+      - { name: role_zh, label: 你負責的內容（中文）, type: string }
+      - { name: role_ja, label: 你負責的內容（日文）, type: string }
       - name: desc
         label: 說明
         type: text
+      - { name: desc_zh, label: 說明（中文）, type: text }
+      - { name: desc_ja, label: 說明（日文）, type: text }
       - name: pin
         label: 置頂順序
         type: number
@@ -133,12 +141,35 @@ content:
       - { name: base, label: 所在地, type: string }
       - { name: email, label: Email, type: string }
       - { name: instagram, label: Instagram 網址, type: string }
-      - { name: headline, label: About 大標題, type: string }
-      - { name: bio, label: About 自我介紹（一段一格）, type: text, list: true }
+      - { name: headline, label: About 大標題（英文）, type: string }
+      - { name: headline_zh, label: About 大標題（中文）, type: string }
+      - { name: headline_ja, label: About 大標題（日文）, type: string }
+      - { name: bio, label: About 自我介紹（英文，一段一格）, type: text, list: true }
+      - { name: bio_zh, label: About 自我介紹（中文）, type: text, list: true }
+      - { name: bio_ja, label: About 自我介紹（日文）, type: text, list: true }
+      - { name: contactLine, label: 聯絡邀請句（英文）, type: string }
+      - { name: contactLine_zh, label: 聯絡邀請句（中文）, type: string }
+      - { name: contactLine_ja, label: 聯絡邀請句（日文）, type: string }
       - { name: selectedClients, label: 精選客戶, type: string, list: true }
-      - { name: services, label: What I do, type: string, list: true }
+      - { name: services, label: What I do（英文）, type: string, list: true }
+      - { name: services_zh, label: What I do（中文）, type: string, list: true }
+      - { name: services_ja, label: What I do（日文）, type: string, list: true }
       - name: experience
-        label: Experience
+        label: Experience（英文）
+        type: object
+        list: true
+        fields:
+          - { name: year, label: 年份, type: string }
+          - { name: items, label: 項目, type: string, list: true }
+      - name: experience_zh
+        label: Experience（中文）
+        type: object
+        list: true
+        fields:
+          - { name: year, label: 年份, type: string }
+          - { name: items, label: 項目, type: string, list: true }
+      - name: experience_ja
+        label: Experience（日文）
         type: object
         list: true
         fields:
@@ -147,6 +178,20 @@ content:
       - { name: clients, label: Clients（完整清單）, type: string, list: true }
       - name: education
         label: Education
+        type: object
+        list: true
+        fields:
+          - { name: year, label: 年份, type: string }
+          - { name: text, label: 內容, type: string }
+      - name: education_zh
+        label: Education（中文）
+        type: object
+        list: true
+        fields:
+          - { name: year, label: 年份, type: string }
+          - { name: text, label: 內容, type: string }
+      - name: education_ja
+        label: Education（日文）
         type: object
         list: true
         fields:

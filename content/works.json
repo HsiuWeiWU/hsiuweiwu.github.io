@@ -37,7 +37,9 @@
   ],
   "process": [],
   "tier": "index",
-  "pin": 0
+  "pin": 0,
+  "role_zh": "3D 影片",
+  "role_ja": "3D映像"
  },
  {
   "slug": "pony5ibe-on-the-road",
@@ -78,7 +80,9 @@
    "zoom": 100,
    "pos": "50% 50%"
   },
-  "pin": 0
+  "pin": 0,
+  "role_zh": "專輯封面 CG",
+  "role_ja": "アルバムカバーCG"
  },
  {
   "slug": "vietti-switzerland",
@@ -125,7 +129,11 @@
    "zoom": 100,
    "pos": "50% 50%"
   },
-  "pin": 0
+  "pin": 0,
+  "role_zh": "門市廣告影片",
+  "role_ja": "店舗キャンペーン映像",
+  "title_zh": "VIETTI 瑞士分店",
+  "title_ja": "VIETTI スイス店"
  },
  {
   "slug": "yellow-beanstalk",
@@ -170,7 +178,11 @@
    "zoom": 100,
    "pos": "50% 50%"
   },
-  "pin": 0
+  "pin": 0,
+  "role_zh": "黑膠唱片封底",
+  "role_ja": "レコード裏ジャケット",
+  "client_zh": "黃宣 Yellow",
+  "client_ja": "Yellow（黃宣）"
  },
  {
   "slug": "the-crane-talent",
@@ -195,7 +207,11 @@
   "process": [],
   "tier": "index",
   "cover": "img/CRANE_02.jpg",
-  "pin": 0
+  "pin": 0,
+  "role_zh": "專輯宣傳設計",
+  "role_ja": "アルバムプロモーションデザイン",
+  "client_zh": "鶴 The Crane",
+  "client_ja": "The Crane"
  },
  {
   "slug": "professor-e-levis",
@@ -226,7 +242,9 @@
    "zoom": 100,
    "pos": "50% 50%"
   },
-  "pin": 0
+  "pin": 0,
+  "role_zh": "主視覺",
+  "role_ja": "キービジュアル"
  },
  {
   "slug": "professor-e-fw21",
@@ -268,7 +286,9 @@
    "zoom": 103,
    "pos": "50% 50%"
   },
-  "pin": 0
+  "pin": 0,
+  "role_zh": "季度視覺形象",
+  "role_ja": "シーズンビジュアル"
  },
  {
   "slug": "golden-melody-32",
@@ -399,7 +419,13 @@
   ],
   "tier": "index",
   "cover": "img/GMA32_02.jpg",
-  "pin": 5
+  "pin": 5,
+  "role_zh": "前導主視覺",
+  "role_ja": "ティザーキービジュアル",
+  "title_zh": "第 32 屆金曲獎",
+  "title_ja": "第32回 金曲奨",
+  "client_zh": "金曲獎",
+  "client_ja": "金曲奨"
  },
  {
   "slug": "elle-taiwan-2021-11",
@@ -429,7 +455,13 @@
   "process": [],
   "tier": "index",
   "cover": "img/ELLE_02.jpg",
-  "pin": 0
+  "pin": 0,
+  "role_zh": "封面與版面 3D 視覺",
+  "role_ja": "表紙とレイアウトの3Dビジュアル",
+  "title_zh": "ELLE 台灣版 2021 年 11 月",
+  "title_ja": "ELLE Taiwan 2021年11月号",
+  "client_zh": "ELLE 台灣版",
+  "client_ja": "ELLE Taiwan"
  },
  {
   "slug": "bazaar-hk-2021-09",
@@ -469,7 +501,13 @@
   "process": [],
   "tier": "index",
   "cover": "img/HBZ_05.jpg",
-  "pin": 0
+  "pin": 0,
+  "role_zh": "3D 場景",
+  "role_ja": "3D空間デザイン",
+  "title_zh": "Harper's BAZAAR 香港版 2021 年 9 月",
+  "title_ja": "Harper's BAZAAR HK 2021年9月号",
+  "client_zh": "Harper's BAZAAR 香港版",
+  "client_ja": "Harper's BAZAAR HK"
  },
  {
   "slug": "vogue-taiwan-2021-01",
@@ -494,7 +532,13 @@
   "process": [],
   "tier": "index",
   "cover": "img/VO2101_02.jpg",
-  "pin": 0
+  "pin": 0,
+  "role_zh": "25 週年企劃 3D 內頁",
+  "role_ja": "25周年企画 3D中面ページ",
+  "title_zh": "VOGUE 台灣版 2021 年 1 月",
+  "title_ja": "VOGUE Taiwan 2021年1月号",
+  "client_zh": "VOGUE 台灣版",
+  "client_ja": "VOGUE Taiwan"
  },
  {
   "slug": "trash-holy-trip",
@@ -513,7 +557,9 @@
   ],
   "process": [],
   "tier": "index",
-  "pin": 0
+  "pin": 0,
+  "role_zh": "專輯封面與排版",
+  "role_ja": "アルバムカバーとレイアウト"
  },
  {
   "slug": "langdong",
@@ -552,7 +598,11 @@
   ],
   "process": [],
   "tier": "index",
-  "pin": 0
+  "pin": 0,
+  "role_zh": "專輯視覺",
+  "role_ja": "アルバムアートワーク",
+  "client_zh": "胡家誠",
+  "client_ja": "胡家誠（Hu Chia-Cheng）"
  },
  {
   "slug": "fir-diamond-heart",
@@ -571,7 +621,11 @@
   ],
   "process": [],
   "tier": "index",
-  "pin": 0
+  "pin": 0,
+  "role_zh": "專輯視覺",
+  "role_ja": "アルバムアートワーク",
+  "client_zh": "飛兒樂團 F.I.R.",
+  "client_ja": "F.I.R."
  },
  {
   "slug": "mai-her",
@@ -602,7 +656,9 @@
   "process": [],
   "tier": "index",
   "cover": "img/MAI_02.jpg",
-  "pin": 0
+  "pin": 0,
+  "role_zh": "MV 3D 舞台視覺",
+  "role_ja": "MVの3Dステージビジュアル"
  },
  {
   "slug": "jj-lin-cover",
@@ -621,7 +677,13 @@
   ],
   "process": [],
   "tier": "index",
-  "pin": 0
+  "pin": 0,
+  "role_zh": "3D 封面視覺",
+  "role_ja": "3Dカバービジュアル",
+  "title_zh": "封面專題",
+  "title_ja": "カバーストーリー",
+  "client_zh": "林俊傑",
+  "client_ja": "JJ Lin（林俊傑）"
  },
  {
   "slug": "professor-e-fw20",
@@ -640,7 +702,9 @@
   ],
   "process": [],
   "tier": "index",
-  "pin": 0
+  "pin": 0,
+  "role_zh": "季度視覺形象",
+  "role_ja": "シーズンビジュアル"
  },
  {
   "slug": "professor-e-ss20",
@@ -664,7 +728,9 @@
   ],
   "process": [],
   "tier": "index",
-  "pin": 0
+  "pin": 0,
+  "role_zh": "季度視覺形象",
+  "role_ja": "シーズンビジュアル"
  },
  {
   "slug": "hold-the-future",
@@ -709,7 +775,11 @@
   "process": [],
   "tier": "index",
   "cover": "img/VO284C_04.jpg",
-  "pin": 2
+  "pin": 2,
+  "role_zh": "雜誌封面，第 284 期",
+  "role_ja": "雑誌表紙（284号）",
+  "client_zh": "VOGUE 台灣版",
+  "client_ja": "VOGUE Taiwan"
  },
  {
   "slug": "future-in-transit",
@@ -816,7 +886,11 @@
    "zoom": 100,
    "pos": "50% 50%"
   },
-  "pin": 3
+  "pin": 3,
+  "role_zh": "微電影，第 284 期",
+  "role_ja": "ショートフィルム（284号）",
+  "client_zh": "VOGUE 台灣版",
+  "client_ja": "VOGUE Taiwan"
  },
  {
   "slug": "milkx-2020-06",
@@ -861,7 +935,13 @@
   "process": [],
   "tier": "index",
   "cover": "img/MILKX_05.jpg",
-  "pin": 0
+  "pin": 0,
+  "role_zh": "GUCCI、LOUIS VUITTON、Yves Saint Laurent 視覺",
+  "role_ja": "GUCCI・LOUIS VUITTON・Yves Saint Laurent ビジュアル",
+  "title_zh": "MilkX 2020 年 6 月",
+  "title_ja": "MilkX 2020年6月号",
+  "client_zh": "MilkX 台灣",
+  "client_ja": "MilkX Taiwan"
  },
  {
   "slug": "jamie-wei-huang-lfw",
@@ -881,7 +961,11 @@
   ],
   "process": [],
   "tier": "index",
-  "pin": 0
+  "pin": 0,
+  "role_zh": "微電影",
+  "role_ja": "ショートフィルム",
+  "title_zh": "倫敦時裝週",
+  "title_ja": "ロンドン・ファッションウィーク"
  },
  {
   "slug": "sunset-rollercoaster",
@@ -900,7 +984,13 @@
   ],
   "process": [],
   "tier": "index",
-  "pin": 0
+  "pin": 0,
+  "role_zh": "演唱會主視覺",
+  "role_ja": "コンサートキービジュアル",
+  "title_zh": "颱風騎士 演唱會",
+  "title_ja": "颱風騎士 コンサート",
+  "client_zh": "落日飛車",
+  "client_ja": "Sunset Rollercoaster"
  },
  {
   "slug": "a-mei-concert",
@@ -919,7 +1009,13 @@
   ],
   "process": [],
   "tier": "index",
-  "pin": 0
+  "pin": 0,
+  "role_zh": "演唱會主視覺",
+  "role_ja": "コンサートキービジュアル",
+  "title_zh": "UTOPIA 演唱會",
+  "title_ja": "UTOPIA コンサート",
+  "client_zh": "張惠妹",
+  "client_ja": "A-Mei（張惠妹）"
  },
  {
   "slug": "shi-shi",
@@ -963,7 +1059,11 @@
   ],
   "process": [],
   "tier": "index",
-  "pin": 0
+  "pin": 0,
+  "role_zh": "專輯視覺",
+  "role_ja": "アルバムビジュアル",
+  "client_zh": "孫盛希",
+  "client_ja": "Shi Shi（孫盛希）"
  },
  {
   "slug": "lcl-music-video",
@@ -983,7 +1083,11 @@
   ],
   "process": [],
   "tier": "index",
-  "pin": 0
+  "pin": 0,
+  "role_zh": "MV CG 設計",
+  "role_ja": "MVのCGデザイン",
+  "client_zh": "許含光",
+  "client_ja": "許含光（LCL）"
  },
  {
   "slug": "aes-wisdom",
@@ -1038,7 +1142,9 @@
   "process": [],
   "tier": "index",
   "cover": "img/AES_07.jpg",
-  "pin": 0
+  "pin": 0,
+  "role_zh": "聯名廣告",
+  "role_ja": "コラボレーションキャンペーン"
  },
  {
   "slug": "gq-asap-lou",
@@ -1057,7 +1163,9 @@
   ],
   "process": [],
   "tier": "index",
-  "pin": 0
+  "pin": 0,
+  "role_zh": "CG 封面",
+  "role_ja": "CGカバー"
  },
  {
   "slug": "a-flight-tie",
@@ -1139,7 +1247,11 @@
   ],
   "tier": "index",
   "cover": "https://i.ytimg.com/vi/3w8tpMhZcSU/hqdefault.jpg",
-  "pin": 0
+  "pin": 0,
+  "role_zh": "城市美術指導、CG、運鏡設計",
+  "role_ja": "都市のアートディレクション・CG・カメラワーク",
+  "client_zh": "第 54 屆金鐘獎",
+  "client_ja": "第54回 金鐘奨"
  },
  {
   "slug": "black-out",
@@ -1170,7 +1282,13 @@
   ],
   "process": [],
   "tier": "index",
-  "pin": 0
+  "pin": 0,
+  "role_zh": "片頭、城市規劃",
+  "role_ja": "タイトルデザイン・都市プランニング",
+  "title_zh": "Black Out 展覽",
+  "title_ja": "Black Out 展覧会",
+  "client_zh": "Black Out 展覽",
+  "client_ja": "Black Out 展覧会"
  },
  {
   "slug": "portal",
@@ -1189,7 +1307,11 @@
   ],
   "process": [],
   "tier": "index",
-  "pin": 0
+  "pin": 0,
+  "role_zh": "3D 主視覺",
+  "role_ja": "3Dキービジュアル",
+  "client_zh": "渣泥 zani",
+  "client_ja": "zani"
  },
  {
   "slug": "golden-indie-chang-yee",
@@ -1242,7 +1364,13 @@
   "process": [],
   "tier": "index",
   "cover": "img/GIMA_E4NF_03.jpg",
-  "pin": 0
+  "pin": 0,
+  "role_zh": "線上宣傳影片",
+  "role_ja": "オンラインキャンペーン映像",
+  "title_zh": "金音創作獎",
+  "title_ja": "金音創作賞",
+  "client_zh": "金音創作獎 × 張藝",
+  "client_ja": "金音創作賞 × Chang Yee"
  },
  {
   "slug": "nilmance-fw19",
@@ -1442,7 +1570,9 @@
    }
   ],
   "tier": "index",
-  "pin": 4
+  "pin": 4,
+  "role_zh": "季度視覺形象",
+  "role_ja": "シーズンビジュアル"
  },
  {
   "slug": "professor-e-ss18",
@@ -1543,7 +1673,9 @@
    "zoom": 100,
    "pos": "7.4% 50%"
   },
-  "pin": 1
+  "pin": 1,
+  "role_zh": "季度視覺形象",
+  "role_ja": "シーズンビジュアル"
  },
  {
   "slug": "professor-e-aw18",
@@ -1713,7 +1845,9 @@
    }
   ],
   "tier": "index",
-  "pin": 0
+  "pin": 0,
+  "role_zh": "季度視覺形象",
+  "role_ja": "シーズンビジュアル"
  },
  {
   "slug": "professor-e-ss19",
@@ -1732,7 +1866,9 @@
   ],
   "process": [],
   "tier": "index",
-  "pin": 0
+  "pin": 0,
+  "role_zh": "季度視覺形象",
+  "role_ja": "シーズンビジュアル"
  },
  {
   "slug": "plant-lab-s3",
@@ -1778,7 +1914,13 @@
   "process": [],
   "tier": "index",
   "cover": "img/PLANT3_05.jpg",
-  "pin": 0
+  "pin": 0,
+  "role_zh": "片頭",
+  "role_ja": "タイトルデザイン",
+  "title_zh": "植不起來實驗室 第三季",
+  "title_ja": "植不起來實驗室 シーズン3",
+  "client_zh": "植不起來實驗室",
+  "client_ja": "植不起來實驗室"
  },
  {
   "slug": "no-545",
@@ -1797,7 +1939,11 @@
   ],
   "process": [],
   "tier": "personal",
-  "pin": 0
+  "pin": 0,
+  "role_zh": "個人作品",
+  "role_ja": "パーソナルワーク",
+  "client_zh": "個人作品",
+  "client_ja": "パーソナル"
  },
  {
   "slug": "no-537",
@@ -1841,7 +1987,11 @@
   ],
   "process": [],
   "tier": "personal",
-  "pin": 0
+  "pin": 0,
+  "role_zh": "個人作品",
+  "role_ja": "パーソナルワーク",
+  "client_zh": "個人作品",
+  "client_ja": "パーソナル"
  },
  {
   "slug": "no-527",
@@ -1871,7 +2021,11 @@
   "process": [],
   "tier": "personal",
   "cover": "img/P527_02.jpg",
-  "pin": 0
+  "pin": 0,
+  "role_zh": "個人作品",
+  "role_ja": "パーソナルワーク",
+  "client_zh": "個人作品",
+  "client_ja": "パーソナル"
  },
  {
   "slug": "no-524",
@@ -1920,7 +2074,11 @@
   ],
   "process": [],
   "tier": "personal",
-  "pin": 0
+  "pin": 0,
+  "role_zh": "個人作品",
+  "role_ja": "パーソナルワーク",
+  "client_zh": "個人作品",
+  "client_ja": "パーソナル"
  },
  {
   "slug": "no-523",
@@ -1939,7 +2097,11 @@
   ],
   "process": [],
   "tier": "personal",
-  "pin": 0
+  "pin": 0,
+  "role_zh": "個人作品",
+  "role_ja": "パーソナルワーク",
+  "client_zh": "個人作品",
+  "client_ja": "パーソナル"
  },
  {
   "slug": "no-521",
@@ -1958,7 +2120,11 @@
   ],
   "process": [],
   "tier": "personal",
-  "pin": 0
+  "pin": 0,
+  "role_zh": "個人作品",
+  "role_ja": "パーソナルワーク",
+  "client_zh": "個人作品",
+  "client_ja": "パーソナル"
  },
  {
   "slug": "no-516",
@@ -1988,7 +2154,11 @@
   "process": [],
   "tier": "personal",
   "cover": "img/P516_02.jpg",
-  "pin": 0
+  "pin": 0,
+  "role_zh": "個人作品",
+  "role_ja": "パーソナルワーク",
+  "client_zh": "個人作品",
+  "client_ja": "パーソナル"
  },
  {
   "slug": "no-507",
@@ -2032,7 +2202,11 @@
   ],
   "process": [],
   "tier": "personal",
-  "pin": 0
+  "pin": 0,
+  "role_zh": "個人作品",
+  "role_ja": "パーソナルワーク",
+  "client_zh": "個人作品",
+  "client_ja": "パーソナル"
  },
  {
   "slug": "no-481",
@@ -2051,7 +2225,11 @@
   ],
   "process": [],
   "tier": "personal",
-  "pin": 0
+  "pin": 0,
+  "role_zh": "個人作品",
+  "role_ja": "パーソナルワーク",
+  "client_zh": "個人作品",
+  "client_ja": "パーソナル"
  },
  {
   "slug": "no-429",
@@ -2070,7 +2248,11 @@
   ],
   "process": [],
   "tier": "personal",
-  "pin": 0
+  "pin": 0,
+  "role_zh": "個人作品",
+  "role_ja": "パーソナルワーク",
+  "client_zh": "個人作品",
+  "client_ja": "パーソナル"
  },
  {
   "slug": "no-439",
@@ -2111,7 +2293,11 @@
   "process": [],
   "tier": "personal",
   "cover": "img/P439_04.jpg",
-  "pin": 0
+  "pin": 0,
+  "role_zh": "個人作品",
+  "role_ja": "パーソナルワーク",
+  "client_zh": "個人作品",
+  "client_ja": "パーソナル"
  },
  {
   "slug": "no-433",
@@ -2130,7 +2316,11 @@
   ],
   "process": [],
   "tier": "personal",
-  "pin": 0
+  "pin": 0,
+  "role_zh": "個人作品",
+  "role_ja": "パーソナルワーク",
+  "client_zh": "個人作品",
+  "client_ja": "パーソナル"
  },
  {
   "slug": "no-378",
@@ -2149,7 +2339,11 @@
   ],
   "process": [],
   "tier": "personal",
-  "pin": 0
+  "pin": 0,
+  "role_zh": "個人作品",
+  "role_ja": "パーソナルワーク",
+  "client_zh": "個人作品",
+  "client_ja": "パーソナル"
  },
  {
   "slug": "no-296",
@@ -2199,7 +2393,11 @@
   "process": [],
   "tier": "personal",
   "cover": "img/X296_02.jpg",
-  "pin": 0
+  "pin": 0,
+  "role_zh": "個人作品",
+  "role_ja": "パーソナルワーク",
+  "client_zh": "個人作品",
+  "client_ja": "パーソナル"
  },
  {
   "slug": "netflix-had-i-not-seen-the-sun",
@@ -2212,7 +2410,11 @@
   "media": [],
   "process": [],
   "tier": "index",
-  "pin": 0
+  "pin": 0,
+  "role_zh": "影集片頭",
+  "role_ja": "タイトルシークエンス",
+  "title_zh": "如果我不曾見過太陽 第二部",
+  "title_ja": "Had I Not Seen the Sun Part 2"
  },
  {
   "slug": "juksyplus-yoasobi",
@@ -2225,7 +2427,9 @@
   "media": [],
   "process": [],
   "tier": "index",
-  "pin": 0
+  "pin": 0,
+  "role_zh": "CG 攝影",
+  "role_ja": "CGフォト"
  },
  {
   "slug": "kathor-take-me-down",
@@ -2245,7 +2449,9 @@
   ],
   "process": [],
   "tier": "index",
-  "pin": 0
+  "pin": 0,
+  "role_zh": "MV 腳本與概念",
+  "role_ja": "MVの脚本とコンセプト"
  },
  {
   "slug": "enno-cheng-tour-poster",
@@ -2258,7 +2464,13 @@
   "media": [],
   "process": [],
   "tier": "index",
-  "pin": 0
+  "pin": 0,
+  "role_zh": "巡迴演唱會海報",
+  "role_ja": "ツアーポスター",
+  "title_zh": "金黃色三部曲 最終章巡迴",
+  "title_ja": "金黃色三部曲 ファイナルツアー",
+  "client_zh": "鄭宜農",
+  "client_ja": "Enno Cheng（鄭宜農）"
  },
  {
   "slug": "chang-yee-shu-uemura",
@@ -2317,7 +2529,11 @@
   ],
   "process": [],
   "tier": "index",
-  "pin": 0
+  "pin": 0,
+  "role_zh": "聯名廣告",
+  "role_ja": "コラボレーションキャンペーン",
+  "title_zh": "張藝 × shu uemura",
+  "title_ja": "Chang Yee × シュウ ウエムラ"
  },
  {
   "slug": "aww-tokyo-studio-chizu",
@@ -2330,7 +2546,11 @@
   "media": [],
   "process": [],
   "tier": "index",
-  "pin": 0
+  "pin": 0,
+  "role_zh": "聯名廣告",
+  "role_ja": "コラボレーションキャンペーン",
+  "title_zh": "AWW TOKYO × スタジオ地図",
+  "title_ja": "AWW TOKYO × スタジオ地図"
  },
  {
   "slug": "msi-ge76-raider",
@@ -2343,7 +2563,9 @@
   "media": [],
   "process": [],
   "tier": "index",
-  "pin": 0
+  "pin": 0,
+  "role_zh": "3D 宣傳視覺",
+  "role_ja": "3Dプロモーションビジュアル"
  },
  {
   "slug": "bazaar-man-china-2020-06",
@@ -2356,7 +2578,13 @@
   "media": [],
   "process": [],
   "tier": "index",
-  "pin": 0
+  "pin": 0,
+  "role_zh": "封面",
+  "role_ja": "表紙",
+  "title_zh": "BAZAAR MAN 中國版 2020 年 6 月",
+  "title_ja": "BAZAAR MAN China 2020年6月号",
+  "client_zh": "BAZAAR MAN 中國版",
+  "client_ja": "BAZAAR MAN China"
  },
  {
   "slug": "professor-e-tokyo-jesus",
@@ -2369,7 +2597,9 @@
   "media": [],
   "process": [],
   "tier": "index",
-  "pin": 0
+  "pin": 0,
+  "role_zh": "視覺",
+  "role_ja": "ビジュアル"
  },
  {
   "slug": "ysl-2019-11",
@@ -2382,7 +2612,11 @@
   "media": [],
   "process": [],
   "tier": "index",
-  "pin": 0
+  "pin": 0,
+  "role_zh": "雜誌視覺",
+  "role_ja": "誌面ビジュアル",
+  "title_zh": "Yves Saint Laurent 2019 年 11 月",
+  "title_ja": "Yves Saint Laurent 2019年11月"
  },
  {
   "slug": "asus-zenfone-max-pro-m2",
@@ -2395,7 +2629,9 @@
   "media": [],
   "process": [],
   "tier": "index",
-  "pin": 0
+  "pin": 0,
+  "role_zh": "3D 美術",
+  "role_ja": "3Dアーティスト"
  },
  {
   "slug": "milkx-metallic-cny",
@@ -2408,6 +2644,12 @@
   "media": [],
   "process": [],
   "tier": "index",
-  "pin": 0
+  "pin": 0,
+  "role_zh": "",
+  "role_ja": "",
+  "title_zh": "金屬新年 2.0",
+  "title_ja": "メタリック・チャイニーズ・ニューイヤー 2.0",
+  "client_zh": "MilkX 台灣",
+  "client_ja": "MilkX Taiwan"
  }
 ]
