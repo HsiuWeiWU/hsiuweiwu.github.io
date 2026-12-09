@@ -106,7 +106,7 @@ body.scrolled .bar::before{opacity:.94}
 @keyframes tileIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 .grid{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:var(--gapy,64px) var(--gapx,26px);align-items:start}
 .tile{display:block;contain:layout paint style}
-.t-img{position:relative;overflow:hidden;will-change:transform;aspect-ratio:var(--ratio);background:var(--tilebg)}
+.t-img{position:relative;overflow:hidden;aspect-ratio:var(--ratio);background:var(--tilebg)}
 body.r-orig .t-img{aspect-ratio:auto}
 .t-img img{width:100%;height:100%;object-fit:cover;filter:blur(var(--blur,16px)) grayscale(var(--gray,1));transform:scale(1.14);transition:filter .7s ease,transform .9s ease}
 body.r-orig .t-img img{height:auto}
@@ -257,8 +257,8 @@ body[data-spine=rotated] .side[data-side=personal].mini .s-title{transform:none}
 .tile:hover .t-img:not(.fit) img,.tile:focus-visible .t-img:not(.fit) img,.tile.clear .t-img:not(.fit) img{transform:scale(var(--tz,1))}
 .t-img.fit{background:transparent}
 .t-img.fit::after{display:none}
-.t-img.fit img{object-fit:contain;transform:scale(var(--tsz,1));filter:blur(var(--blur,16px)) grayscale(var(--gray,1)) opacity(calc(1 - var(--veil,.34) * .6))}
-.tile:hover .t-img.fit img,.tile:focus-visible .t-img.fit img,.tile.clear .t-img.fit img{transform:scale(var(--tsz,1));filter:none}
+.t-img.fit img{object-fit:contain;transform:scale(var(--tsz,1));filter:blur(var(--blur,16px)) grayscale(var(--gray,1));opacity:calc(1 - var(--veil,.34) * .6);transition:filter .7s ease,transform .9s ease,opacity .7s ease}
+.tile:hover .t-img.fit img,.tile:focus-visible .t-img.fit img,.tile.clear .t-img.fit img{transform:scale(var(--tsz,1));filter:none;opacity:1}
 
 
 /* chosen typefaces: headings and body text can differ */

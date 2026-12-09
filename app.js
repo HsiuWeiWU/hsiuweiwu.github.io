@@ -48,6 +48,9 @@
   // ---------- covers & order ----------
   const thumbOf = m => (m && (m.poster || m.src)) || "";
   const items = p => [...p.media, ...p.process];
+  // small copies for thumbnails (img/t/), so browsers never hold dozens of full-size pictures at once; falls back to the original
+  const small = u => (u && u.startsWith("img/") && !u.startsWith("img/t/")) ? "img/t/" + u.slice(4).replace(/\.(png|jpeg)$/i, ".jpg") : u;
+  const thumbImg = (u, a = {}) => el("img", { ...a, src: small(u), onerror: e => { const im = e.target; if (im.src.includes("/img/t/")) im.src = u; } });
   function coverItem(p) {
     const c = st.covers[p.slug];
     return (c && items(p).find(m => thumbOf(m) === c || m.src === c)) || p.media.find(m => !m.yt) || p.media[0] || p.process[0];
@@ -218,7 +221,7 @@
           // a series with no pictures yet: a quiet text block in place of the image
           ? el("div", { class: "t-img t-empty" }, el("span", { text: p.client || p.title }))
           : el("div", { class: tileLook(p.slug).cls, style: tileLook(p.slug).style },
-            el("img", { src: coverThumb(p), alt: "", loading: i < 12 ? "eager" : "lazy", decoding: "async" })),
+            thumbImg(coverThumb(p), { alt: "", loading: i < 12 ? "eager" : "lazy", decoding: "async" })),
         el("div", { class: "t-cap cat-lbl" }, p.tier === "personal" ? "No. " + p.title : p.title))));
   }
   function renderGrid() {
@@ -511,7 +514,7 @@
       list.forEach((x, k) => {
         if (x.proc && (k === 0 || !list[k - 1].proc)) strip.push(el("li", { class: "sep" }, t("process")));
         strip.push(el("li", {}, el("button", { type: "button", "aria-label": `Image ${k + 1} of ${total}${x.proc ? ", process" : ""}`, onclick: () => go(k + 1) },
-          el("img", { src: thumbOf(x.m), alt: "", loading: k < 16 ? "eager" : "lazy" }),
+          thumbImg(thumbOf(x.m), { alt: "", loading: k < 16 ? "eager" : "lazy" }),
           x.m.v || x.m.yt ? el("span", { class: "tag", text: t("film") }) : null)));
       });
       $("#srStrip").replaceChildren(...strip);
@@ -588,7 +591,7 @@
     const list = seq(p);
     $("#ixStrip").replaceChildren(...list.map((x, k) => {
       const link = el("a", { href: `#s-${p.slug}-${k + 1}`, "aria-label": `${p.title}, image ${k + 1}`, class: thumbOf(x.m) === coverThumb(p) ? "on" : "" },
-        el("img", { src: thumbOf(x.m), alt: "", loading: "lazy", decoding: "async" }),
+        thumbImg(thumbOf(x.m), { alt: "", loading: "lazy", decoding: "async" }),
         x.m.v || x.m.yt ? el("span", { class: "tag", text: t("film") }) : null);
       const show = () => { setMain(thumbOf(x.m)); document.querySelectorAll("#ixStrip a.on").forEach(n => n.classList.remove("on")); link.classList.add("on"); };
       link.addEventListener("mouseenter", show); link.addEventListener("focus", show);

@@ -66,7 +66,7 @@
           el("li", { text: "按 Generate token，把那串 github_pat_ 開頭的文字貼在下面。" })),
         oIn, rIn, tIn, err,
         el("div", { class: "gh-row" },
-          el("button", { type: "button", text: "取消", onclick: () => { m.remove(); sessionStorage.removeItem("pf-edit"); resolve(false); } }),
+          el("button", { type: "button", text: "取消", onclick: () => { m.remove(); sessionStorage.removeItem("pf-edit"); history.replaceState(null, "", location.pathname + location.hash); resolve(false); } }),
           el("button", { type: "button", class: "pri", text: "連接", onclick: async () => {
             owner = oIn.value.trim(); repo = rIn.value.trim(); token = tIn.value.trim();
             err.textContent = "檢查中…";
