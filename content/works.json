@@ -293,7 +293,7 @@
    "pos": "50% 50%"
   },
   "pin": 0,
-  "role_zh": "季度視覺形象",
+  "role_zh": "季節形象視覺",
   "role_ja": "シーズンビジュアル",
   "order": 2
  },
@@ -525,7 +525,7 @@
   "client": "VOGUE Taiwan",
   "year": "2021",
   "cat": "Editorial",
-  "role": "3D interior pages, 25th anniversary",
+  "role": "3D editorial pages, 25th anniversary issue",
   "desc": "",
   "media": [
    {
@@ -544,7 +544,7 @@
   "cover": "img/VO2101_02.jpg",
   "pin": 0,
   "role_zh": "25 週年企劃 3D 內頁",
-  "role_ja": "25周年企画 3D中面ページ",
+  "role_ja": "25周年記念号 誌面の3Dビジュアル",
   "title_zh": "VOGUE 台灣版 2021 年 1 月",
   "title_ja": "VOGUE Taiwan 2021年1月号",
   "client_zh": "VOGUE 台灣版",
@@ -719,7 +719,7 @@
   "process": [],
   "tier": "index",
   "pin": 0,
-  "role_zh": "季度視覺形象",
+  "role_zh": "季節形象視覺",
   "role_ja": "シーズンビジュアル",
   "order": 4
  },
@@ -746,7 +746,7 @@
   "process": [],
   "tier": "index",
   "pin": 0,
-  "role_zh": "季度視覺形象",
+  "role_zh": "季節形象視覺",
   "role_ja": "シーズンビジュアル",
   "cover": "img/PE_20SS_02.jpg",
   "order": 22
@@ -807,7 +807,7 @@
   "client": "VOGUE Taiwan",
   "year": "2020",
   "cat": "Editorial",
-  "role": "Microcinema, issue 284",
+  "role": "Short film, issue 284",
   "desc": "",
   "media": [
    {
@@ -971,7 +971,7 @@
   "client": "Jamie Wei Huang",
   "year": "2020",
   "cat": "Fashion",
-  "role": "Microcinema",
+  "role": "Short film",
   "desc": "",
   "media": [
    {
@@ -1208,7 +1208,7 @@
   "client": "54th Golden Bell Awards",
   "year": "2019",
   "cat": "Broadcast",
-  "role": "City art direction, CG, camera design",
+  "role": "Cityscape art direction, CG, camera movement",
   "desc": "",
   "media": [
    {
@@ -1284,7 +1284,7 @@
   "cover": "https://i.ytimg.com/vi/3w8tpMhZcSU/hqdefault.jpg",
   "pin": 0,
   "role_zh": "城市美術指導、CG、運鏡設計",
-  "role_ja": "都市のアートディレクション・CG・カメラワーク",
+  "role_ja": "都市景観のアートディレクション・CG・カメラワーク",
   "client_zh": "第 54 屆金鐘獎",
   "client_ja": "第54回 金鐘奨",
   "order": 31
@@ -1610,7 +1610,7 @@
   ],
   "tier": "index",
   "pin": 4,
-  "role_zh": "季度視覺形象",
+  "role_zh": "季節形象視覺",
   "role_ja": "シーズンビジュアル",
   "order": 0
  },
@@ -1714,7 +1714,7 @@
    "pos": "7.4% 50%"
   },
   "pin": 1,
-  "role_zh": "季度視覺形象",
+  "role_zh": "季節形象視覺",
   "role_ja": "シーズンビジュアル",
   "order": 0
  },
@@ -1887,7 +1887,7 @@
   ],
   "tier": "index",
   "pin": 0,
-  "role_zh": "季度視覺形象",
+  "role_zh": "季節形象視覺",
   "role_ja": "シーズンビジュアル",
   "order": 3
  },
@@ -1909,7 +1909,7 @@
   "process": [],
   "tier": "index",
   "pin": 0,
-  "role_zh": "季度視覺形象",
+  "role_zh": "季節形象視覺",
   "role_ja": "シーズンビジュアル",
   "order": 34
  },
@@ -2614,7 +2614,7 @@
   "pin": 0,
   "role_zh": "聯名廣告",
   "role_ja": "コラボレーションキャンペーン",
-  "title_zh": "AWW TOKYO × スタジオ地図",
+  "title_zh": "AWW TOKYO × 地圖工作室",
   "title_ja": "AWW TOKYO × スタジオ地図",
   "order": 38
  },
@@ -2694,14 +2694,14 @@
   "client": "ASUS",
   "year": "2018",
   "cat": "Campaign",
-  "role": "3D artist",
+  "role": "3D art",
   "desc": "",
   "media": [],
   "process": [],
   "tier": "index",
   "pin": 0,
   "role_zh": "3D 美術",
-  "role_ja": "3Dアーティスト",
+  "role_ja": "3D制作",
   "order": 43
  },
  {
