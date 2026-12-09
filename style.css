@@ -255,10 +255,11 @@ body[data-spine=rotated] .side[data-side=personal].mini .s-title{transform:none}
 /* zoom into the chosen part: scaling around the same point keeps that part in the frame */
 .t-img:not(.fit) img{transform-origin:var(--tpos,50% 50%);transform:scale(calc(1.14 * var(--tz,1)))}
 .tile:hover .t-img:not(.fit) img,.tile:focus-visible .t-img:not(.fit) img,.tile.clear .t-img:not(.fit) img{transform:scale(var(--tz,1))}
-.t-img.fit{background:transparent}
+.t-img.fit{background:transparent;opacity:calc(1 - var(--veil,.34) * .6);transition:opacity .7s ease}
+.tile:hover .t-img.fit,.tile:focus-visible .t-img.fit,.tile.clear .t-img.fit{opacity:1}
 .t-img.fit::after{display:none}
-.t-img.fit img{object-fit:contain;transform:scale(var(--tsz,1));filter:blur(var(--blur,16px)) grayscale(var(--gray,1));opacity:calc(1 - var(--veil,.34) * .6);transition:filter .7s ease,transform .9s ease,opacity .7s ease}
-.tile:hover .t-img.fit img,.tile:focus-visible .t-img.fit img,.tile.clear .t-img.fit img{transform:scale(var(--tsz,1));filter:none;opacity:1}
+.t-img.fit img{object-fit:contain;transform:scale(var(--tsz,1));filter:blur(var(--blur,16px)) grayscale(var(--gray,1))}
+.tile:hover .t-img.fit img,.tile:focus-visible .t-img.fit img,.tile.clear .t-img.fit img{transform:scale(var(--tsz,1));filter:none}
 
 
 /* chosen typefaces: headings and body text can differ */
