@@ -200,7 +200,9 @@
     r.setProperty("--cols", phone ? 2 : tab ? Math.min(L.cols, 5) : L.cols);
     r.setProperty("--gapx", (phone ? Math.min(L.gapx, 12) : L.gapx) + "px");
     r.setProperty("--gapy", (phone ? Math.min(L.gapy, 40) : L.gapy) + "px");
-    r.setProperty("--blur", L.blur + "px"); r.setProperty("--gray", L.gray / 100); r.setProperty("--veil", L.veil / 100);
+    r.setProperty("--blur", L.blur + "px"); r.setProperty("--gray", L.gray / 100);
+    // Safari draws a picture blank under blur(0px), so leave the blur out entirely when it is off
+    r.setProperty("--tfilt", [L.blur > 0 ? `blur(${L.blur}px)` : "", L.gray > 0 ? `grayscale(${L.gray / 100})` : ""].join(" ").trim() || "none"); r.setProperty("--veil", L.veil / 100);
     document.body.classList.toggle("r-orig", st.ratio === "orig");
     if (st.ratio !== "orig") document.documentElement.style.setProperty("--ratio", st.ratio);
   }
