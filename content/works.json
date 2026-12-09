@@ -5,7 +5,7 @@
   "client": "OVDS",
   "year": "2024",
   "cat": "Campaign",
-  "role": "3D film",
+  "role": "Motion cover — co-concept & production",
   "desc": "",
   "media": [
    {
@@ -38,8 +38,8 @@
   "process": [],
   "tier": "index",
   "pin": 0,
-  "role_zh": "3D 影片",
-  "role_ja": "3D映像",
+  "role_zh": "動態封面（共同概念與製作）",
+  "role_ja": "モーションカバー（共同コンセプト・制作）",
   "order": 18
  },
  {
@@ -48,7 +48,7 @@
   "client": "PONY5IBE",
   "year": "2023",
   "cat": "Music",
-  "role": "Album cover CG",
+  "role": "3D visual production",
   "desc": "",
   "media": [
    {
@@ -82,8 +82,8 @@
    "pos": "50% 50%"
   },
   "pin": 0,
-  "role_zh": "專輯封面 CG",
-  "role_ja": "アルバムカバーCG",
+  "role_zh": "3D 視覺製作",
+  "role_ja": "3Dビジュアル制作",
   "order": 12
  },
  {
@@ -92,7 +92,7 @@
   "client": "VIETTI",
   "year": "2022",
   "cat": "Campaign",
-  "role": "Store campaign film",
+  "role": "Promo visual — co-concept & production",
   "desc": "",
   "media": [
    {
@@ -132,8 +132,8 @@
    "pos": "50% 50%"
   },
   "pin": 0,
-  "role_zh": "門市廣告影片",
-  "role_ja": "店舗キャンペーン映像",
+  "role_zh": "宣傳視覺（共同概念與製作）",
+  "role_ja": "プロモーションビジュアル（共同コンセプト・制作）",
   "title_zh": "VIETTI 瑞士分店",
   "title_ja": "VIETTI スイス店",
   "order": 5
@@ -144,7 +144,7 @@
   "client": "Yellow 黃宣",
   "year": "2022",
   "cat": "Music",
-  "role": "Vinyl back cover",
+  "role": "Vinyl back cover CG",
   "desc": "",
   "media": [
    {
@@ -182,8 +182,8 @@
    "pos": "50% 50%"
   },
   "pin": 0,
-  "role_zh": "黑膠唱片封底",
-  "role_ja": "レコード裏ジャケット",
+  "role_zh": "黑膠封底 CG",
+  "role_ja": "レコード裏ジャケットCG",
   "client_zh": "黃宣 Yellow",
   "client_ja": "Yellow（黃宣）",
   "order": 9
@@ -194,7 +194,7 @@
   "client": "The Crane",
   "year": "2022",
   "cat": "Music",
-  "role": "Album promotional design",
+  "role": "Promo visual — co-concept & design",
   "desc": "",
   "media": [
    {
@@ -212,8 +212,8 @@
   "tier": "index",
   "cover": "img/CRANE_02.jpg",
   "pin": 0,
-  "role_zh": "專輯宣傳設計",
-  "role_ja": "アルバムプロモーションデザイン",
+  "role_zh": "宣傳視覺（共同概念與設計）",
+  "role_ja": "プロモーションビジュアル（共同コンセプト・デザイン）",
   "client_zh": "鶴 The Crane",
   "client_ja": "The Crane",
   "order": 14
@@ -224,7 +224,7 @@
   "client": "Professor.E × Levi's®",
   "year": "2022",
   "cat": "Fashion",
-  "role": "Key visual",
+  "role": "Key visual — concept & design",
   "desc": "",
   "media": [
    {
@@ -248,17 +248,17 @@
    "pos": "50% 50%"
   },
   "pin": 0,
-  "role_zh": "主視覺",
-  "role_ja": "キービジュアル",
+  "role_zh": "主視覺（概念與設計）",
+  "role_ja": "キービジュアル（コンセプト・デザイン）",
   "order": 1
  },
  {
   "slug": "professor-e-fw21",
-  "title": "Professor.E FW21",
+  "title": "Professor.E AW21",
   "client": "Professor.E",
   "year": "2021",
   "cat": "Fashion",
-  "role": "Seasonal visual identity",
+  "role": "Key visual — concept & design",
   "desc": "",
   "media": [
    {
@@ -293,8 +293,8 @@
    "pos": "50% 50%"
   },
   "pin": 0,
-  "role_zh": "季節形象視覺",
-  "role_ja": "シーズンビジュアル",
+  "role_zh": "主視覺（概念與設計）",
+  "role_ja": "キービジュアル（コンセプト・デザイン）",
   "order": 2
  },
  {
@@ -303,7 +303,7 @@
   "client": "Golden Melody Awards",
   "year": "2021",
   "cat": "Broadcast",
-  "role": "Teaser key visual",
+  "role": "Teaser visual — concept & design",
   "desc": "",
   "media": [
    {
@@ -427,8 +427,8 @@
   "tier": "index",
   "cover": "img/GMA32_02.jpg",
   "pin": 5,
-  "role_zh": "前導主視覺",
-  "role_ja": "ティザーキービジュアル",
+  "role_zh": "前導視覺（概念與設計）",
+  "role_ja": "ティザービジュアル（コンセプト・デザイン）",
   "title_zh": "第 32 屆金曲獎",
   "title_ja": "第32回 金曲奨",
   "client_zh": "金曲獎",
@@ -437,11 +437,11 @@
  },
  {
   "slug": "elle-taiwan-2021-11",
-  "title": "ELLE Taiwan, Nov 2021",
+  "title": "ELLE Taiwan, Nov 2021: 9m88 × ØZI",
   "client": "ELLE Taiwan",
   "year": "2021",
   "cat": "Editorial",
-  "role": "3D visual identity for cover and layout",
+  "role": "Cover & editorial CGI backgrounds",
   "desc": "",
   "media": [
    {
@@ -464,10 +464,10 @@
   "tier": "index",
   "cover": "img/ELLE_02.jpg",
   "pin": 0,
-  "role_zh": "封面與版面 3D 視覺",
-  "role_ja": "表紙とレイアウトの3Dビジュアル",
-  "title_zh": "ELLE 台灣版 2021 年 11 月",
-  "title_ja": "ELLE Taiwan 2021年11月号",
+  "role_zh": "封面與內頁 CGI 背景",
+  "role_ja": "表紙・誌面のCGI背景",
+  "title_zh": "ELLE 台灣版 2021 年 11 月：9m88 × ØZI",
+  "title_ja": "ELLE Taiwan 2021年11月号 9m88 × ØZI",
   "client_zh": "ELLE 台灣版",
   "client_ja": "ELLE Taiwan",
   "order": 6
@@ -478,7 +478,7 @@
   "client": "Harper's BAZAAR HK",
   "year": "2021",
   "cat": "Editorial",
-  "role": "3D environments",
+  "role": "Editorial CGI backgrounds",
   "desc": "",
   "media": [
    {
@@ -511,8 +511,8 @@
   "tier": "index",
   "cover": "img/HBZ_05.jpg",
   "pin": 0,
-  "role_zh": "3D 場景",
-  "role_ja": "3D空間デザイン",
+  "role_zh": "內頁 CGI 背景",
+  "role_ja": "誌面のCGI背景",
   "title_zh": "Harper's BAZAAR 香港版 2021 年 9 月",
   "title_ja": "Harper's BAZAAR HK 2021年9月号",
   "client_zh": "Harper's BAZAAR 香港版",
@@ -525,7 +525,7 @@
   "client": "VOGUE Taiwan",
   "year": "2021",
   "cat": "Editorial",
-  "role": "3D editorial pages, 25th anniversary issue",
+  "role": "Editorial CGI backgrounds",
   "desc": "",
   "media": [
    {
@@ -543,8 +543,8 @@
   "tier": "index",
   "cover": "img/VO2101_02.jpg",
   "pin": 0,
-  "role_zh": "25 週年企劃 3D 內頁",
-  "role_ja": "25周年記念号 誌面の3Dビジュアル",
+  "role_zh": "內頁 CGI 背景",
+  "role_ja": "誌面のCGI背景",
   "title_zh": "VOGUE 台灣版 2021 年 1 月",
   "title_ja": "VOGUE Taiwan 2021年1月号",
   "client_zh": "VOGUE 台灣版",
@@ -557,7 +557,7 @@
   "client": "TRASH",
   "year": "2021",
   "cat": "Music",
-  "role": "Album cover and layout",
+  "role": "Album cover CGI backgrounds",
   "desc": "",
   "media": [
    {
@@ -569,8 +569,8 @@
   "process": [],
   "tier": "index",
   "pin": 0,
-  "role_zh": "專輯封面與排版",
-  "role_ja": "アルバムカバーとレイアウト",
+  "role_zh": "專輯封面 CGI 背景",
+  "role_ja": "ジャケットのCGI背景",
   "order": 19
  },
  {
@@ -579,7 +579,7 @@
   "client": "胡家誠",
   "year": "2021",
   "cat": "Music",
-  "role": "Album art",
+  "role": "Album visual — concept & production",
   "desc": "",
   "media": [
    {
@@ -611,8 +611,8 @@
   "process": [],
   "tier": "index",
   "pin": 0,
-  "role_zh": "專輯視覺",
-  "role_ja": "アルバムアートワーク",
+  "role_zh": "專輯視覺（概念與製作）",
+  "role_ja": "アルバムビジュアル（コンセプト・制作）",
   "client_zh": "胡家誠",
   "client_ja": "胡家誠（Hu Chia-Cheng）",
   "order": 8
@@ -623,7 +623,7 @@
   "client": "F.I.R.",
   "year": "2021",
   "cat": "Music",
-  "role": "Album art",
+  "role": "Album visual — concept & production",
   "desc": "",
   "media": [
    {
@@ -635,8 +635,8 @@
   "process": [],
   "tier": "index",
   "pin": 0,
-  "role_zh": "專輯視覺",
-  "role_ja": "アルバムアートワーク",
+  "role_zh": "專輯視覺（概念與製作）",
+  "role_ja": "アルバムビジュアル（コンセプト・制作）",
   "client_zh": "飛兒樂團 F.I.R.",
   "client_ja": "F.I.R.",
   "order": 20
@@ -647,7 +647,7 @@
   "client": "MAI",
   "year": "2021",
   "cat": "Music",
-  "role": "3D stage visuals for the music video",
+  "role": "Stage visuals — design & production",
   "desc": "",
   "media": [
    {
@@ -671,17 +671,17 @@
   "tier": "index",
   "cover": "img/MAI_02.jpg",
   "pin": 0,
-  "role_zh": "MV 3D 舞台視覺",
-  "role_ja": "MVの3Dステージビジュアル",
+  "role_zh": "舞台視覺（設計與製作）",
+  "role_ja": "ステージビジュアル（デザイン・制作）",
   "order": 16
  },
  {
   "slug": "jj-lin-cover",
-  "title": "Cover story",
-  "client": "JJ Lin",
+  "title": "JJ Lin cover story",
+  "client": "Rollacoaster Men",
   "year": "",
   "cat": "Editorial",
-  "role": "3D cover visual",
+  "role": "Cover & editorial CGI backgrounds",
   "desc": "",
   "media": [
    {
@@ -693,21 +693,21 @@
   "process": [],
   "tier": "index",
   "pin": 0,
-  "role_zh": "3D 封面視覺",
-  "role_ja": "3Dカバービジュアル",
-  "title_zh": "封面專題",
-  "title_ja": "カバーストーリー",
-  "client_zh": "林俊傑",
-  "client_ja": "JJ Lin（林俊傑）",
+  "role_zh": "封面與內頁 CGI 背景",
+  "role_ja": "表紙・誌面のCGI背景",
+  "title_zh": "林俊傑封面專題",
+  "title_ja": "JJ Lin（林俊傑）カバーストーリー",
+  "client_zh": "Rollacoaster Men",
+  "client_ja": "Rollacoaster Men",
   "order": 21
  },
  {
   "slug": "professor-e-fw20",
-  "title": "Professor.E FW20",
+  "title": "Professor.E AW20",
   "client": "Professor.E",
   "year": "2020",
   "cat": "Fashion",
-  "role": "Seasonal visual identity",
+  "role": "Key visual — concept & design",
   "desc": "",
   "media": [
    {
@@ -719,8 +719,8 @@
   "process": [],
   "tier": "index",
   "pin": 0,
-  "role_zh": "季節形象視覺",
-  "role_ja": "シーズンビジュアル",
+  "role_zh": "主視覺（概念與設計）",
+  "role_ja": "キービジュアル（コンセプト・デザイン）",
   "order": 4
  },
  {
@@ -729,7 +729,7 @@
   "client": "Professor.E",
   "year": "2020",
   "cat": "Fashion",
-  "role": "Seasonal visual identity",
+  "role": "Key visual — concept & design",
   "desc": "",
   "media": [
    {
@@ -746,8 +746,8 @@
   "process": [],
   "tier": "index",
   "pin": 0,
-  "role_zh": "季節形象視覺",
-  "role_ja": "シーズンビジュアル",
+  "role_zh": "主視覺（概念與設計）",
+  "role_ja": "キービジュアル（コンセプト・デザイン）",
   "cover": "img/PE_20SS_02.jpg",
   "order": 22
  },
@@ -757,7 +757,7 @@
   "client": "VOGUE Taiwan",
   "year": "2020",
   "cat": "Editorial",
-  "role": "Magazine covers, issue 284",
+  "role": "Cover CGI backgrounds, issue 284",
   "desc": "",
   "media": [
    {
@@ -795,8 +795,8 @@
   "tier": "index",
   "cover": "img/VO284C_04.jpg",
   "pin": 2,
-  "role_zh": "雜誌封面，第 284 期",
-  "role_ja": "雑誌表紙（284号）",
+  "role_zh": "封面 CGI 背景，第 284 期",
+  "role_ja": "表紙のCGI背景（284号）",
   "client_zh": "VOGUE 台灣版",
   "client_ja": "VOGUE Taiwan",
   "order": 0
@@ -807,7 +807,7 @@
   "client": "VOGUE Taiwan",
   "year": "2020",
   "cat": "Editorial",
-  "role": "Short film, issue 284",
+  "role": "Fashion film — CG team lead (co-concept), issue 284",
   "desc": "",
   "media": [
    {
@@ -907,19 +907,19 @@
    "pos": "50% 50%"
   },
   "pin": 3,
-  "role_zh": "微電影，第 284 期",
-  "role_ja": "ショートフィルム（284号）",
+  "role_zh": "時尚影片（CG 團隊負責人、共同概念），第 284 期",
+  "role_ja": "ファッションフィルム（CGチームリード・共同コンセプト／284号）",
   "client_zh": "VOGUE 台灣版",
   "client_ja": "VOGUE Taiwan",
   "order": 0
  },
  {
   "slug": "milkx-2020-06",
-  "title": "MilkX, Jun 2020",
+  "title": "MilkX, Jun 2020: GUCCI / LV / YSL",
   "client": "MilkX Taiwan",
   "year": "2020",
   "cat": "Editorial",
-  "role": "GUCCI, LOUIS VUITTON and Yves Saint Laurent visuals",
+  "role": "Editorial CGI backgrounds",
   "desc": "",
   "media": [
    {
@@ -957,10 +957,10 @@
   "tier": "index",
   "cover": "img/MILKX_05.jpg",
   "pin": 0,
-  "role_zh": "GUCCI、LOUIS VUITTON、Yves Saint Laurent 視覺",
-  "role_ja": "GUCCI・LOUIS VUITTON・Yves Saint Laurent ビジュアル",
-  "title_zh": "MilkX 2020 年 6 月",
-  "title_ja": "MilkX 2020年6月号",
+  "role_zh": "內頁 CGI 背景",
+  "role_ja": "誌面のCGI背景",
+  "title_zh": "MilkX 2020 年 6 月：GUCCI / LV / YSL",
+  "title_ja": "MilkX 2020年6月号 GUCCI / LV / YSL",
   "client_zh": "MilkX 台灣",
   "client_ja": "MilkX Taiwan",
   "order": 23
@@ -971,7 +971,7 @@
   "client": "Jamie Wei Huang",
   "year": "2020",
   "cat": "Fashion",
-  "role": "Short film",
+  "role": "Fashion film — CG team lead (co-concept)",
   "desc": "",
   "media": [
    {
@@ -984,8 +984,8 @@
   "process": [],
   "tier": "index",
   "pin": 0,
-  "role_zh": "微電影",
-  "role_ja": "ショートフィルム",
+  "role_zh": "時尚影片（CG 團隊負責人、共同概念）",
+  "role_ja": "ファッションフィルム（CGチームリード・共同コンセプト）",
   "title_zh": "倫敦時裝週",
   "title_ja": "ロンドン・ファッションウィーク",
   "tile": {
@@ -1002,7 +1002,7 @@
   "client": "Sunset Rollercoaster",
   "year": "2020",
   "cat": "Music",
-  "role": "Concert key visual",
+  "role": "Key visual CG",
   "desc": "",
   "media": [
    {
@@ -1014,8 +1014,8 @@
   "process": [],
   "tier": "index",
   "pin": 0,
-  "role_zh": "演唱會主視覺",
-  "role_ja": "コンサートキービジュアル",
+  "role_zh": "主視覺 CG",
+  "role_ja": "キービジュアルCG",
   "title_zh": "颱風騎士 演唱會",
   "title_ja": "颱風騎士 コンサート",
   "client_zh": "落日飛車",
@@ -1028,7 +1028,7 @@
   "client": "A-Mei",
   "year": "2020",
   "cat": "Music",
-  "role": "Concert key visual",
+  "role": "Key visual CGI backgrounds",
   "desc": "",
   "media": [
    {
@@ -1040,8 +1040,8 @@
   "process": [],
   "tier": "index",
   "pin": 0,
-  "role_zh": "演唱會主視覺",
-  "role_ja": "コンサートキービジュアル",
+  "role_zh": "主視覺 CGI 背景",
+  "role_ja": "キービジュアルのCGI背景",
   "title_zh": "UTOPIA 演唱會",
   "title_ja": "UTOPIA コンサート",
   "client_zh": "張惠妹",
@@ -1054,7 +1054,7 @@
   "client": "Shi Shi",
   "year": "2020",
   "cat": "Music",
-  "role": "Album visuals",
+  "role": "Album CGI backgrounds",
   "desc": "",
   "media": [
    {
@@ -1091,8 +1091,8 @@
   "process": [],
   "tier": "index",
   "pin": 0,
-  "role_zh": "專輯視覺",
-  "role_ja": "アルバムビジュアル",
+  "role_zh": "專輯 CGI 背景",
+  "role_ja": "アルバムのCGI背景",
   "client_zh": "孫盛希",
   "client_ja": "Shi Shi（孫盛希）",
   "order": 15
@@ -1103,7 +1103,7 @@
   "client": "許含光",
   "year": "2020",
   "cat": "Music",
-  "role": "CG design for the music video",
+  "role": "CG concept & production",
   "desc": "",
   "media": [
    {
@@ -1116,8 +1116,8 @@
   "process": [],
   "tier": "index",
   "pin": 0,
-  "role_zh": "MV CG 設計",
-  "role_ja": "MVのCGデザイン",
+  "role_zh": "CG 概念與製作",
+  "role_ja": "CGコンセプト・制作",
   "client_zh": "許含光",
   "client_ja": "許含光（LCL）",
   "order": 29
@@ -1128,7 +1128,7 @@
   "client": "AES",
   "year": "2020",
   "cat": "Campaign",
-  "role": "Co-branded campaign",
+  "role": "Collab ad — concept & design",
   "desc": "",
   "media": [
    {
@@ -1176,17 +1176,17 @@
   "tier": "index",
   "cover": "img/AES_07.jpg",
   "pin": 0,
-  "role_zh": "聯名廣告",
-  "role_ja": "コラボレーションキャンペーン",
+  "role_zh": "聯名廣告（概念與設計）",
+  "role_ja": "コラボ広告（コンセプト・デザイン）",
   "order": 30
  },
  {
   "slug": "gq-asap-lou",
-  "title": "A$AP Lou",
+  "title": "A$AP Lou: COZY WORLD Interview",
   "client": "GQ",
   "year": "2020",
   "cat": "Editorial",
-  "role": "CG cover",
+  "role": "Cover CGI backgrounds",
   "desc": "",
   "media": [
    {
@@ -1198,8 +1198,8 @@
   "process": [],
   "tier": "index",
   "pin": 0,
-  "role_zh": "CG 封面",
-  "role_ja": "CGカバー",
+  "role_zh": "封面 CGI 背景",
+  "role_ja": "表紙のCGI背景",
   "order": 13
  },
  {
@@ -1208,7 +1208,7 @@
   "client": "54th Golden Bell Awards",
   "year": "2019",
   "cat": "Broadcast",
-  "role": "Cityscape art direction, CG, camera movement",
+  "role": "City design, CG & camera",
   "desc": "",
   "media": [
    {
@@ -1283,8 +1283,8 @@
   "tier": "index",
   "cover": "https://i.ytimg.com/vi/3w8tpMhZcSU/hqdefault.jpg",
   "pin": 0,
-  "role_zh": "城市美術指導、CG、運鏡設計",
-  "role_ja": "都市景観のアートディレクション・CG・カメラワーク",
+  "role_zh": "城市場景設計、CG 與運鏡",
+  "role_ja": "都市景観デザイン・CG・カメラワーク",
   "client_zh": "第 54 屆金鐘獎",
   "client_ja": "第54回 金鐘奨",
   "order": 31
@@ -1292,10 +1292,10 @@
  {
   "slug": "black-out",
   "title": "Black Out",
-  "client": "Black Out Exhibition",
+  "client": "Black Out Design Exhibition",
   "year": "2019",
   "cat": "Exhibition",
-  "role": "Main titles, city planning",
+  "role": "Key visual design",
   "desc": "",
   "media": [
    {
@@ -1319,12 +1319,12 @@
   "process": [],
   "tier": "index",
   "pin": 0,
-  "role_zh": "片頭、城市規劃",
-  "role_ja": "タイトルデザイン・都市プランニング",
-  "title_zh": "Black Out 展覽",
-  "title_ja": "Black Out 展覧会",
-  "client_zh": "Black Out 展覽",
-  "client_ja": "Black Out 展覧会",
+  "role_zh": "主視覺設計",
+  "role_ja": "キービジュアルデザイン",
+  "title_zh": "Black Out 設計展",
+  "title_ja": "Black Out デザイン展",
+  "client_zh": "Black Out 設計展",
+  "client_ja": "Black Out デザイン展",
   "order": 24
  },
  {
@@ -1333,7 +1333,7 @@
   "client": "zani",
   "year": "2019",
   "cat": "Music",
-  "role": "3D key visual",
+  "role": "Single cover — design & production",
   "desc": "",
   "media": [
    {
@@ -1345,8 +1345,8 @@
   "process": [],
   "tier": "index",
   "pin": 0,
-  "role_zh": "3D 主視覺",
-  "role_ja": "3Dキービジュアル",
+  "role_zh": "單曲封面（設計與製作）",
+  "role_ja": "シングルジャケット（デザイン・制作）",
   "client_zh": "渣泥 zani",
   "client_ja": "zani",
   "order": 32
@@ -1357,7 +1357,7 @@
   "client": "Golden Indie Music Awards × Chang Yee",
   "year": "2019",
   "cat": "Campaign",
-  "role": "Online campaign film",
+  "role": "Collab ad — CG concept & production",
   "desc": "",
   "media": [
    {
@@ -1403,8 +1403,8 @@
   "tier": "index",
   "cover": "img/GIMA_E4NF_03.jpg",
   "pin": 0,
-  "role_zh": "線上宣傳影片",
-  "role_ja": "オンラインキャンペーン映像",
+  "role_zh": "聯名廣告（CG 概念與製作）",
+  "role_ja": "コラボ広告（CGコンセプト・制作）",
   "title_zh": "金音創作獎",
   "title_ja": "金音創作賞",
   "client_zh": "金音創作獎 × 張藝",
@@ -1417,7 +1417,7 @@
   "client": "Nilmance",
   "year": "2018",
   "cat": "Fashion",
-  "role": "Seasonal visual identity",
+  "role": "Key visual — concept & design",
   "desc": "",
   "media": [
    {
@@ -1610,8 +1610,8 @@
   ],
   "tier": "index",
   "pin": 4,
-  "role_zh": "季節形象視覺",
-  "role_ja": "シーズンビジュアル",
+  "role_zh": "主視覺（概念與設計）",
+  "role_ja": "キービジュアル（コンセプト・デザイン）",
   "order": 0
  },
  {
@@ -1620,7 +1620,7 @@
   "client": "Professor.E",
   "year": "2018",
   "cat": "Fashion",
-  "role": "Seasonal visual identity",
+  "role": "Key visual — concept & design",
   "desc": "",
   "media": [
    {
@@ -1714,8 +1714,8 @@
    "pos": "7.4% 50%"
   },
   "pin": 1,
-  "role_zh": "季節形象視覺",
-  "role_ja": "シーズンビジュアル",
+  "role_zh": "主視覺（概念與設計）",
+  "role_ja": "キービジュアル（コンセプト・デザイン）",
   "order": 0
  },
  {
@@ -1724,7 +1724,7 @@
   "client": "Professor.E",
   "year": "2018",
   "cat": "Fashion",
-  "role": "Seasonal visual identity",
+  "role": "Key visual — concept & design",
   "desc": "",
   "media": [
    {
@@ -1887,8 +1887,8 @@
   ],
   "tier": "index",
   "pin": 0,
-  "role_zh": "季節形象視覺",
-  "role_ja": "シーズンビジュアル",
+  "role_zh": "主視覺（概念與設計）",
+  "role_ja": "キービジュアル（コンセプト・デザイン）",
   "order": 3
  },
  {
@@ -1897,7 +1897,7 @@
   "client": "Professor.E",
   "year": "2018",
   "cat": "Fashion",
-  "role": "Seasonal visual identity",
+  "role": "Key visual — concept & design",
   "desc": "",
   "media": [
    {
@@ -1909,8 +1909,8 @@
   "process": [],
   "tier": "index",
   "pin": 0,
-  "role_zh": "季節形象視覺",
-  "role_ja": "シーズンビジュアル",
+  "role_zh": "主視覺（概念與設計）",
+  "role_ja": "キービジュアル（コンセプト・デザイン）",
   "order": 34
  },
  {
@@ -1919,7 +1919,7 @@
   "client": "植不起來實驗室",
   "year": "2018",
   "cat": "Broadcast",
-  "role": "Main titles",
+  "role": "Opening animation",
   "desc": "",
   "media": [
    {
@@ -1958,8 +1958,8 @@
   "tier": "index",
   "cover": "img/PLANT3_05.jpg",
   "pin": 0,
-  "role_zh": "片頭",
-  "role_ja": "タイトルデザイン",
+  "role_zh": "片頭動畫",
+  "role_ja": "オープニングアニメーション",
   "title_zh": "植不起來實驗室 第三季",
   "title_ja": "植不起來實驗室 シーズン3",
   "client_zh": "植不起來實驗室",
@@ -2463,33 +2463,35 @@
   "client": "Netflix",
   "year": "2025",
   "cat": "Broadcast",
-  "role": "Title sequence",
+  "role": "Opening titles",
   "desc": "",
   "media": [],
   "process": [],
   "tier": "index",
   "pin": 0,
-  "role_zh": "影集片頭",
-  "role_ja": "タイトルシークエンス",
+  "role_zh": "片頭",
+  "role_ja": "オープニングタイトル",
   "title_zh": "如果我不曾見過太陽 第二部",
   "title_ja": "Had I Not Seen the Sun Part 2",
   "order": 35
  },
  {
   "slug": "juksyplus-yoasobi",
-  "title": "YOASOBI",
+  "title": "YOASOBI feature",
   "client": "JuksyPlus",
   "year": "2024",
   "cat": "Editorial",
-  "role": "CG photography",
+  "role": "Location scan & HDRI",
   "desc": "",
   "media": [],
   "process": [],
   "tier": "index",
   "pin": 0,
-  "role_zh": "CG 攝影",
-  "role_ja": "CGフォト",
-  "order": 36
+  "role_zh": "實景掃描與 HDRI",
+  "role_ja": "ロケーションスキャン・HDRI",
+  "order": 36,
+  "title_zh": "YOASOBI 專題",
+  "title_ja": "YOASOBI特集"
  },
  {
   "slug": "kathor-take-me-down",
@@ -2497,7 +2499,7 @@
   "client": "Kathor",
   "year": "2024",
   "cat": "Music",
-  "role": "Script and concept for the music video",
+  "role": "Script & concept",
   "desc": "",
   "media": [
    {
@@ -2510,8 +2512,8 @@
   "process": [],
   "tier": "index",
   "pin": 0,
-  "role_zh": "MV 腳本與概念",
-  "role_ja": "MVの脚本とコンセプト",
+  "role_zh": "腳本與概念",
+  "role_ja": "脚本・コンセプト",
   "order": 17
  },
  {
@@ -2520,14 +2522,14 @@
   "client": "Enno Cheng",
   "year": "2023",
   "cat": "Music",
-  "role": "Tour poster",
+  "role": "Poster CGI backgrounds",
   "desc": "",
   "media": [],
   "process": [],
   "tier": "index",
   "pin": 0,
-  "role_zh": "巡迴演唱會海報",
-  "role_ja": "ツアーポスター",
+  "role_zh": "海報 CGI 背景",
+  "role_ja": "ポスターのCGI背景",
   "title_zh": "金黃色三部曲 最終章巡迴",
   "title_ja": "金黃色三部曲 ファイナルツアー",
   "client_zh": "鄭宜農",
@@ -2540,7 +2542,7 @@
   "client": "Chang Yee",
   "year": "2023",
   "cat": "Campaign",
-  "role": "Co-branded campaign",
+  "role": "Collab ad — CG concept & design",
   "desc": "",
   "media": [
    {
@@ -2592,8 +2594,8 @@
   "process": [],
   "tier": "index",
   "pin": 0,
-  "role_zh": "聯名廣告",
-  "role_ja": "コラボレーションキャンペーン",
+  "role_zh": "聯名廣告（CG 概念與設計）",
+  "role_ja": "コラボ広告（CGコンセプト・デザイン）",
   "title_zh": "張藝 × shu uemura",
   "title_ja": "Chang Yee × シュウ ウエムラ",
   "client_zh": "張藝",
@@ -2606,14 +2608,14 @@
   "client": "AWW TOKYO",
   "year": "2022",
   "cat": "Campaign",
-  "role": "Co-branded campaign",
+  "role": "Collab ad — concept & design",
   "desc": "",
   "media": [],
   "process": [],
   "tier": "index",
   "pin": 0,
-  "role_zh": "聯名廣告",
-  "role_ja": "コラボレーションキャンペーン",
+  "role_zh": "聯名廣告（概念與設計）",
+  "role_ja": "コラボ広告（コンセプト・デザイン）",
   "title_zh": "AWW TOKYO × 地圖工作室",
   "title_ja": "AWW TOKYO × スタジオ地図",
   "order": 38
@@ -2624,14 +2626,14 @@
   "client": "MSI",
   "year": "2021",
   "cat": "Campaign",
-  "role": "3D promotional visuals",
+  "role": "3D promo — concept & production",
   "desc": "",
   "media": [],
   "process": [],
   "tier": "index",
   "pin": 0,
-  "role_zh": "3D 宣傳視覺",
-  "role_ja": "3Dプロモーションビジュアル",
+  "role_zh": "3D 宣傳（概念與製作）",
+  "role_ja": "3Dプロモーション（コンセプト・制作）",
   "order": 39
  },
  {
@@ -2640,14 +2642,14 @@
   "client": "BAZAAR MAN China",
   "year": "2020",
   "cat": "Editorial",
-  "role": "Cover",
+  "role": "Cover CGI backgrounds",
   "desc": "",
   "media": [],
   "process": [],
   "tier": "index",
   "pin": 0,
-  "role_zh": "封面",
-  "role_ja": "表紙",
+  "role_zh": "封面 CGI 背景",
+  "role_ja": "表紙のCGI背景",
   "title_zh": "BAZAAR MAN 中國版 2020 年 6 月",
   "title_ja": "BAZAAR MAN China 2020年6月号",
   "client_zh": "BAZAAR MAN 中國版",
@@ -2660,14 +2662,14 @@
   "client": "Professor.E",
   "year": "2019",
   "cat": "Fashion",
-  "role": "Visual",
+  "role": "Collab visual — concept & production",
   "desc": "",
   "media": [],
   "process": [],
   "tier": "index",
   "pin": 0,
-  "role_zh": "視覺",
-  "role_ja": "ビジュアル",
+  "role_zh": "聯名視覺（概念與製作）",
+  "role_ja": "コラボビジュアル（コンセプト・制作）",
   "order": 41
  },
  {
@@ -2676,14 +2678,14 @@
   "client": "Yves Saint Laurent",
   "year": "2019",
   "cat": "Editorial",
-  "role": "Magazine visual",
+  "role": "Editorial CGI backgrounds",
   "desc": "",
   "media": [],
   "process": [],
   "tier": "index",
   "pin": 0,
-  "role_zh": "雜誌視覺",
-  "role_ja": "誌面ビジュアル",
+  "role_zh": "內頁 CGI 背景",
+  "role_ja": "誌面のCGI背景",
   "title_zh": "Yves Saint Laurent 2019 年 11 月",
   "title_ja": "Yves Saint Laurent 2019年11月",
   "order": 42
@@ -2694,14 +2696,14 @@
   "client": "ASUS",
   "year": "2018",
   "cat": "Campaign",
-  "role": "3D art",
+  "role": "3D backgrounds",
   "desc": "",
   "media": [],
   "process": [],
   "tier": "index",
   "pin": 0,
-  "role_zh": "3D 美術",
-  "role_ja": "3D制作",
+  "role_zh": "3D 背景",
+  "role_ja": "3D背景",
   "order": 43
  },
  {
@@ -2710,14 +2712,14 @@
   "client": "MilkX Taiwan",
   "year": "2018",
   "cat": "Editorial",
-  "role": "",
+  "role": "Editorial CGI backgrounds",
   "desc": "",
   "media": [],
   "process": [],
   "tier": "index",
   "pin": 0,
-  "role_zh": "",
-  "role_ja": "",
+  "role_zh": "內頁 CGI 背景",
+  "role_ja": "誌面のCGI背景",
   "title_zh": "金屬新年 2.0",
   "title_ja": "メタリック・チャイニーズ・ニューイヤー 2.0",
   "client_zh": "MilkX 台灣",
