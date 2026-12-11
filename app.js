@@ -694,7 +694,7 @@
     if (view === "work") requestAnimationFrame(() => layoutSides(false));
     document.querySelectorAll(".b-nav a").forEach(a => a.toggleAttribute("aria-current", a.dataset.r === view));
     if (view !== "work") { /* keep the colour of the collection last viewed */ }
-    document.title = "Hsiu Wei Wu, 3D Art Director";
+    document.title = "Hsiu Wei Wu, 3D Designer";
     window.scrollTo(0, wasBook && view === "work" ? lastScroll : 0);
   }
 
