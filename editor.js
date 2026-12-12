@@ -109,7 +109,33 @@
   .wf-del{color:#b3261e;border-color:#b3261e!important}
   .wf-msg{color:#8b8b88}
   .cv-note{color:#8b8b88;font-size:11px}
-  .cv-adjp .cv-reset{align-self:flex-start;color:#8b8b88;text-decoration:underline;text-underline-offset:2px}`;
+  .cv-adjp .cv-reset{align-self:flex-start;color:#8b8b88;text-decoration:underline;text-underline-offset:2px}
+  .cv-dock{bottom:70px;right:14px}
+  .cv-toast{bottom:72px}
+  .cv-pin{right:6px;flex-wrap:wrap}
+  .cv-pin button{white-space:nowrap}
+  li:not(:hover) > .cv-pin.on:not(:focus-within) > :not(:first-child){display:none}
+  li.is-hidden .t-img,li.is-hidden .t-cap{opacity:.3}
+  .cv-hid{position:absolute;left:6px;bottom:30px;z-index:3;background:#171717;color:#efefed;font:500 11px ${"Geist"},"Noto Sans TC",sans-serif;padding:3px 7px;border-radius:2px}
+  .cv-pin .cv-del:hover{background:#b3261e}
+  .wf-l3{display:grid;grid-template-columns:110px repeat(3,minmax(0,1fr));gap:6px 10px;align-items:start}
+  .wf-l3 .h{color:#8b8b88;font-size:11px}
+  .wf-l3 label{color:#6b6b68;padding-top:7px}
+  .wf-l3 input,.wf-l3 textarea{font:inherit;padding:6px 8px;border:1px solid #c9c9c5;background:#fff;width:100%}
+  .wf-l3 textarea{min-height:80px;resize:vertical}
+  .wf-l3 input::placeholder,.wf-l3 textarea::placeholder{color:#b3b3ae}
+  .wf-one{display:grid;grid-template-columns:110px 1fr 1fr 1fr;gap:6px 10px;align-items:center}
+  .wf-one label{color:#6b6b68}
+  .wf-one input,.wf-one select{font:inherit;padding:6px 8px;border:1px solid #c9c9c5;background:#fff;width:100%}
+  .wf-media.drop{outline:2px dashed #e2552c;outline-offset:4px}
+  .wf-m[draggable=true]{cursor:grab}
+  .wf-m.dragging{opacity:.3}
+  .wf-m.before{box-shadow:-5px 0 0 -2px #e2552c}
+  .wf-hint{color:#8b8b88;font-size:11.5px}
+  [data-pf-ed]{outline:1px dashed rgba(127,127,127,.5);outline-offset:3px;cursor:text}
+  [data-pf-ed]:focus{outline:1.5px solid #e2552c;background:rgba(226,85,44,.06)}
+  .sr-edbtn{font:500 12px Geist,"Noto Sans TC",sans-serif;padding:6px 12px;border:1px solid currentColor;border-radius:2px;margin-right:12px}
+  @media (max-width:820px){.wf-l3,.wf-one{grid-template-columns:1fr}.wf-l3 .h{display:none}}`;
 
   const RATIOS = [["4/5", "4:5 直"], ["3/4", "3:4 直"], ["2/3", "2:3 直"], ["1/1", "1:1 正方"], ["5/4", "5:4 橫"], ["orig", "原圖比例"]];
 
@@ -128,10 +154,17 @@
       if (h) { if (h.ratio) P.st.ratio = h.ratio; if (Array.isArray(h.pinned)) P.st.pinned = [...h.pinned]; if (Array.isArray(h.order)) P.st.order = [...h.order]; if (h.about) Object.assign(P.st.about, h.about); if (h.look) Object.assign(P.st.look, h.look); }
       P.rerender();
     } catch (e) { /* keep the defaults */ }
-    document.body.append(P.el("button", { type: "button", class: "cv-btn", text: "封面與排序", onclick: open }));
     pinOnTiles();
     addEventListener("error", ev => { const t = document.querySelector(".cv-toast"); if (t) { t.textContent = "出錯了：" + (ev.message || ""); t.classList.add("on"); } });
-    document.body.append(P.el("button", { type: "button", class: "cv-btn cv-btn2", text: "調整版面", "aria-expanded": "false", onclick: e => toggleDock(e.currentTarget) }));
+    if (window.GHEdit) {
+      // live site: everything is reached from the toolbar at the bottom (edit-github.js)
+      Object.assign(window.GHEdit.tools, { ready: true, openWorks: open, toggleLayout: () => toggleDock(null), layoutOpen: () => !!dock, editSite, editWork: (p, fresh) => editWork(p, null, fresh), slugify: t => slugify(t, P.st.all), flash });
+      window.GHEdit.drawBar();
+      seriesEditing();
+    } else {
+      document.body.append(P.el("button", { type: "button", class: "cv-btn", text: "封面與排序", onclick: open }));
+      document.body.append(P.el("button", { type: "button", class: "cv-btn cv-btn2", text: "調整版面", "aria-expanded": "false", onclick: e => toggleDock(e.currentTarget) }));
+    }
   }
 
   let saving = Promise.resolve();
@@ -144,7 +177,7 @@
     const panel = el("div", { class: "cv-panel", role: "dialog", "aria-modal": "true", "aria-label": "編輯首頁" });
     const close = () => { panel.remove(); P.rerender(); };
     panel.append(el("div", { class: "cv-top" },
-      el("div", {}, el("h2", { text: "編輯首頁" }), el("p", { text: "點一張圖設為該系列的封面；在首頁可以直接拖曳縮圖排順序；按「置頂」把系列排到首頁最前面，置頂的系列可以用 ↑ ↓ 調整順序。模糊度、格數和間距在首頁右下角的「調整版面」。每一步都會自動儲存。" })),
+      el("div", {}, el("h2", { text: window.GHEdit ? "作品" : "編輯首頁" }), el("p", { text: window.GHEdit ? "點一張圖設為封面；按「編輯」改文字和圖片。排順序、置頂、裁切也可以直接在首頁的縮圖上做。" : "點一張圖設為該系列的封面；在首頁可以直接拖曳縮圖排順序；按「置頂」把系列排到首頁最前面，置頂的系列可以用 ↑ ↓ 調整順序。模糊度、格數和間距在首頁右下角的「調整版面」。每一步都會自動儲存。" })),
       status, el("div", { class: "cv-topacts" },
         window.GHEdit ? el("button", { type: "button", class: "cv-close cv-ghost", text: "＋ 新增作品", onclick: () => editWork(null, draw) }) : null,
         window.GHEdit ? el("button", { type: "button", class: "cv-close cv-ghost", text: "網站文字", onclick: () => editSite() }) : null,
@@ -168,8 +201,8 @@
         pinned && pi < P.st.pinned.length - 1 ? el("button", { type: "button", "aria-label": "往後", text: "↓", onclick: () => movePin(p, 1) }) : null,
         el("button", { type: "button", class: "cv-reset", text: "封面恢復預設", onclick: () => pick(p, null) }));
       return el("div", { class: "cv-row" },
-        el("div", {}, el("b", { text: p.tier === "personal" ? "No. " + p.title : p.title }), el("span", { class: "sub", text: p.client }), acts,
-          window.GHEdit ? el("button", { type: "button", class: "cv-editw", text: "編輯內容／圖片", onclick: () => editWork(p, draw) }) : null),
+        el("div", {}, el("b", { text: (p.tier === "personal" ? "No. " + p.title : p.title) + (p.hidden ? "（已隱藏）" : "") }), el("span", { class: "sub", text: p.client }), acts,
+          window.GHEdit ? el("button", { type: "button", class: "cv-editw", text: "編輯", onclick: () => editWork(p, draw) }) : null),
         thumbs);
     }
     draw(); panel.append(host);
@@ -237,7 +270,9 @@
           B({ type: "button", "aria-pressed": String(on), text: on ? `置頂 ${i + 1}` : "置頂" }, () => { if (on) s.splice(s.indexOf(slug), 1); else s.push(slug); }),
           on && i > 0 ? B({ type: "button", "aria-label": "往前", text: "←" }, () => swap(-1)) : null,
           on && i < mine.length - 1 ? B({ type: "button", "aria-label": "往後", text: "→" }, () => swap(1)) : null,
-          emptyTile ? null : el("button", { type: "button", class: "cv-adj", text: "調整", "aria-expanded": "false", onclick: ev => { ev.preventDefault(); ev.stopPropagation(); openAdj(li, slug, ev.currentTarget); } }));
+          emptyTile ? null : el("button", { type: "button", class: "cv-adj", text: "裁切", "aria-expanded": "false", onclick: ev => { ev.preventDefault(); ev.stopPropagation(); openAdj(li, slug, ev.currentTarget); } }),
+          ...(window.GHEdit ? tileExtras(slug, say) : []));
+        if (li.classList.contains("is-hidden") && !li.querySelector(".cv-hid")) li.append(el("span", { class: "cv-hid", text: "已隱藏，訪客看不到" }));
         li.append(box);
         li.draggable = true; li.querySelectorAll("img,a").forEach(n => (n.draggable = false));
       });
@@ -356,7 +391,7 @@
   // Floating layout panel: sits over the home page so changes are seen live.
   let dock = null;
   function toggleDock(btn) {
-    if (dock) { dock.remove(); dock = null; btn.setAttribute("aria-expanded", "false"); btn.textContent = "調整版面"; return; }
+    if (dock) { dock.remove(); dock = null; if (btn) { btn.setAttribute("aria-expanded", "false"); btn.textContent = "調整版面"; } return; }
     const P = window.Portfolio, el = P.el;
     if (location.hash && !["#work", "#personal", "#index", "#about"].includes(location.hash)) location.hash = "#work";
     const status = el("span", { role: "status", "aria-live": "polite" });
@@ -405,93 +440,194 @@
     const replay = el("button", { type: "button", class: "cv-replay", text: "播放切換效果", onclick: () => P.previewSwitch() });
     dock = el("div", { class: "cv-dock", role: "region", "aria-label": "調整版面" }, el("h3", {}, "調整版面", status), ratioBar, fontBar, spineBar, aboutBar, colors, replay, sliders);
     document.body.append(dock);
-    btn.setAttribute("aria-expanded", "true"); btn.textContent = "收起";
+    if (btn) { btn.setAttribute("aria-expanded", "true"); btn.textContent = "收起"; }
   }
 
-  // ---------- live site only: add or edit a work, and the site's words ----------
+  // ---------- live site only ----------
   const ytId = s => { const m = String(s || "").trim().match(/(?:youtu\.be\/|v=|shorts\/|embed\/)([\w-]{11})/) || String(s || "").trim().match(/^([\w-]{11})$/); return m ? m[1] : null; };
   const slugify = (t, all) => {
     let b = String(t || "").toLowerCase().normalize("NFKD").replace(/[^\w\s-]/g, "").trim().replace(/[\s_]+/g, "-").replace(/-+/g, "-").slice(0, 40) || "work";
     let s = b, n = 2; while (all.some(p => p.slug === s)) s = `${b}-${n++}`; return s;
   };
-  function editWork(p, after) {
+  const changed = label => window.GHEdit && window.GHEdit.changed(label);
+  const nameOf = p => (p._en && p._en.title) || p.title;
+
+  // a work that has just moved or appeared: scroll to it and flash it
+  function flash(slug) {
+    requestAnimationFrame(() => setTimeout(() => {
+      const a = document.querySelector(`#gridWork a[href="#s-${slug}-1"], #gridPersonal a[href="#s-${slug}-1"]`); if (!a) return;
+      const li = a.parentElement; li.scrollIntoView({ behavior: "smooth", block: "center" });
+      li.classList.remove("cv-flash"); void li.offsetWidth; li.classList.add("cv-flash");
+    }, 700));
+  }
+
+  // extra buttons on each thumbnail: edit, hide, delete
+  function tileExtras(slug, say) {
+    const P = window.Portfolio, el = P.el, p = P.st.all.find(x => x.slug === slug); if (!p) return [];
+    const stop = fn => ev => { ev.preventDefault(); ev.stopPropagation(); fn(); };
+    return [
+      el("button", { type: "button", text: "編輯", onclick: stop(() => editWork(p)) }),
+      el("button", { type: "button", text: p.hidden ? "顯示" : "隱藏", title: p.hidden ? "讓訪客看得到" : "先不讓訪客看到，之後可以再打開", onclick: stop(() => { p.hidden = !p.hidden; P.rerender(); changed(`${p.hidden ? "隱藏" : "顯示"}作品：${nameOf(p)}`); say(p.hidden ? "已隱藏，訪客看不到這件" : "已重新顯示"); }) }),
+      el("button", { type: "button", class: "cv-del", text: "刪除", onclick: stop(() => removeWork(p)) })];
+  }
+  function removeWork(p, after) {
+    const P = window.Portfolio;
+    if (!window.confirm(`確定刪除「${nameOf(p)}」？\n按「發布」之後才會真的從網站拿掉；如果只是暫時不想給人看，可以用「隱藏」。`)) return false;
+    const all = P.st.all, i = all.findIndex(x => x.slug === p.slug); if (i >= 0) all.splice(i, 1);
+    P.st.pinned = P.st.pinned.filter(s => s !== p.slug); P.st.order = (P.st.order || []).filter(s => s !== p.slug);
+    P.rerender(); changed(`刪除作品：${nameOf(p)}`); after && after(); return true;
+  }
+
+  // ---------- one form per work: three languages side by side, pictures you can drag ----------
+  function editWork(p, after, fresh) {
     const P = window.Portfolio, el = P.el, isNew = !p;
-    // the form always edits the English originals, with the Chinese and Japanese versions beside them
-    const w = isNew ? { slug: "", title: "", client: "", year: String(new Date().getFullYear()), cat: "", role: "", desc: "", tier: "index", media: [], process: [] } : (() => { const c = JSON.parse(JSON.stringify({ ...p, _en: undefined })); Object.assign(c, p._en || {}); delete c._en; return c; })();
+    document.querySelector(".wf")?.remove();
+    // the form edits the English originals, with the Chinese and Japanese versions beside them
+    const w = isNew ? { slug: "", title: "", client: "", year: String(new Date().getFullYear()), cat: "", role: "", desc: "", tier: P.st.mode === "personal" ? "personal" : "index", media: [], process: [] }
+      : (() => { const c = { ...p, media: [...(p.media || [])], process: [...(p.process || [])] }; Object.assign(c, p._en || {}); delete c._en; return c; })();
     const msg = el("span", { class: "wf-msg" });
-    const f = (k, label, type = "input") => { const i = el(type === "textarea" ? "textarea" : "input", { type: "text", value: w[k] || "" }); if (type === "textarea") i.value = w[k] || ""; i.addEventListener("input", () => (w[k] = i.value)); return [el("label", { text: label }), i]; };
+    const inp = (k, ph, ta) => { const i = el(ta ? "textarea" : "input", { type: "text", placeholder: ph || "" }); i.value = w[k] || ""; i.addEventListener("input", () => (w[k] = i.value)); return i; };
+    const row3 = (k, label, ta) => [el("label", { text: label }), inp(k, "", ta), inp(k + "_zh", "空著就顯示英文", ta), inp(k + "_ja", "空著就顯示英文", ta)];
     const side = el("select", {}, el("option", { value: "index", text: "Work（商業）" }), el("option", { value: "personal", text: "Personal（個人）" }));
     side.value = w.tier === "personal" ? "personal" : "index"; side.addEventListener("change", () => (w.tier = side.value));
+    const CATS = ["", "Fashion", "Editorial", "Music", "Campaign", "Broadcast", "Exhibition", "Personal"];
+    const cat = el("select", {}, ...CATS.map(c => el("option", { value: c, text: c || "（不分類）" })));
+    if (w.cat && !CATS.includes(w.cat)) cat.append(el("option", { value: w.cat, text: w.cat }));
+    cat.value = w.cat || ""; cat.addEventListener("change", () => (w.cat = cat.value));
+
+    // pictures: drag to reorder, drop files to add, the first one is the cover
     const media = el("div", { class: "wf-media" });
-    const drawMedia = () => media.replaceChildren(...w.media.map((m, i) => el("div", { class: "wf-m" },
-      m.src || m.poster ? el("img", { src: m.poster || m.src, alt: "" }) : el("span", { text: "影片" }),
-      m.yt ? el("span", { class: "wf-tag", text: "YouTube" }) : m.v ? el("span", { class: "wf-tag", text: "影片" }) : null,
-      el("div", { class: "wf-ops" },
-        el("button", { type: "button", "aria-label": "往前", text: "←", onclick: () => { if (i > 0) { [w.media[i - 1], w.media[i]] = [w.media[i], w.media[i - 1]]; drawMedia(); } } }),
-        el("button", { type: "button", text: "刪除", onclick: () => { w.media.splice(i, 1); drawMedia(); } }),
-        el("button", { type: "button", "aria-label": "往後", text: "→", onclick: () => { if (i < w.media.length - 1) { [w.media[i + 1], w.media[i]] = [w.media[i], w.media[i + 1]]; drawMedia(); } } })))));
+    let dragI = -1;
+    const drawMedia = () => media.replaceChildren(...w.media.map((m, i) => {
+      const box = el("div", { class: "wf-m", draggable: "true" },
+        m.src || m.poster ? el("img", { src: m.poster || m.src, alt: "", draggable: "false" }) : el("span", { text: "影片" }),
+        i === 0 ? el("span", { class: "wf-tag", text: "封面" }) : m.yt ? el("span", { class: "wf-tag", text: "YouTube" }) : m.v ? el("span", { class: "wf-tag", text: "影片" }) : null,
+        el("div", { class: "wf-ops" },
+          el("button", { type: "button", "aria-label": "往前", text: "←", onclick: () => { if (i > 0) { [w.media[i - 1], w.media[i]] = [w.media[i], w.media[i - 1]]; drawMedia(); } } }),
+          el("button", { type: "button", text: "刪除", onclick: () => { w.media.splice(i, 1); drawMedia(); } }),
+          el("button", { type: "button", "aria-label": "往後", text: "→", onclick: () => { if (i < w.media.length - 1) { [w.media[i + 1], w.media[i]] = [w.media[i], w.media[i + 1]]; drawMedia(); } } })));
+      box.addEventListener("dragstart", e => { dragI = i; box.classList.add("dragging"); e.dataTransfer.effectAllowed = "move"; try { e.dataTransfer.setData("text/plain", String(i)); } catch (x) {} });
+      box.addEventListener("dragend", () => { dragI = -1; drawMedia(); });
+      box.addEventListener("dragover", e => { if (dragI < 0) return; e.preventDefault(); media.querySelectorAll(".before").forEach(n => n.classList.remove("before")); box.classList.add("before"); });
+      box.addEventListener("drop", e => { if (dragI < 0) return; e.preventDefault(); e.stopPropagation(); const [it] = w.media.splice(dragI, 1); w.media.splice(i > dragI ? i - 1 : i, 0, it); dragI = -1; drawMedia(); });
+      return box;
+    }));
     drawMedia();
-    const file = el("input", { type: "file", accept: "image/*,video/mp4", multiple: "", style: "display:none" });
-    file.addEventListener("change", async () => {
-      const base = w.slug || slugify(w.title || "work", P.st.all);
-      const fs = [...file.files]; let k = 0;
+    const addFiles = async fs => {
+      const base = w.slug || slugify(w.title || "work", P.st.all); let k = 0;
       for (const fl of fs) {
         msg.textContent = `處理 ${++k} / ${fs.length}…`;
         try { w.media.push(await window.GHEdit.addImage(fl, base)); drawMedia(); }
         catch (err) { msg.textContent = fl.name + "：" + err.message; }
       }
       if (!msg.textContent.includes("：")) msg.textContent = "";
-      file.value = "";
-    });
-    const yt = el("input", { type: "text", placeholder: "貼 YouTube 網址" });
+    };
+    const file = el("input", { type: "file", accept: "image/*,video/mp4", multiple: "", style: "display:none" });
+    file.addEventListener("change", async () => { await addFiles([...file.files]); file.value = ""; });
+    const yt = el("input", { type: "text", placeholder: "或貼 YouTube 網址" });
     const addYt = () => { const id = ytId(yt.value); if (!id) { msg.textContent = "看不懂這個網址"; return; } w.media.unshift({ yt: id, poster: `https://i.ytimg.com/vi/${id}/hqdefault.jpg` }); yt.value = ""; msg.textContent = ""; drawMedia(); };
+
     const close = () => m.remove();
     const save = () => {
-      if (!w.title.trim()) { msg.textContent = "請填標題"; return; }
+      if (!String(w.title || "").trim()) { msg.textContent = "請填標題（英文那格）"; return; }
       const all = P.st.all;
-      if (isNew) { w.slug = slugify(w.title, all); w.empty = !w.media.length; all.push(w); }
-      else { const i = all.findIndex(x => x.slug === p.slug); w.empty = !w.media.length; all[i] = w; }
-      ["title_zh", "title_ja", "role_zh", "role_ja"].forEach(k => { if (!w[k]) delete w[k]; });
-      P.applyLang(P.st.lang); window.GHEdit.changed(); close(); after && after();
-    };
-    const del = () => {
-      if (!window.confirm(`確定刪除「${w.title}」？按「發布」之後才會真的從網站拿掉。`)) return;
-      const all = P.st.all, i = all.findIndex(x => x.slug === p.slug); if (i >= 0) all.splice(i, 1);
-      P.st.pinned = P.st.pinned.filter(s => s !== p.slug); P.st.order = (P.st.order || []).filter(s => s !== p.slug);
-      P.rerender(); window.GHEdit.changed(); close(); after && after();
+      ["title", "client", "role", "desc"].forEach(k => ["zh", "ja"].forEach(L => { if (!String(w[k + "_" + L] || "").trim()) delete w[k + "_" + L]; }));
+      w.empty = !w.media.length;
+      if (isNew) { w.slug = slugify(w.title, all); all.unshift(w); }
+      else { const i = all.findIndex(x => x.slug === p.slug); all[i] = w; }
+      // the cover follows the first picture unless one was chosen on purpose
+      if (!isNew && P.st.covers[w.slug] && !w.media.some(x => P.thumbOf(x) === P.st.covers[w.slug])) delete P.st.covers[w.slug];
+      P.applyLang(P.st.lang); P.rerender();
+      changed(`${isNew ? "新增" : "編輯"}作品：${w.title}`);
+      close(); after && after(); flash(w.slug);
+      if (!document.getElementById("series").hidden && location.hash.startsWith("#s-" + w.slug)) { location.hash = "#work"; setTimeout(() => (location.hash = `#s-${w.slug}-1`), 50); }
     };
     const m = el("div", { class: "wf" }, el("div", { class: "wf-card", role: "dialog", "aria-modal": "true", "aria-label": isNew ? "新增作品" : "編輯作品" },
-      el("h2", { text: isNew ? "新增作品" : "編輯作品" }),
-      el("div", { class: "wf-grid" }, ...f("title", "標題（英文）"), ...f("title_zh", "標題（中文，可空）"), ...f("title_ja", "標題（日文，可空）"), el("label", { text: "放在哪一邊" }), side, ...f("client", "客戶"), ...f("year", "年份（排序用）"), ...f("cat", "分類"), ...f("role", "你負責的內容（英文）"), ...f("role_zh", "你負責的內容（中文）"), ...f("role_ja", "你負責的內容（日文）"), ...f("desc", "說明", "textarea")),
-      el("h2", { text: "圖片和影片（第一張預設是封面）" }),
+      el("h2", { text: fresh ? `補上「${w.title}」的資料` : isNew ? "新增作品" : `編輯：${w.title}` }),
+      el("div", { class: "wf-l3" }, el("span"), el("span", { class: "h", text: "English" }), el("span", { class: "h", text: "中文" }), el("span", { class: "h", text: "日本語" }),
+        ...row3("title", "標題"), ...row3("client", "客戶"), ...row3("role", "你負責的內容"), ...row3("desc", "說明", true)),
+      el("div", { class: "wf-one" }, el("label", { text: "放在哪一邊" }), side, el("label", { text: "年份　分類", style: "text-align:right" }), el("div", { style: "display:flex;gap:6px" }, inp("year", "2026"), cat)),
+      el("h2", { text: "圖片和影片" }),
+      el("p", { class: "wf-hint", text: "拖曳縮圖可以換順序；第一張是封面。把檔案直接拖到這個視窗裡就能加入。" }),
       media,
-      el("div", { class: "wf-add" }, el("label", { class: "btn" }, "加入圖片／mp4", file), yt, el("button", { type: "button", class: "btn", text: "加入 YouTube", onclick: addYt })),
+      el("div", { class: "wf-add" }, el("label", { class: "btn" }, "選擇圖片／mp4", file), yt, el("button", { type: "button", class: "btn", text: "加入 YouTube", onclick: addYt })),
       msg,
       el("div", { class: "wf-row" },
-        isNew ? el("span") : el("button", { type: "button", class: "wf-del", text: "刪除這個作品", onclick: del }),
+        isNew ? el("span") : el("button", { type: "button", class: "wf-del", text: "刪除這件作品", onclick: () => { if (removeWork(p, after)) close(); } }),
         el("div", { class: "wf-add" }, el("button", { type: "button", text: "取消", onclick: close }), el("button", { type: "button", class: "pri", text: isNew ? "加入" : "完成", onclick: save })))));
+    // files dropped anywhere on the form are added to this work
+    m.addEventListener("dragover", e => { if (dragI >= 0 || ![...(e.dataTransfer.types || [])].includes("Files")) return; e.preventDefault(); media.classList.add("drop"); });
+    m.addEventListener("dragleave", e => { if (e.target === m) media.classList.remove("drop"); });
+    m.addEventListener("drop", async e => { if (dragI >= 0 || ![...(e.dataTransfer.types || [])].includes("Files")) return; e.preventDefault(); media.classList.remove("drop"); const { files } = await window.GHEdit.filesFrom(e.dataTransfer); if (files.length) addFiles(files); });
+    m.addEventListener("keydown", e => { if (e.key === "Escape") close(); });
     document.body.append(m);
     m.querySelector("input").focus();
   }
+
+  // ---------- the site's words, three languages side by side ----------
   function editSite() {
     const P = window.Portfolio, el = P.el, S = P.st.site;
-    const v = { headline_zh: S.headline_zh || "", headline_ja: S.headline_ja || "", bio_zh: (S.bio_zh || []).join("\n\n"), bio_ja: (S.bio_ja || []).join("\n\n"), contactLine_zh: S.contactLine_zh || "", contactLine_ja: S.contactLine_ja || "", headline: S.headline || "", bio: (S.bio || []).join("\n\n"), contactLine: S.contactLine || "For commissions, visual projects or exhibitions, please write to me directly.", email: S.email || "", instagram: S.instagram || "", selectedClients: (S.selectedClients || []).join(", "), services: (S.services || []).join("\n") };
-    const f = (k, label, ta) => { const i = el(ta ? "textarea" : "input", { type: "text" }); i.value = v[k]; i.addEventListener("input", () => (v[k] = i.value)); return [el("label", { text: label }), i]; };
+    document.querySelector(".wf")?.remove();
+    const v = {};
+    const join = (k, sep) => (Array.isArray(S[k]) ? S[k].join(sep) : S[k] || "");
+    ["", "_zh", "_ja"].forEach(L => { v["headline" + L] = S["headline" + L] || ""; v["bio" + L] = join("bio" + L, "\n\n"); v["contactLine" + L] = S["contactLine" + L] || ""; v["services" + L] = join("services" + L, "\n"); });
+    if (!v.contactLine) v.contactLine = "For commissions, visual projects or exhibitions, email me directly.";
+    v.email = S.email || ""; v.instagram = S.instagram || ""; v.selectedClients = join("selectedClients", ", ");
+    const inp = (k, ta, ph) => { const i = el(ta ? "textarea" : "input", { type: "text", placeholder: ph || "" }); i.value = v[k]; i.addEventListener("input", () => (v[k] = i.value)); return i; };
+    const row3 = (k, label, ta) => [el("label", { text: label }), inp(k, ta), inp(k + "_zh", ta, "空著就顯示英文"), inp(k + "_ja", ta, "空著就顯示英文")];
     const close = () => m.remove();
     const save = () => {
-      const paras = x => x.split(/\n\s*\n/).map(s => s.trim()).filter(Boolean);
-      S.headline = v.headline.trim(); S.bio = paras(v.bio); S.contactLine = v.contactLine.trim();
-      ["zh", "ja"].forEach(L => { S["headline_" + L] = v["headline_" + L].trim(); S["bio_" + L] = paras(v["bio_" + L]); S["contactLine_" + L] = v["contactLine_" + L].trim(); });
+      const paras = x => x.split(/\n\s*\n/).map(s => s.trim()).filter(Boolean), lines = x => x.split("\n").map(s => s.trim()).filter(Boolean);
+      ["", "_zh", "_ja"].forEach(L => { S["headline" + L] = v["headline" + L].trim(); S["bio" + L] = paras(v["bio" + L]); S["contactLine" + L] = v["contactLine" + L].trim(); S["services" + L] = lines(v["services" + L]); });
       S.email = v.email.trim(); S.instagram = v.instagram.trim();
-      S.selectedClients = v.selectedClients.split(",").map(s => s.trim()).filter(Boolean); S.services = v.services.split("\n").map(s => s.trim()).filter(Boolean);
-      P.rerenderAbout && P.rerenderAbout(); window.GHEdit.changed(); close();
+      S.selectedClients = v.selectedClients.split(",").map(s => s.trim()).filter(Boolean);
+      P.rerenderAbout && P.rerenderAbout(); changed("網站文字（About）"); close();
+      if (location.hash !== "#about") location.hash = "#about";
     };
     const m = el("div", { class: "wf" }, el("div", { class: "wf-card", role: "dialog", "aria-modal": "true", "aria-label": "網站文字" },
       el("h2", { text: "網站文字（About 頁）" }),
-      el("div", { class: "wf-grid" }, ...f("headline", "大標題（英文）"), ...f("headline_zh", "大標題（中文）"), ...f("headline_ja", "大標題（日文）"), ...f("bio", "自我介紹（英文，空一行分段）", true), ...f("bio_zh", "自我介紹（中文）", true), ...f("bio_ja", "自我介紹（日文）", true), ...f("contactLine", "聯絡邀請句（英文）"), ...f("contactLine_zh", "聯絡邀請句（中文）"), ...f("contactLine_ja", "聯絡邀請句（日文）"), ...f("email", "Email"), ...f("instagram", "Instagram 網址"), ...f("selectedClients", "精選客戶（逗號分隔）"), ...f("services", "What I do（一行一項）", true)),
-      el("p", { class: "wf-msg", text: "What I do 只改英文版；Experience、Clients、Education、Tools 和中日文的 What I do 比較長，請在 Pages CMS 修改。" }),
+      el("div", { class: "wf-l3" }, el("span"), el("span", { class: "h", text: "English" }), el("span", { class: "h", text: "中文" }), el("span", { class: "h", text: "日本語" }),
+        ...row3("headline", "大標語"), ...row3("bio", "自我介紹（空一行分段）", true), ...row3("contactLine", "聯絡邀請句"), ...row3("services", "What I do（一行一項）", true)),
+      el("div", { class: "wf-one" }, el("label", { text: "Email" }), inp("email"), el("label", { text: "Instagram", style: "text-align:right" }), inp("instagram")),
+      el("div", { class: "wf-one" }, el("label", { text: "精選客戶" }), (() => { const i = inp("selectedClients", false, "用逗號分隔"); i.style.gridColumn = "span 3"; return i; })()),
+      el("p", { class: "wf-msg", text: "Experience、Clients、Education、Tools 比較長，請在 Pages CMS 修改；要顯示或隱藏這些區塊，在「版面」裡切換。" }),
       el("div", { class: "wf-row" }, el("span"), el("div", { class: "wf-add" }, el("button", { type: "button", text: "取消", onclick: close }), el("button", { type: "button", class: "pri", text: "完成", onclick: save })))));
+    m.addEventListener("keydown", e => { if (e.key === "Escape") close(); });
     document.body.append(m);
+    m.querySelector("input").focus();
+  }
+
+  // ---------- on a work's own page: click the title, client or role to change it ----------
+  function seriesEditing() {
+    const P = window.Portfolio, el = P.el;
+    const cur = () => P.st.book && P.st.book.p;
+    const commit = (node, key) => {
+      const p = cur(); if (!p) return;
+      let val = node.textContent.trim(); if (key === "title" && p.tier === "personal") val = val.replace(/^No\.\s*/i, "");
+      if (!val || val === p[key]) return;
+      const L = P.st.lang;
+      if (L === "en") { p._en = p._en || {}; p._en[key] = val; } else p[key + "_" + L] = val;
+      p[key] = val; P.rerender();
+      changed(`編輯作品：${nameOf(p)}`);
+    };
+    const wire = (node, key) => {
+      if (!node || node.dataset.pfEd) return;
+      node.dataset.pfEd = key; node.contentEditable = "plaintext-only"; if (node.contentEditable !== "plaintext-only") node.contentEditable = "true";
+      node.title = "點一下直接修改（目前語言：" + ({ en: "英文", zh: "中文", ja: "日文" }[P.st.lang] || "") + "）";
+      node.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); node.blur(); } if (e.key === "Escape") { e.stopPropagation(); node.blur(); } e.stopPropagation(); });
+      node.addEventListener("blur", () => commit(node, key));
+    };
+    const decorate = () => {
+      if (!cur()) return;
+      wire(document.getElementById("srTitle"), "title");
+      const dds = document.querySelectorAll("#srMeta dd");
+      wire(dds[0], "client"); wire(dds[1], "role");
+      const acts = document.querySelector(".sr-acts");
+      if (acts && !acts.querySelector(".sr-edbtn")) acts.prepend(el("button", { type: "button", class: "sr-edbtn", text: "編輯這件作品", onclick: () => editWork(cur()) }));
+    };
+    const mo = new MutationObserver(decorate);
+    ["srTitle", "srMeta"].forEach(id => { const n = document.getElementById(id); if (n) mo.observe(n, { childList: true }); });
+    decorate();
   }
   document.addEventListener("portfolio:ready", start);
 })();

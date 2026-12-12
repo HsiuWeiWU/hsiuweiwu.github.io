@@ -79,7 +79,9 @@
       const idx = new Map(st.order.map((s, i) => [s, i]));
       rest = [...rest.filter(p => !idx.has(p.slug)), ...rest.filter(p => idx.has(p.slug)).sort((a, b) => idx.get(a.slug) - idx.get(b.slug))];
     }
-    return [...pins, ...rest];
+    // hidden works stay out of the site; in edit mode they still show, faded, so they can be brought back
+    const editing = document.documentElement.classList.contains("pf-editing");
+    return [...pins, ...rest].filter(p => editing || !p.hidden);
   }
   // ---------- colour per collection ----------
   function hexRgb(h) { const m = /^#?([0-9a-f]{6})$/i.exec(h || ""); if (!m) return [239, 239, 237]; const n = parseInt(m[1], 16); return [n >> 16 & 255, n >> 8 & 255, n & 255]; }
@@ -217,7 +219,7 @@
     return { cls: "t-img" + (fit ? " fit" : ""), style: `--tsz:${(t.size ?? 100) / 100};--tz:${(t.zoom ?? 100) / 100};--tpos:${t.pos || "50% 50%"}` };
   }
   function tiles(list) {
-    return list.map((p, i) => el("li", {},
+    return list.map((p, i) => el("li", { class: p.hidden ? "is-hidden" : null },
       el("a", { class: "tile", href: `#s-${p.slug}-1`, "aria-label": `${p.title}, ${p.client}` },
         p.empty
           // a series with no pictures yet: a quiet text block in place of the image
