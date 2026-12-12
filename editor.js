@@ -115,6 +115,15 @@
   .cv-pin{right:6px;flex-wrap:wrap}
   .cv-pin button{white-space:nowrap}
   li:not(:hover) > .cv-pin.on:not(:focus-within) > :not(:first-child){display:none}
+  .cv-more{display:none;position:absolute;right:6px;top:6px;z-index:5;width:32px;height:32px;place-items:center;background:rgba(23,23,23,.8);color:#efefed;border-radius:50%;font-size:16px;line-height:1}
+  @media (hover:none){
+    .cv-more{display:grid}
+    .cv-pin{opacity:0;pointer-events:none;top:44px;right:6px}
+    li.cv-open > .cv-pin{opacity:1;pointer-events:auto}
+    li.cv-open > .cv-pin > *{display:inline-block!important}
+    .cv-pin button{padding:8px 10px;font-size:12px}
+    .gh-tb{bottom:8px}
+  }
   li.is-hidden .t-img,li.is-hidden .t-cap{opacity:.3}
   .cv-hid{position:absolute;left:6px;bottom:30px;z-index:3;background:#171717;color:#efefed;font:500 11px ${"Geist"},"Noto Sans TC",sans-serif;padding:3px 7px;border-radius:2px}
   .cv-pin .cv-del:hover{background:#b3261e}
@@ -161,6 +170,7 @@
       Object.assign(window.GHEdit.tools, { ready: true, openWorks: open, toggleLayout: () => toggleDock(null), layoutOpen: () => !!dock, editSite, editWork: (p, fresh) => editWork(p, null, fresh), slugify: t => slugify(t, P.st.all), flash });
       window.GHEdit.drawBar();
       seriesEditing();
+      window.GHEdit.ready && window.GHEdit.ready();
     } else {
       document.body.append(P.el("button", { type: "button", class: "cv-btn", text: "封面與排序", onclick: open }));
       document.body.append(P.el("button", { type: "button", class: "cv-btn cv-btn2", text: "調整版面", "aria-expanded": "false", onclick: e => toggleDock(e.currentTarget) }));
@@ -250,7 +260,7 @@
         const i = mine.indexOf(slug);
         const swap = d => { const a = s.indexOf(slug), b = s.indexOf(mine[i + d]); [s[a], s[b]] = [s[b], s[a]]; };
         let fired = 0;
-        const go = fn => ev => {
+        const go = (fn, done) => ev => {
           ev.preventDefault(); ev.stopPropagation();
           if (ev.type === "click" && Date.now() - fired < 600) return;   // already handled on press
           fired = Date.now();
@@ -262,18 +272,26 @@
             const li2 = a2.parentElement; li2.scrollIntoView({ behavior: "smooth", block: "center" });
             li2.classList.remove("cv-flash"); void li2.offsetWidth; li2.classList.add("cv-flash");
             const n = P.st.pinned.includes(slug);
-            setTimeout(() => say(n ? "已置頂，移到最前面" : "已取消置頂"), 50);
+            setTimeout(() => say(done || (n ? "已置頂，移到最前面" : "已取消置頂")), 50);
           });
         };
-        const B = (props, fn) => { const b = el("button", props); const h = go(fn); b.addEventListener("pointerdown", h); b.addEventListener("click", h); return b; };
+        const B = (props, fn, done) => { const b = el("button", props); const h = go(fn, done); b.addEventListener("pointerdown", h); b.addEventListener("click", h); return b; };
+        // not pinned: step earlier or later among the other unpinned works on this side
+        const sl = n => { const x = n && n.querySelector("a.tile"); const mm = x && x.getAttribute("href").match(/^#s-(.+)-\d+$/); return mm ? mm[1] : null; };
+        const seqAll = [...li.parentElement.children].map(sl).filter(Boolean), others = seqAll.filter(x => !s.includes(x)), j = others.indexOf(slug);
+        const step = d => { const k = j + d; [others[j], others[k]] = [others[k], others[j]]; P.st.order = [...(P.st.order || []).filter(x => !seqAll.includes(x)), ...others]; };
         const box = el("div", { class: "cv-pin" + (on ? " on" : "") },
           B({ type: "button", "aria-pressed": String(on), text: on ? `置頂 ${i + 1}` : "置頂" }, () => { if (on) s.splice(s.indexOf(slug), 1); else s.push(slug); }),
-          on && i > 0 ? B({ type: "button", "aria-label": "往前", text: "←" }, () => swap(-1)) : null,
-          on && i < mine.length - 1 ? B({ type: "button", "aria-label": "往後", text: "→" }, () => swap(1)) : null,
+          on && i > 0 ? B({ type: "button", "aria-label": "往前", text: "←" }, () => swap(-1), "已往前移") : null,
+          on && i < mine.length - 1 ? B({ type: "button", "aria-label": "往後", text: "→" }, () => swap(1), "已往後移") : null,
+          !on && j > 0 ? B({ type: "button", "aria-label": "往前", text: "←" }, () => step(-1), "已往前移") : null,
+          !on && j >= 0 && j < others.length - 1 ? B({ type: "button", "aria-label": "往後", text: "→" }, () => step(1), "已往後移") : null,
           emptyTile ? null : el("button", { type: "button", class: "cv-adj", text: "裁切", "aria-expanded": "false", onclick: ev => { ev.preventDefault(); ev.stopPropagation(); openAdj(li, slug, ev.currentTarget); } }),
           ...(window.GHEdit ? tileExtras(slug, say) : []));
         if (li.classList.contains("is-hidden") && !li.querySelector(".cv-hid")) li.append(el("span", { class: "cv-hid", text: "已隱藏，訪客看不到" }));
         li.append(box);
+        // touch screens have no hover: a small button opens the same tools
+        if (!li.querySelector(".cv-more")) li.append(el("button", { type: "button", class: "cv-more", "aria-label": "這件作品的工具", text: "⋯", onclick: ev => { ev.preventDefault(); ev.stopPropagation(); const open = !li.classList.contains("cv-open"); document.querySelectorAll("li.cv-open").forEach(n => n.classList.remove("cv-open")); li.classList.toggle("cv-open", open); } }));
         li.draggable = true; li.querySelectorAll("img,a").forEach(n => (n.draggable = false));
       });
     };
@@ -487,7 +505,7 @@
       : (() => { const c = { ...p, media: [...(p.media || [])], process: [...(p.process || [])] }; Object.assign(c, p._en || {}); delete c._en; return c; })();
     const msg = el("span", { class: "wf-msg" });
     const inp = (k, ph, ta) => { const i = el(ta ? "textarea" : "input", { type: "text", placeholder: ph || "" }); i.value = w[k] || ""; i.addEventListener("input", () => (w[k] = i.value)); return i; };
-    const row3 = (k, label, ta) => [el("label", { text: label }), inp(k, "", ta), inp(k + "_zh", "空著就顯示英文", ta), inp(k + "_ja", "空著就顯示英文", ta)];
+    const row3 = (k, label, ta) => [el("label", { text: label }), inp(k, "English", ta), inp(k + "_zh", "中文（空著就顯示英文）", ta), inp(k + "_ja", "日本語（空著就顯示英文）", ta)];
     const side = el("select", {}, el("option", { value: "index", text: "Work（商業）" }), el("option", { value: "personal", text: "Personal（個人）" }));
     side.value = w.tier === "personal" ? "personal" : "index"; side.addEventListener("change", () => (w.tier = side.value));
     const CATS = ["", "Fashion", "Editorial", "Music", "Campaign", "Broadcast", "Exhibition", "Personal"];
@@ -574,7 +592,7 @@
     if (!v.contactLine) v.contactLine = "For commissions, visual projects or exhibitions, email me directly.";
     v.email = S.email || ""; v.instagram = S.instagram || ""; v.selectedClients = join("selectedClients", ", ");
     const inp = (k, ta, ph) => { const i = el(ta ? "textarea" : "input", { type: "text", placeholder: ph || "" }); i.value = v[k]; i.addEventListener("input", () => (v[k] = i.value)); return i; };
-    const row3 = (k, label, ta) => [el("label", { text: label }), inp(k, ta), inp(k + "_zh", ta, "空著就顯示英文"), inp(k + "_ja", ta, "空著就顯示英文")];
+    const row3 = (k, label, ta) => [el("label", { text: label }), inp(k, ta, "English"), inp(k + "_zh", ta, "中文（空著就顯示英文）"), inp(k + "_ja", ta, "日本語（空著就顯示英文）")];
     const close = () => m.remove();
     const save = () => {
       const paras = x => x.split(/\n\s*\n/).map(s => s.trim()).filter(Boolean), lines = x => x.split("\n").map(s => s.trim()).filter(Boolean);

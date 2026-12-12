@@ -11,6 +11,30 @@
   });
 
   const q = new URLSearchParams(location.search);
+
+  // ---------- a tiny IndexedDB store: unpublished changes survive a closed tab ----------
+  const idb = (mode, fn) => new Promise((res, rej) => {
+    const o = indexedDB.open("pf-edit", 1);
+    o.onupgradeneeded = () => o.result.createObjectStore("kv");
+    o.onsuccess = () => { const tx = o.result.transaction("kv", mode), st = tx.objectStore("kv"), r = fn(st); tx.oncomplete = () => res(r && r.result); tx.onerror = () => rej(tx.error); };
+    o.onerror = () => rej(o.error);
+  });
+  const idbGet = k => idb("readonly", st => st.get(k)).catch(() => null);
+  const idbSet = (k, v) => idb("readwrite", st => st.put(v, k)).catch(() => null);
+  const idbDel = k => idb("readwrite", st => st.delete(k)).catch(() => null);
+  const b64Url = (b64, type) => { const bin = atob(b64), a = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) a[i] = bin.charCodeAt(i); return URL.createObjectURL(new Blob([a], { type })); };
+
+  // the visitor preview (an iframe opened from the toolbar): the site exactly as visitors will see it, with the unpublished changes
+  if (q.has("pfpreview")) {
+    const go = async () => {
+      const d = await idbGet("draft"); if (!d || !window.Portfolio) return;
+      let text = d.snap;
+      (d.uploads || []).forEach(u => { text = text.split("upload:" + u.path).join(b64Url(u.base64, u.path.endsWith(".mp4") ? "video/mp4" : "image/jpeg")); });
+      const sn = JSON.parse(text); delete sn.changes; applySnap(sn);
+    };
+    if (window.Portfolio && window.Portfolio.st.all.length) go(); else document.addEventListener("portfolio:ready", go, { once: true });
+    return;
+  }
   if (q.has("edit")) sessionStorage.setItem("pf-edit", "1");
   if (q.has("noedit")) sessionStorage.removeItem("pf-edit");
   if (sessionStorage.getItem("pf-edit") !== "1") return;
@@ -60,13 +84,31 @@
   .gh-drop{position:fixed;inset:0;z-index:85;background:rgba(10,10,10,.6);display:grid;place-items:center;pointer-events:none;color:#efefed;font:500 22px/1.4 ${F};text-align:center}
   .gh-drop div{border:2px dashed #efefed;padding:40px 60px}
   .gh-drop small{display:block;font-size:13px;font-weight:400;opacity:.8}
-  .series:not([hidden]) ~ .gh-tb,.series:not([hidden]) ~ .gh-menu{display:none}`;
+  .series:not([hidden]) ~ .gh-tb,.series:not([hidden]) ~ .gh-menu{display:none}
+  .gh-tb .gh-plus{display:grid;place-items:center;width:32px;height:30px;font-size:18px;font-weight:400;cursor:pointer;border-radius:2px;background:#e2552c;color:#fff}
+  .gh-tb .gh-plus:hover{background:#f0643a}
+  .gh-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .gh-tb button[disabled]{opacity:.35}
+  .gh-tb .gh-st.warn{color:#f0a37f}
+  .gh-drop{inset:auto;top:18px;left:50%;transform:translateX(-50%);background:none;display:block}
+  .gh-drop div{background:rgba(23,23,23,.92);border:0;padding:14px 22px;font-size:16px;border-radius:3px}
+  li.gh-droptile{outline:3px solid #e2552c;outline-offset:6px}
+  @media (max-width:600px){.gh-tb{gap:0;padding:4px}.gh-tb button{padding:8px 9px}.gh-tb .gh-st.hint,.gh-tb .gh-sep{display:none}.gh-tb .gh-st{order:9;width:100%;text-align:center;padding:4px 0 2px}}
+  .gh-pv{position:fixed;inset:0;z-index:95;background:#2a2a2a;display:flex;flex-direction:column;font:13px ${F}}
+  .gh-pv-bar{display:flex;gap:10px;align-items:center;padding:10px 14px;color:#efefed}
+  .gh-pv-bar span{flex:1}
+  .gh-pv-bar button{padding:7px 14px;border:1px solid #efefed;border-radius:2px;color:#efefed}
+  .gh-pv-bar .pri{background:#efefed;color:#171717}
+  .gh-pv-in{flex:1;display:grid;place-items:center;min-height:0;padding:0 14px 14px}
+  .gh-pv-in iframe{width:100%;height:100%;border:0;background:#fff}
+  .gh-pv-in.phone iframe{width:390px;height:min(844px,100%);border-radius:18px;box-shadow:0 0 0 8px #111}`;
   document.head.append(Object.assign(document.createElement("style"), { textContent: css }));
 
   const el = (t, a = {}, ...kids) => { const n = document.createElement(t); for (const k in a) { if (k === "text") n.textContent = a[k]; else if (k.startsWith("on")) n.addEventListener(k.slice(2), a[k]); else if (a[k] != null) n.setAttribute(k, a[k]); } kids.flat().forEach(c => c != null && n.append(c)); return n; };
   const gh = async (path, opt = {}) => {
     const r = await fetch(API + path, { ...opt, cache: "no-store", headers: { Accept: "application/vnd.github+json", Authorization: "Bearer " + token, ...(opt.body ? { "Content-Type": "application/json" } : {}) } });
     if (!r.ok) { const t = await r.text().catch(() => ""); throw new Error(`GitHub ${r.status}: ${t.slice(0, 160)}`); }
+    const exp = r.headers.get("github-authentication-token-expiration"); if (exp) localStorage.setItem("pf-token-exp", exp);
     return r.status === 204 ? null : r.json();
   };
   const modal = (label, ...kids) => { const m = el("div", { class: "gh-modal" }, el("div", { class: "gh-card", role: "dialog", "aria-modal": "true", "aria-label": label }, ...kids)); m.addEventListener("keydown", e => { if (e.key === "Escape") m.remove(); }); document.body.append(m); return m; };
@@ -108,12 +150,59 @@
   const state = { home: null, covers: {}, tiles: {} };
   const changes = [];                 // short descriptions, newest last
   const uploads = new Map();          // blob URL shown on screen → { path, base64, tpath, tb64 }
+  const undoStack = []; let last = null, draftT = 0;
   function markDirty(label) {
     label = label || "其他變更";
+    if (last) { undoStack.push(last); if (undoStack.length > 60) undoStack.shift(); }
     if (changes[changes.length - 1] !== label) changes.push(label);
-    drawBar();
+    last = snapshot();
+    drawBar(); saveDraftSoon();
   }
-  addEventListener("beforeunload", e => { if (changes.length) { e.preventDefault(); e.returnValue = ""; } });
+  function undoStep() {
+    if (!undoStack.length) { drawBar("沒有可以復原的了"); return; }
+    const prev = undoStack.pop(); applySnap(prev); last = prev;
+    drawBar("已復原上一步"); saveDraftSoon();
+  }
+  addEventListener("keydown", e => {
+    if (!(e.metaKey || e.ctrlKey) || e.key.toLowerCase() !== "z" || e.shiftKey) return;
+    const t = e.target; if (t.closest && (t.closest("input,textarea,select,[contenteditable]") || t.isContentEditable)) return;
+    if (document.querySelector(".wf,.gh-modal")) return;
+    e.preventDefault(); undoStep();
+  });
+  // ---------- the whole editable state, to step back to or to keep as a draft ----------
+  function snapshot() {
+    const st = window.Portfolio.st;
+    return JSON.parse(JSON.stringify({
+      works: st.all.map(p => { const o = { ...p, ...(p._en || {}) }; delete o._en; delete o.empty; return o; }),
+      site: st.site, covers: st.covers, tiles: st.tiles, pinned: st.pinned, order: st.order || [], look: st.look, about: st.about, ratio: st.ratio, changes: [...changes]
+    }));
+  }
+  function saveDraftSoon() { clearTimeout(draftT); draftT = setTimeout(saveDraft, 600); }
+  async function saveDraft() {
+    clearTimeout(draftT);
+    if (!changes.length) return idbDel("draft");
+    let text = JSON.stringify(snapshot()); const ups = [];
+    for (const [url, u] of uploads) if (!u.done && text.includes(url)) { text = text.split(url).join("upload:" + u.path); ups.push({ path: u.path, base64: u.base64, tpath: u.tpath, tb64: u.tb64 }); }
+    return idbSet("draft", { snap: text, uploads: ups, ts: Date.now(), n: changes.length });
+  }
+  async function offerDraft() {
+    const d = await idbGet("draft"); if (!d || !d.n) return;
+    const when = new Date(d.ts).toLocaleString("zh-TW", { month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit" });
+    const m = modal("繼續上次的編輯",
+      el("h2", { text: "上次還有變更沒發布" }),
+      el("p", { text: `${when} 的編輯，有 ${d.n} 項變更還沒發布。要接著用嗎？` }),
+      el("div", { class: "gh-row" },
+        el("button", { type: "button", text: "丟掉", onclick: () => { m.remove(); idbDel("draft"); } }),
+        el("button", { type: "button", class: "pri", text: "接著用", onclick: () => {
+          m.remove();
+          let text = d.snap;
+          (d.uploads || []).forEach(u => { const url = b64Url(u.base64, u.path.endsWith(".mp4") ? "video/mp4" : "image/jpeg"); uploads.set(url, { ...u }); text = text.split("upload:" + u.path).join(url); });
+          const sn = JSON.parse(text); applySnap(sn); last = sn; undoStack.length = 0;
+          drawBar("已恢復上次的變更");
+        } })));
+    m.querySelector(".pri").focus();
+  }
+  addEventListener("beforeunload", () => { if (changes.length) saveDraft(); });   // the draft keeps them; no need to stop the person
 
   const snap = (obj) => ({ docs: Object.entries(obj).map(([id, v]) => ({ id, data: () => v })) });
   const db = {
@@ -142,12 +231,21 @@
     if (!bar) { bar = el("div", { class: "gh-tb", role: "toolbar", "aria-label": "編輯工具" }); document.body.append(bar); }
     const n = changes.length, T = tools;
     const btn = (text, fn, pressed) => el("button", { type: "button", text, "aria-pressed": pressed == null ? null : String(!!pressed), onclick: fn });
+    const exp = Date.parse((localStorage.getItem("pf-token-exp") || "").replace(" UTC", "Z").replace(" ", "T"));
+    const days = exp ? Math.ceil((exp - Date.now()) / 864e5) : 999;
+    const hint = days <= 30 ? `GitHub 權杖 ${Math.max(0, days)} 天後到期，請用「⋯ → 重新連接 GitHub」換新的` : "把圖片拖進來新增作品，拖到縮圖上就加進那件";
+    const pick = el("input", { type: "file", accept: "image/*,video/mp4", multiple: "", style: "display:none" });
+    pick.addEventListener("change", () => { const fs = [...pick.files].filter(okFile).sort(natural); if (fs.length) newWorkFrom(fs, ""); });
     bar.replaceChildren(
+      el("label", { class: "gh-plus", title: "新增作品（選圖片）" }, el("span", { "aria-hidden": "true", text: "＋" }), el("span", { class: "gh-sr", text: "新增作品" }), pick),
       btn("作品", () => T.openWorks && T.openWorks()),
       btn("版面", () => { T.toggleLayout && T.toggleLayout(); drawBar(); }, T.layoutOpen && T.layoutOpen()),
       btn("文字", () => T.editSite && T.editSite()),
       el("span", { class: "gh-sep" }),
-      el("span", { class: "gh-st", role: "status", "aria-live": "polite", text: msg || (n ? `${n} 項變更還沒發布` : "把圖片或資料夾拖進來，就能新增作品") }),
+      el("button", { type: "button", "aria-label": "復原上一步（Ctrl+Z）", title: "復原上一步（Ctrl+Z）", text: "↶", disabled: undoStack.length ? null : "", onclick: undoStep }),
+      el("button", { type: "button", text: "預覽", title: "看訪客會看到的樣子（包含還沒發布的變更）", onclick: openPreview }),
+      el("span", { class: "gh-sep" }),
+      el("span", { class: "gh-st" + (days <= 30 && !msg && !n ? " warn" : !msg && !n ? " hint" : ""), role: "status", "aria-live": "polite", text: msg || (n ? `${n} 項變更還沒發布` : hint) }),
       el("button", { type: "button", class: "gh-pub", disabled: n ? null : "", onclick: confirmPublish }, "發布", n ? el("b", { text: String(n) }) : null),
       el("button", { type: "button", "aria-label": "更多", "aria-haspopup": "menu", text: "⋯", onclick: e => openMenu(e.currentTarget) }));
   }
@@ -157,7 +255,7 @@
     const m = el("div", { class: "gh-menu", role: "menu" },
       el("button", { type: "button", role: "menuitem", text: "退回上一次發布前", onclick: () => { m.remove(); undoLast(); } }),
       el("button", { type: "button", role: "menuitem", text: "重新連接 GitHub", onclick: () => { m.remove(); askToken(); } }),
-      el("button", { type: "button", role: "menuitem", text: "離開編輯模式", onclick: () => { m.remove(); if (changes.length && !confirm("還有變更沒發布，確定離開？")) return; changes.length = 0; sessionStorage.removeItem("pf-edit"); location.href = location.pathname; } }));
+      el("button", { type: "button", role: "menuitem", text: "離開編輯模式", onclick: () => { m.remove(); if (changes.length && !confirm("還有變更沒發布，確定離開？")) return; changes.length = 0; idbDel("draft"); sessionStorage.removeItem("pf-edit"); location.href = location.pathname; } }));
     document.body.append(m);
     m.style.left = Math.min(innerWidth - 200, r.right - 180) + "px"; m.style.bottom = (innerHeight - r.top + 8) + "px";
     setTimeout(() => document.addEventListener("click", function off(ev) { if (!m.contains(ev.target)) { m.remove(); document.removeEventListener("click", off); } }), 0);
@@ -227,7 +325,7 @@
       drawBar("儲存中…");
       await commitFiles("Update from edit mode: " + changes.slice(0, 6).join("; ").slice(0, 200), tree);
       todo.forEach(u => (u.done = true));
-      changes.length = 0;
+      changes.length = 0; undoStack.length = 0; last = snapshot(); idbDel("draft");
       waitLive(wText, "已發布");
     } catch (e) {
       if (/401|403/.test(e.message)) { localStorage.removeItem("pf-token"); drawBar("權杖失效，請重新連接"); setTimeout(() => askToken("權杖過期或沒有權限，請重新貼一次。"), 400); }
@@ -274,7 +372,7 @@
         if (f.endsWith("works.json")) var wText = decodeURIComponent(escape(atob(c.content.replace(/\n/g, ""))));
       }
       await commitFiles("Undo the last update from edit mode", tree);
-      changes.length = 0;
+      changes.length = 0; idbDel("draft");
       waitLive(wText, "已退回", () => setTimeout(() => location.reload(), 1500));
     } catch (e) { drawBar("沒有退回成功：" + e.message.slice(0, 80)); }
   }
@@ -321,17 +419,38 @@
   let dropLayer = null, dragDepth = 0;
   const hasFiles = e => e.dataTransfer && [...(e.dataTransfer.types || [])].includes("Files");
   const formOpen = () => document.querySelector(".wf");   // the work form takes its own drops
-  addEventListener("dragenter", e => { if (!hasFiles(e) || formOpen()) return; dragDepth++; if (!dropLayer) { dropLayer = el("div", { class: "gh-drop" }, el("div", {}, "放開，新增一件作品", el("small", { text: "可以是幾張圖片，或一整個資料夾（資料夾名稱會當標題）" }))); document.body.append(dropLayer); } });
+  addEventListener("dragenter", e => { if (!hasFiles(e) || formOpen()) return; dragDepth++; if (!dropLayer) { dropLayer = el("div", { class: "gh-drop" }, el("div", {}, el("span", { text: "放開，新增一件作品" }), el("small", { text: "放在空白處＝新增作品（資料夾名稱會當標題）；放在某張縮圖上＝加進那件作品" }))); document.body.append(dropLayer); } });
   addEventListener("dragleave", e => { if (!hasFiles(e) || formOpen()) return; if (--dragDepth <= 0) { dragDepth = 0; dropLayer?.remove(); dropLayer = null; } });
-  addEventListener("dragover", e => { if (hasFiles(e) && !formOpen()) e.preventDefault(); });
+  const tileAt = e => { const li = e.target.closest && e.target.closest("#gridWork > li, #gridPersonal > li"); const a = li && li.querySelector("a.tile"); const m = a && a.getAttribute("href").match(/^#s-(.+)-\d+$/); return m ? { li, slug: m[1] } : null; };
+  let overTile = null;
+  addEventListener("dragover", e => {
+    if (!hasFiles(e) || formOpen()) return; e.preventDefault();
+    const t = tileAt(e), li = t && t.li;
+    if (li !== overTile) {
+      overTile?.classList.remove("gh-droptile"); overTile = li; li?.classList.add("gh-droptile");
+      const p = t && window.Portfolio.st.all.find(x => x.slug === t.slug);
+      if (dropLayer) dropLayer.firstChild.firstChild.textContent = p ? `放開，加到「${p.title}」` : "放開，新增一件作品";
+    }
+  });
   addEventListener("drop", async e => {
     if (!hasFiles(e) || formOpen()) return;
-    e.preventDefault(); dragDepth = 0; dropLayer?.remove(); dropLayer = null;
+    e.preventDefault(); dragDepth = 0; dropLayer?.remove(); dropLayer = null; overTile?.classList.remove("gh-droptile"); overTile = null;
     if (!window.Portfolio || !tools.ready) return;
+    const t = tileAt(e);
     const { files, folder } = await filesFrom(e.dataTransfer);
     if (!files.length) { drawBar("沒有找到圖片或 mp4"); return; }
-    newWorkFrom(files, folder);
+    if (t) addToWork(t.slug, files); else newWorkFrom(files, folder);
   });
+  async function addToWork(slug, files) {
+    const P = window.Portfolio, p = P.st.all.find(x => x.slug === slug); if (!p) return;
+    for (let i = 0; i < files.length; i++) {
+      drawBar(`加入圖片 ${i + 1} / ${files.length}…`);
+      try { p.media.push(await addImage(files[i], slug)); } catch (x) { drawBar(files[i].name + "：" + x.message); }
+    }
+    p.empty = !p.media.length; P.rerender();
+    markDirty(`加入圖片：${(p._en && p._en.title) || p.title}`);
+    tools.flash && tools.flash(slug);
+  }
   function newWorkFrom(files, folder) {
     const P = window.Portfolio;
     const guess = folder || files[0].name.replace(/\.[^.]+$/, "").replace(/[-_ ]?\d+$/, "") || "";
@@ -371,7 +490,33 @@
     title.focus(); title.select();
   }
 
-  window.GHEdit = { addImage, changed: markDirty, tools, drawBar, filesFrom };
+  // ---------- visitor preview: an iframe of the site with the unpublished changes, at desktop or phone size ----------
+  async function openPreview() {
+    await saveDraft();
+    let phone = false;
+    const frame = el("iframe", { src: location.pathname + "?pfpreview=" + Date.now() + (location.hash || "#work"), title: "訪客看到的樣子" });
+    const sizeBtn = el("button", { type: "button" });
+    const size = () => { sizeBtn.textContent = phone ? "改成電腦尺寸" : "改成手機尺寸"; wrap.classList.toggle("phone", phone); };
+    sizeBtn.addEventListener("click", () => { phone = !phone; size(); });
+    const close = () => ov.remove();
+    const wrap = el("div", { class: "gh-pv-in" }, frame);
+    const ov = el("div", { class: "gh-pv", role: "dialog", "aria-modal": "true", "aria-label": "預覽" },
+      el("div", { class: "gh-pv-bar" }, el("span", { text: changes.length ? `訪客看到的樣子（含 ${changes.length} 項還沒發布的變更）` : "訪客看到的樣子" }), sizeBtn, el("button", { type: "button", class: "pri", text: "結束預覽", onclick: close })),
+      wrap);
+    ov.addEventListener("keydown", e => { if (e.key === "Escape") close(); });
+    size(); document.body.append(ov); ov.querySelector(".pri").focus();
+  }
+  function applySnap(sn) {
+    const P = window.Portfolio, st = P.st;
+    const put = (obj, v) => { Object.keys(obj).forEach(k => delete obj[k]); Object.assign(obj, JSON.parse(JSON.stringify(v || {}))); };
+    st.all = sn.works.map(p => ({ ...p, media: p.media || [], process: p.process || [], empty: !(p.media || []).length }));
+    put(st.covers, sn.covers); put(st.tiles, sn.tiles); put(st.look, sn.look); put(st.about, sn.about); put(st.site, sn.site);
+    st.pinned.splice(0, st.pinned.length, ...(sn.pinned || [])); st.order = [...(sn.order || [])]; st.ratio = sn.ratio || st.ratio;
+    if (sn.changes) changes.splice(0, changes.length, ...sn.changes);
+    P.applyLang(st.lang); P.applyTheme(); P.applyAbout && P.applyAbout(); P.rerender();
+  }
+
+  window.GHEdit = { addImage, changed: markDirty, tools, drawBar, filesFrom, ready: () => { last = snapshot(); offerDraft(); } };
 
   // the editor asks for its database through the same door as in the preview
   window.claude = {
