@@ -4,8 +4,9 @@
  "base": "Tokyo / Taipei",
  "email": "ethan85327@gmail.com",
  "bio": [
-  "I've worked freelance since 2018, making images where photography and digital space become a single frame.",
-  "My work spans seasonal campaigns for fashion labels such as Professor.E and Nilmance, magazine covers for VOGUE, ELLE and GQ, concert and album visuals, ceremony films for Taiwan's Golden Melody and Golden Bell Awards, and title sequences for Netflix. From 2022 to 2023 I was art director at D.A.M.N (Digital Asset Management Network Co., Ltd.)."
+  "I make images where photography and digital space become a single frame, for fashion labels, magazines, musicians and broadcasters.",
+  "Since going freelance in 2018 I've worked on covers for VOGUE and ELLE, ceremony films for the Golden Melody and Golden Bell Awards, and opening titles for Netflix. From 2022 to 2023 I was art director at D.A.M.N.",
+  "Now based in Tokyo and open to both full-time roles and freelance projects."
  ],
  "education": [
   {
@@ -203,7 +204,7 @@
    "bgIndex": "#0a0a0a"
   },
   "about": {
-   "selected": false,
+   "selected": true,
    "services": false,
    "experience": false,
    "clients": false,
@@ -222,16 +223,18 @@
   "Golden Melody Awards",
   "Golden Bell Awards"
  ],
- "headline": "3D design and CGI, between Tokyo and Taipei.",
- "headline_zh": "3D 設計與 CGI，往返東京與台北。",
- "headline_ja": "3Dデザインと CGI。東京と台北を拠点に。",
+ "headline": "3D designer, working between Tokyo and Taipei.",
+ "headline_zh": "3D 設計師，往返東京與台北。",
+ "headline_ja": "3Dデザイナー。東京と台北を拠点に。",
  "bio_zh": [
-  "2018 年起以自由接案的方式工作，創作攝影與數位空間融為一體的畫面。",
-  "作品涵蓋 Professor.E、Nilmance 等時尚品牌的季節形象視覺，VOGUE、ELLE、GQ 的雜誌封面，演唱會與專輯視覺，金曲獎與金鐘獎的典禮影像，以及 Netflix 影集片頭。2022 至 2023 年曾任 D.A.M.N（Digital Asset Management Network）藝術總監。"
+  "我創作攝影與數位空間融為一體的畫面，合作對象包括時尚品牌、雜誌、音樂人與電視台。",
+  "2018 年開始自由接案，做過 VOGUE、ELLE 的封面、金曲獎與金鐘獎的典禮影像，以及 Netflix 影集片頭。2022 至 2023 年擔任 D.A.M.N 藝術總監。",
+  "現居東京，正職與案件合作都歡迎聯絡。"
  ],
  "bio_ja": [
-  "2018年からフリーランスとして、写真とデジタル空間がひとつになるイメージをつくっています。",
-  "Professor.E や Nilmance などファッションブランドのシーズンビジュアル、VOGUE・ELLE・GQ の表紙、コンサートやアルバムのビジュアル、台湾の金曲奨・金鐘奨のセレモニー映像、Netflix ドラマのタイトルシークエンスなどを手がけてきました。2022〜2023年は D.A.M.N（Digital Asset Management Network）でアートディレクターを務めました。"
+  "写真とデジタル空間がひとつになるイメージを、ファッションブランドや雑誌、ミュージシャン、放送局とともにつくっています。",
+  "2018年にフリーランスとして独立し、VOGUE・ELLE の表紙、台湾の金曲奨・金鐘奨のセレモニー映像、Netflix ドラマのオープニングタイトルなどを手がけてきました。2022〜2023年は D.A.M.N でアートディレクターを務めました。",
+  "現在は東京在住。正社員としてのお仕事、案件のご依頼、どちらもお気軽にご相談ください。"
  ],
  "contactLine_zh": "商業委託、視覺專案或展覽邀約，歡迎直接來信。",
  "contactLine_ja": "広告・ビジュアル制作や展示のご依頼は、メールでお気軽にご連絡ください。",
