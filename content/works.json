@@ -2018,7 +2018,8 @@
   "role_ja": "パーソナルワーク",
   "client_zh": "個人作品",
   "client_ja": "パーソナル",
-  "order": 0
+  "order": 0,
+  "cover": "img/P550_07.jpg"
  },
  {
   "slug": "no-548",
